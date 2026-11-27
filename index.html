@@ -87,10 +87,22 @@
       .scroll-cue {
         animation: scroll-cue 1.8s ease-in-out infinite;
       }
+      @keyframes fade-in {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .fade-in {
+        animation: fade-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
       @media (prefers-reduced-motion: reduce) {
         .drop-in-sm,
         .in-bottom,
-        .scroll-cue {
+        .scroll-cue,
+        .fade-in {
           animation: none;
         }
       }
@@ -713,7 +725,7 @@
         </svg>
       </div>
 
-      <div class="pointer-events-none fixed right-5 bottom-5 z-50 flex flex-col items-end gap-3">
+      <div class="fade-in pointer-events-none fixed right-5 bottom-5 z-50 flex flex-col items-end gap-3" style="animation-delay: 0.8s">
         <div
           id="volumePopover"
           class="pointer-events-auto hidden w-56 rounded-2xl border border-zinc-100 bg-white/95 p-4 shadow-2xl backdrop-blur-md dark:border-[#5966cc]/25 dark:bg-[#141225]/95"

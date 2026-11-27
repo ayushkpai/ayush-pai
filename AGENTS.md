@@ -33,7 +33,7 @@ Commit the regenerated `styles.css` with any HTML class change, otherwise the de
 - Buttons use the shared pill style: `rounded-full border-2 border-[#5966cc]/60 bg-[#5966cc]/5 px-5 py-2 ...` with pink (`#eb58e3`) hover and the `dark:` equivalents.
 - Dark mode: `class` strategy on `<html>`, toggled by `#themeToggle`, persisted in `localStorage` under `theme`.
 - Overlay z-index ladder: scroll hint `z-50`, volume widget `z-50`, retro modal `z-[60]`, GitHub backdrop `z-[70]`, GitHub sheet `z-[80]`, toasts `z-[90]`, page loader `z-[100]`.
-- Animation: `drop-in-sm` / `in-bottom` at `0.9s cubic-bezier(0.22, 1, 0.36, 1)`, disabled under `prefers-reduced-motion`.
+- Animation: `drop-in-sm` / `in-bottom` / `fade-in` at `0.9s cubic-bezier(0.22, 1, 0.36, 1)`, disabled under `prefers-reduced-motion`. The music widget uses `fade-in` with `animation-delay: 0.8s` so it appears after the page loader.
 - Scrollbars are intentionally hidden; `#scrollHint` fades out after 80px of scroll.
 
 ## Git
