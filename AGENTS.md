@@ -27,7 +27,7 @@ Commit the regenerated `styles.css` with any HTML class change, otherwise the de
 ## Conventions
 
 - Keep the page as a single `index.html` with inline CSS/JS unless asked to split it.
-- Sections: Links — each a heading with a hairline rule, then a `grid-cols-1 sm:grid-cols-2` grid. (Projects live in the header "Projects" offcanvas; there is no Writing section.)
+- The home page has a single section headed "hello" with a hairline rule, then a `grid-cols-1 sm:grid-cols-2` grid. Projects live in the header "Projects" offcanvas.
 - Cards: `rounded-2xl card-copy border border-black p-6`. Cards are not clickable; every action is an internal pill button/link.
 - Buttons use the shared pill style: `rounded-full border-2 border-[#5966cc]/60 bg-[#5966cc]/5 px-5 py-2 ...` with pink (`#eb58e3`) hover and the `dark:` equivalents.
 - Dark mode: `class` strategy on `<html>`, toggled by `#themeToggle`, persisted in `localStorage` under `theme`.
