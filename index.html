@@ -706,6 +706,43 @@
       </div>
 
       <div
+        id="command"
+        class="pointer-events-none fixed inset-0 z-[80] invisible flex items-start justify-center bg-black/60 px-4 pt-[12vh] opacity-0 backdrop-blur-md transition-opacity duration-200"
+      >
+        <button
+          type="button"
+          data-command-close
+          class="absolute inset-0 cursor-default"
+          aria-label="Close command palette"
+        ></button>
+
+        <div
+          class="relative w-full max-w-xl scale-95 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/95 shadow-2xl backdrop-blur-xl transition-transform duration-200 dark:border-white/10 dark:bg-[#141225]/95"
+        >
+          <div class="flex items-center gap-3 border-b border-zinc-100 px-5 dark:border-white/5">
+            <span class="text-lg text-zinc-400">⌕</span>
+            <input
+              id="commandInput"
+              type="text"
+              placeholder="Search anything..."
+              autocomplete="off"
+              class="h-14 flex-1 bg-transparent text-sm text-zinc-900 outline-none placeholder:text-zinc-400 dark:text-zinc-100 dark:placeholder:text-zinc-500"
+            />
+            <kbd class="rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-1 text-[10px] text-zinc-400 dark:border-white/10 dark:bg-white/5 dark:text-zinc-500">
+              ESC
+            </kbd>
+          </div>
+
+          <div id="commandItems" class="max-h-80 overflow-y-auto p-2"></div>
+
+          <div class="flex items-center justify-between border-t border-zinc-100 px-5 py-3 text-[10px] text-zinc-400 dark:border-white/5 dark:text-zinc-500">
+            <span>Navigate with your keyboard</span>
+            <span>↑ ↓ Enter</span>
+          </div>
+        </div>
+      </div>
+
+      <div
         id="githubBackdrop"
         class="fixed inset-0 z-[70] hidden bg-zinc-950/60 opacity-0 backdrop-blur-sm transition-opacity duration-300"
       ></div>
@@ -854,6 +891,7 @@
 
         window.addEventListener("keydown", (e) => {
           if (e.key === "Escape") {
+            closeCommand();
             closeProjectsSheet();
             closeGithubSheet();
             closeVolumePopover();
@@ -952,6 +990,188 @@
 
         // show only the first card initially
         showProject(0);
+
+        // Command palette (⌘K)
+        const command = document.getElementById("command");
+        const commandPanel = command ? command.querySelector(":scope > div") : null;
+        const commandInput = document.getElementById("commandInput");
+        const commandItemsContainer = document.getElementById("commandItems");
+        let commandItems = [];
+        let selectedIndex = 0;
+
+        function buildCommandItems() {
+          if (!commandItemsContainer) return;
+          commandItemsContainer.innerHTML = "";
+
+          const fixed = [
+            { label: "GitHub", search: "github ayushkpai", href: "https://github.com/ayushkpai" },
+            { label: "Pai & Co", search: "pai co paiandco", href: "https://github.com/paiandco" },
+          ];
+          fixed.forEach((c) => {
+            const a = document.createElement("a");
+            a.href = c.href;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.setAttribute("data-command-item", "");
+            a.setAttribute("data-search", c.search);
+            a.className =
+              "flex items-center justify-between rounded-xl px-4 py-3 text-sm text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/5 dark:hover:text-white";
+            a.innerHTML = `<span>${c.label}</span><span class="text-zinc-400">↗</span>`;
+            commandItemsContainer.appendChild(a);
+          });
+
+          projectCards.forEach((card, i) => {
+            const title = (card.querySelector("h2 span")?.textContent || "").trim();
+            const desc = (card.querySelector("p")?.textContent || "").trim();
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.setAttribute("data-command-item", "");
+            btn.setAttribute("data-search", `${title} ${desc}`.toLowerCase());
+            btn.className =
+              "flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/5 dark:hover:text-white";
+            btn.innerHTML = `<span>${title}</span><span class="text-zinc-400">→</span>`;
+            btn.addEventListener("click", () => {
+              closeCommand();
+              setTimeout(() => openProjectsSheet(i), 200);
+            });
+            commandItemsContainer.appendChild(btn);
+          });
+
+          const projectsBtn = document.createElement("button");
+          projectsBtn.type = "button";
+          projectsBtn.setAttribute("data-command-item", "");
+          projectsBtn.setAttribute("data-search", "projects open menu");
+          projectsBtn.className =
+            "flex w-full items-center rounded-xl px-4 py-3 text-left text-sm text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/5 dark:hover:text-white";
+          projectsBtn.innerHTML = "<span>Open Projects</span>";
+          projectsBtn.addEventListener("click", () => {
+            closeCommand();
+            setTimeout(() => openProjectsSheet(0), 200);
+          });
+          commandItemsContainer.appendChild(projectsBtn);
+
+          commandItems = [...document.querySelectorAll("[data-command-item]")];
+        }
+
+        function openCommand() {
+          if (!command || !commandPanel) return;
+          buildCommandItems();
+          command.classList.remove("invisible", "pointer-events-none", "opacity-0");
+          requestAnimationFrame(() => {
+            commandPanel.classList.remove("scale-95");
+          });
+          if (commandInput) {
+            commandInput.value = "";
+            selectedIndex = 0;
+            commandItems.forEach((item) => item.classList.remove("hidden"));
+            updateSelection();
+            setTimeout(() => commandInput.focus(), 10);
+          }
+          document.body.style.overflow = "hidden";
+        }
+
+        function closeCommand() {
+          if (!command || !commandPanel) return;
+          if (command.classList.contains("invisible")) return;
+          command.classList.add("opacity-0");
+          commandPanel.classList.add("scale-95");
+          setTimeout(() => {
+            command.classList.add("invisible", "pointer-events-none");
+            restoreScrollIfIdle();
+          }, 200);
+        }
+
+        function getVisibleItems() {
+          return commandItems.filter((item) => !item.classList.contains("hidden"));
+        }
+
+        function updateSelection() {
+          const visibleItems = getVisibleItems();
+          commandItems.forEach((item) => {
+            item.classList.remove(
+              "bg-[#5966cc]/10",
+              "text-[#5966cc]",
+              "ring-1",
+              "ring-[#5966cc]/20",
+              "dark:bg-[#8c97ea]/10",
+              "dark:text-[#8c97ea]"
+            );
+          });
+          if (!visibleItems.length) {
+            selectedIndex = 0;
+            return;
+          }
+          if (selectedIndex >= visibleItems.length) selectedIndex = 0;
+          const selected = visibleItems[selectedIndex];
+          selected.classList.add(
+            "bg-[#5966cc]/10",
+            "text-[#5966cc]",
+            "ring-1",
+            "ring-[#5966cc]/20",
+            "dark:bg-[#8c97ea]/10",
+            "dark:text-[#8c97ea]"
+          );
+          selected.scrollIntoView({ block: "nearest" });
+        }
+
+        function selectCommand() {
+          const visibleItems = getVisibleItems();
+          if (!visibleItems.length) return;
+          visibleItems[selectedIndex].click();
+        }
+
+        if (commandInput) {
+          commandInput.addEventListener("input", () => {
+            const query = commandInput.value.toLowerCase().trim();
+            commandItems = [...document.querySelectorAll("[data-command-item]")];
+            commandItems.forEach((item) => {
+              item.classList.toggle(
+                "hidden",
+                query && !item.dataset.search.toLowerCase().includes(query)
+              );
+            });
+            selectedIndex = 0;
+            updateSelection();
+          });
+          commandInput.addEventListener("keydown", (e) => {
+            const visibleItems = getVisibleItems();
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              if (visibleItems.length) {
+                selectedIndex = (selectedIndex + 1) % visibleItems.length;
+                updateSelection();
+              }
+            }
+            if (e.key === "ArrowUp") {
+              e.preventDefault();
+              if (visibleItems.length) {
+                selectedIndex =
+                  (selectedIndex - 1 + visibleItems.length) % visibleItems.length;
+                updateSelection();
+              }
+            }
+            if (e.key === "Enter") {
+              e.preventDefault();
+              selectCommand();
+            }
+          });
+        }
+
+        const commandCloseBtn = command ? command.querySelector("[data-command-close]") : null;
+        if (commandCloseBtn) {
+          commandCloseBtn.addEventListener("click", closeCommand);
+        }
+
+        window.addEventListener("keydown", (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            if (command.classList.contains("invisible")) {
+              openCommand();
+            } else {
+              closeCommand();
+            }
+          }
+        });
 
         const bgMusic = document.getElementById("bgMusic");
         bgMusic.volume = 0.55;
