@@ -791,7 +791,7 @@
           <input
             id="musicVolume"
             type="range"
-            min="0"
+            min="1"
             max="100"
             value="55"
             aria-label="Volume"
@@ -1004,7 +1004,8 @@
         });
 
         musicVolume.addEventListener("input", () => {
-          const v = musicVolume.value;
+          const v = Math.max(1, Number(musicVolume.value));
+          musicVolume.value = v;
           bgMusic.volume = v / 100;
           musicVolumeLabel.textContent = v;
         });
