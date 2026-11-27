@@ -239,6 +239,17 @@
 
                   <div class="drop-in-sm fixed top-6 right-6 z-10 flex items-center gap-2 sm:right-8 lg:right-20" style="animation-delay: 0.1s">
                       <button
+                        id="surpriseBtn"
+                        type="button"
+                        aria-label="Open a random project"
+                        class="pointer-events-auto flex h-10 items-center justify-center gap-2 rounded-full border-2 border-[#5966cc]/60 bg-white/90 px-4 text-sm font-semibold text-[#5966cc] shadow-[0_0_0_4px_rgba(89,102,204,0.08),0_8px_20px_rgba(89,102,204,0.1)] backdrop-blur-sm transition hover:border-[#eb58e3] hover:text-[#eb58e3] hover:shadow-[0_0_0_4px_rgba(235,88,227,0.1)] dark:border-[#8c97ea]/50 dark:bg-[#16122b]/80 dark:text-[#8c97ea] dark:hover:border-[#eb58e3] dark:hover:text-[#eb58e3]"
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-5 w-5 flex-none">
+                          <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M4 4l5 5" />
+                        </svg>
+                        Surprise
+                      </button>
+                      <button
                         id="projectsOpenBtn"
                         type="button"
                         aria-label="Open projects"
@@ -904,14 +915,14 @@
           }
         }
 
-        function openProjectsSheet() {
+        function openProjectsSheet(index) {
           projectsBackdrop.classList.remove("hidden");
           void projectsSheet.offsetWidth;
           projectsBackdrop.classList.remove("opacity-0");
           projectsSheet.classList.remove("translate-y-full");
           projectsOpenBtn.setAttribute("aria-expanded", "true");
           document.body.style.overflow = "hidden";
-          showProject(0);
+          showProject(typeof index === "number" ? index : 0);
         }
 
         function closeProjectsSheet() {
@@ -935,6 +946,14 @@
         }
         if (projectsNextBtn) {
           projectsNextBtn.addEventListener("click", () => showProject(currentProject + 1));
+        }
+
+        const surpriseBtn = document.getElementById("surpriseBtn");
+        if (surpriseBtn) {
+          surpriseBtn.addEventListener("click", () => {
+            const idx = Math.floor(Math.random() * projectCards.length);
+            openProjectsSheet(idx);
+          });
         }
 
         // show only the first card initially
