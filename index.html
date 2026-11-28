@@ -281,19 +281,6 @@
                         Surprise
                       </button>
                       <button
-                        id="projectsOpenBtn"
-                        type="button"
-                        aria-label="Open projects"
-                        aria-controls="projectsSheet"
-                        aria-expanded="false"
-                        class="pointer-events-auto flex h-10 items-center justify-center gap-2 rounded-full border-2 border-[#5966cc]/60 bg-white/90 px-4 text-sm font-semibold text-[#5966cc] shadow-[0_0_0_4px_rgba(89,102,204,0.08),0_8px_20px_rgba(89,102,204,0.1)] backdrop-blur-sm transition hover:border-[#eb58e3] hover:text-[#eb58e3] hover:shadow-[0_0_0_4px_rgba(235,88,227,0.1)] dark:border-[#8c97ea]/50 dark:bg-[#16122b]/80 dark:text-[#8c97ea] dark:hover:border-[#eb58e3] dark:hover:text-[#eb58e3]"
-                      >
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-5 w-5 flex-none">
-                          <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
-                        </svg>
-                        Projects
-                      </button>
-                      <button
                         id="themeToggle"
                         type="button"
                         aria-label="Toggle theme"
@@ -1175,7 +1162,7 @@
           void projectsSheet.offsetWidth;
           projectsBackdrop.classList.remove("opacity-0");
           projectsSheet.classList.remove("translate-y-full");
-          projectsOpenBtn.setAttribute("aria-expanded", "true");
+          if (projectsOpenBtn) projectsOpenBtn.setAttribute("aria-expanded", "true");
           document.body.style.overflow = "hidden";
           showProject(typeof index === "number" ? index : 0);
         }
@@ -1183,14 +1170,14 @@
         function closeProjectsSheet() {
           projectsSheet.classList.add("translate-y-full");
           projectsBackdrop.classList.add("opacity-0");
-          projectsOpenBtn.setAttribute("aria-expanded", "false");
+          if (projectsOpenBtn) projectsOpenBtn.setAttribute("aria-expanded", "false");
           setTimeout(() => {
             projectsBackdrop.classList.add("hidden");
             restoreScrollIfIdle();
           }, 300);
         }
 
-        projectsOpenBtn.addEventListener("click", openProjectsSheet);
+        if (projectsOpenBtn) projectsOpenBtn.addEventListener("click", openProjectsSheet);
         projectsCloseBtn.addEventListener("click", closeProjectsSheet);
         projectsBackdrop.addEventListener("click", (e) => {
           if (e.target === projectsBackdrop) closeProjectsSheet();
