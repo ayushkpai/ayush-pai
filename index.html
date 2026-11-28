@@ -49,6 +49,34 @@
       .dark .card-copy {
         text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
       }
+      /* Page copy: black + bold, with a tight light rim so it stays sharp over the photo.
+         Applied to the text elements only, so button/link labels stay untouched. */
+      main .card-copy h2,
+      main .card-copy p,
+      footer .card-copy p,
+      .section-label {
+        color: #000;
+        font-weight: 700;
+        text-shadow:
+          0 0 1px rgba(255, 255, 255, 1),
+          0 1px 1px rgba(255, 255, 255, 0.95),
+          0 -1px 1px rgba(255, 255, 255, 0.95),
+          1px 0 1px rgba(255, 255, 255, 0.95),
+          -1px 0 1px rgba(255, 255, 255, 0.95);
+      }
+      .dark main .card-copy h2,
+      .dark main .card-copy p,
+      .dark footer .card-copy p,
+      .dark .section-label {
+        color: #000;
+        font-weight: 700;
+        text-shadow:
+          0 0 1px rgba(255, 255, 255, 1),
+          0 1px 1px rgba(255, 255, 255, 0.95),
+          0 -1px 1px rgba(255, 255, 255, 0.95),
+          1px 0 1px rgba(255, 255, 255, 0.95),
+          -1px 0 1px rgba(255, 255, 255, 0.95);
+      }
       .drop-in-sm {
         animation: drop-in-sm 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
@@ -314,7 +342,7 @@
                 <div class="mx-auto max-w-2xl lg:max-w-5xl">
                   <section class="in-bottom" style="animation-delay: 0.05s">
                     <div class="mb-5 flex items-center gap-4">
-                      <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">hello</h2>
+                      <h2 class="section-label text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">hello</h2>
                       <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
                     </div>
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -397,7 +425,7 @@
 
                   <section class="in-bottom mt-12" style="animation-delay: 0.1s">
                     <div class="mb-5 flex items-center gap-4">
-                      <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">projects</h2>
+                      <h2 class="section-label text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">projects</h2>
                       <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
                     </div>
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
