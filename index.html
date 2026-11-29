@@ -43,14 +43,7 @@
         background-color: #eb58e3;
         color: #141225;
       }
-      .card-copy {
-        text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
-      }
-      .dark .card-copy {
-        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
-      }
-      /* Page copy: black + bold, with a tight light rim so it stays sharp over the photo.
-         Applied to the text elements only, so button/link labels stay untouched. */
+      /* Page copy: jet black, bold, no halo, no background. */
       main .card-copy h2,
       main .card-copy h3,
       main .card-copy p,
@@ -59,12 +52,6 @@
       .section-label {
         color: #000;
         font-weight: 700;
-        text-shadow:
-          0 0 1px rgba(255, 255, 255, 1),
-          0 1px 1px rgba(255, 255, 255, 0.95),
-          0 -1px 1px rgba(255, 255, 255, 0.95),
-          1px 0 1px rgba(255, 255, 255, 0.95),
-          -1px 0 1px rgba(255, 255, 255, 0.95);
       }
       .dark main .card-copy h2,
       .dark main .card-copy h3,
@@ -72,29 +59,22 @@
       .dark main .card-copy li,
       .dark footer .card-copy p,
       .dark .section-label {
-        color: #000;
+        color: #fff;
         font-weight: 700;
-        text-shadow:
-          0 0 1px rgba(255, 255, 255, 1),
-          0 1px 1px rgba(255, 255, 255, 0.95),
-          0 -1px 1px rgba(255, 255, 255, 0.95),
-          1px 0 1px rgba(255, 255, 255, 0.95),
-          -1px 0 1px rgba(255, 255, 255, 0.95);
       }
       .about-link {
-        color: #5966cc;
-        font-weight: 600;
+        color: #000;
+        font-weight: 700;
         text-decoration: underline;
-        text-decoration-color: rgba(89, 102, 204, 0.4);
+        text-decoration-color: rgba(0, 0, 0, 0.35);
         text-underline-offset: 4px;
-        transition: color 0.2s ease, text-decoration-color 0.2s ease;
+        transition: text-decoration-color 0.2s ease;
       }
       .about-link:hover {
-        color: #eb58e3;
-        text-decoration-color: #eb58e3;
+        text-decoration-color: #000;
       }
       .dark .about-link {
-        color: #8c97ea;
+        color: #fff;
       }
       .about-chip {
         display: inline-flex;
@@ -106,12 +86,12 @@
         font-size: 0.75rem;
         font-weight: 600;
         line-height: 1.25rem;
-        color: #5966cc;
+        color: #000;
       }
       .dark .about-chip {
         border-color: rgba(140, 151, 234, 0.45);
         background-color: rgba(140, 151, 234, 0.1);
-        color: #8c97ea;
+        color: #fff;
       }
       .about-tile {
         border-radius: 0.75rem;
@@ -132,23 +112,21 @@
         border: 1px solid rgba(89, 102, 204, 0.25);
         background-color: rgba(255, 255, 255, 0.35);
         padding: 0.5rem 0.75rem;
-        color: #5966cc;
-        font-weight: 600;
+        color: #000;
+        font-weight: 700;
         text-decoration: none;
         transition:
           background-color 0.2s ease,
-          border-color 0.2s ease,
-          color 0.2s ease;
+          border-color 0.2s ease;
       }
       .about-row:hover {
         border-color: rgba(235, 88, 227, 0.6);
         background-color: rgba(235, 88, 227, 0.08);
-        color: #eb58e3;
       }
       .dark .about-row {
         border-color: rgba(140, 151, 234, 0.25);
         background-color: transparent;
-        color: #8c97ea;
+        color: #fff;
       }
       .about-row::after {
         content: "↗";
