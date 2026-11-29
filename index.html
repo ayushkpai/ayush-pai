@@ -52,7 +52,9 @@
       /* Page copy: black + bold, with a tight light rim so it stays sharp over the photo.
          Applied to the text elements only, so button/link labels stay untouched. */
       main .card-copy h2,
+      main .card-copy h3,
       main .card-copy p,
+      main .card-copy li,
       footer .card-copy p,
       .section-label {
         color: #000;
@@ -65,7 +67,9 @@
           -1px 0 1px rgba(255, 255, 255, 0.95);
       }
       .dark main .card-copy h2,
+      .dark main .card-copy h3,
       .dark main .card-copy p,
+      .dark main .card-copy li,
       .dark footer .card-copy p,
       .dark .section-label {
         color: #000;
@@ -76,6 +80,85 @@
           0 -1px 1px rgba(255, 255, 255, 0.95),
           1px 0 1px rgba(255, 255, 255, 0.95),
           -1px 0 1px rgba(255, 255, 255, 0.95);
+      }
+      .about-link {
+        color: #5966cc;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: rgba(89, 102, 204, 0.4);
+        text-underline-offset: 4px;
+        transition: color 0.2s ease, text-decoration-color 0.2s ease;
+      }
+      .about-link:hover {
+        color: #eb58e3;
+        text-decoration-color: #eb58e3;
+      }
+      .dark .about-link {
+        color: #8c97ea;
+      }
+      .about-chip {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 9999px;
+        border: 1px solid rgba(89, 102, 204, 0.45);
+        background-color: rgba(89, 102, 204, 0.07);
+        padding: 0.25rem 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 1.25rem;
+        color: #5966cc;
+      }
+      .dark .about-chip {
+        border-color: rgba(140, 151, 234, 0.45);
+        background-color: rgba(140, 151, 234, 0.1);
+        color: #8c97ea;
+      }
+      .about-tile {
+        border-radius: 0.75rem;
+        border: 1px solid rgba(89, 102, 204, 0.3);
+        background-color: rgba(255, 255, 255, 0.45);
+        padding: 1rem;
+      }
+      .dark .about-tile {
+        border-color: rgba(140, 151, 234, 0.25);
+        background-color: transparent;
+      }
+      .about-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        border-radius: 0.75rem;
+        border: 1px solid rgba(89, 102, 204, 0.25);
+        background-color: rgba(255, 255, 255, 0.35);
+        padding: 0.5rem 0.75rem;
+        color: #5966cc;
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          color 0.2s ease;
+      }
+      .about-row:hover {
+        border-color: rgba(235, 88, 227, 0.6);
+        background-color: rgba(235, 88, 227, 0.08);
+        color: #eb58e3;
+      }
+      .dark .about-row {
+        border-color: rgba(140, 151, 234, 0.25);
+        background-color: transparent;
+        color: #8c97ea;
+      }
+      .about-row::after {
+        content: "↗";
+        font-size: 0.75rem;
+        opacity: 0.55;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+      .about-row:hover::after {
+        opacity: 1;
+        transform: translate(2px, -2px);
       }
       .drop-in-sm {
         animation: drop-in-sm 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -420,6 +503,123 @@
                   </section>
 
                   <section class="in-bottom mt-12" style="animation-delay: 0.1s">
+                    <div class="mb-5 flex items-center gap-4">
+                      <h2 class="section-label text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">about</h2>
+                      <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
+                    </div>
+                    <div class="rounded-2xl card-copy border border-black p-6">
+                      <div class="flex items-center gap-4">
+                        <img
+                          src="images/logo.png"
+                          alt="Ayush Pai"
+                          class="h-12 w-12 flex-none rounded-full border border-[#5966cc]/40 object-cover dark:border-[#8c97ea]/40"
+                        />
+                        <p class="text-base text-zinc-900 dark:text-zinc-100">
+                          Hi! My name is Ayush Pai
+                        </p>
+                      </div>
+
+                      <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                        <div>
+                          <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+                            Languages I know
+                          </h3>
+                          <div class="mt-3 flex flex-wrap gap-2">
+                            <span class="about-chip">Python</span>
+                            <span class="about-chip">Ruby</span>
+                            <span class="about-chip">Java</span>
+                            <span class="about-chip">JavaScript</span>
+                            <span class="about-chip">TypeScript</span>
+                            <span class="about-chip">And a lot more</span>
+                          </div>
+                        </div>
+                        <div>
+                          <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+                            Frameworks I have used
+                          </h3>
+                          <div class="mt-3 flex flex-wrap gap-2">
+                            <span class="about-chip">Ruby on Rails</span>
+                            <span class="about-chip">React</span>
+                            <span class="about-chip">Next.js</span>
+                            <span class="about-chip">And a lot more</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                        <div class="about-tile">
+                          <div class="flex items-center gap-2">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5 flex-none fill-zinc-800 dark:fill-zinc-200">
+                              <path
+                                fillRule="evenodd"
+                                clipRule="evenodd"
+                                d="M12 2C6.475 2 2 6.588 2 12.253c0 4.537 2.862 8.369 6.838 9.727.5.09.687-.218.687-.487 0-.243-.013-1.05-.013-1.91C7 20.059 6.35 18.957 6.15 18.38c-.113-.295-.6-1.205-1.025-1.448-.35-.192-.85-.667-.013-.68.788-.012 1.35.744 1.538 1.051.9 1.551 2.338 1.116 2.912.846.088-.666.35-1.115.638-1.371-2.225-.256-4.55-1.14-4.55-5.062 0-1.115.387-2.038 1.025-2.756-.1-.256-.45-1.307.1-2.717 0 0 .837-.269 2.75 1.051.8-.23 1.65-.346 2.5-.346.85 0 1.7.115 2.5.346 1.912-1.333 2.75-1.05 2.75-1.05.55 1.409.2 2.46.1 2.716.637.718 1.025 1.628 1.025 2.756 0 3.934-2.337 4.806-4.562 5.062.362.32.675.936.675 1.897 0 1.371-.013 2.473-.013 2.82 0 .268.188.589.688.486a10.039 10.039 0 0 0 4.932-3.74A10.447 10.447 0 0 0 22 12.253C22 6.588 17.525 2 12 2Z"
+                              />
+                            </svg>
+                            <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+                              GitHub
+                            </h3>
+                          </div>
+                          <p class="mt-2 text-sm text-zinc-700 dark:text-zinc-200">
+                            Code and experiments.
+                          </p>
+                          <a href="https://github.com/ayushkpai" target="_blank" rel="noopener noreferrer" class="about-link mt-2 inline-flex text-sm">
+                            github.com/ayushkpai
+                          </a>
+                        </div>
+                        <div class="about-tile">
+                          <div class="flex items-center gap-2">
+                            <img src="images/paiandco.png" alt="" aria-hidden="true" class="h-5 w-5 flex-none rounded object-contain" />
+                            <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+                              Pai &amp; Co
+                            </h3>
+                          </div>
+                          <p class="mt-2 text-sm text-zinc-700 dark:text-zinc-200">
+                            Building small, useful things.
+                          </p>
+                          <a href="https://github.com/paiandco" target="_blank" rel="noopener noreferrer" class="about-link mt-2 inline-flex text-sm">
+                            github.com/paiandco
+                          </a>
+                        </div>
+                        <div class="about-tile">
+                          <div class="flex items-center gap-2">
+                            <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-5 w-5 flex-none">
+                              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" class="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500" />
+                              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" class="stroke-zinc-400 dark:stroke-zinc-500" />
+                            </svg>
+                            <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+                              Book
+                            </h3>
+                          </div>
+                          <p class="mt-2 text-sm text-zinc-700 dark:text-zinc-200">
+                            The Cake Lover · science fiction · 37 pages
+                          </p>
+                          <a href="https://www.bribooks.com/bookstore/the-cake-lover-by-ayush-pai/" target="_blank" rel="noopener noreferrer" class="about-link mt-2 inline-flex text-sm">
+                            Read the book
+                          </a>
+                        </div>
+                      </div>
+
+                      <div class="mt-6">
+                        <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+                          Projects
+                        </h3>
+                        <ul class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                          <li><a href="https://ayushkpai.github.io/voter" target="_blank" rel="noopener noreferrer" class="about-row">Voter</a></li>
+                          <li><a href="https://ayushkpai.github.io/speed-racer-x" target="_blank" rel="noopener noreferrer" class="about-row">Speed Racer X</a></li>
+                          <li><a href="https://ayushkpai.github.io/treasure-rush" target="_blank" rel="noopener noreferrer" class="about-row">Treasure Rush</a></li>
+                          <li><a href="https://ayushkpai.github.io/neon-ninja" target="_blank" rel="noopener noreferrer" class="about-row">Neon Ninja</a></li>
+                          <li><a href="https://ayushkpai.github.io/cosmic-survivor" target="_blank" rel="noopener noreferrer" class="about-row">Cosmic Survivor</a></li>
+                          <li><a href="https://ayushkpai.github.io/robot-factory" target="_blank" rel="noopener noreferrer" class="about-row">Robot Factory</a></li>
+                          <li><a href="https://ayushkpai.github.io/retro-grand-prix" target="_blank" rel="noopener noreferrer" class="about-row">Retro Grand Prix</a></li>
+                          <li><a href="https://ayushkpai.github.io/encyclopedia" target="_blank" rel="noopener noreferrer" class="about-row">Encyclopedia</a></li>
+                          <li class="sm:col-span-2"><a href="https://github.com/ayushkpai?tab=repositories" target="_blank" rel="noopener noreferrer" class="about-row">More on GitHub</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="in-bottom mt-12" style="animation-delay: 0.15s">
                     <div class="mb-5 flex items-center gap-4">
                       <h2 class="section-label text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">projects</h2>
                       <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
