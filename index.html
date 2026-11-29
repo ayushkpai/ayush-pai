@@ -1766,7 +1766,12 @@
           bubbles.addEventListener("click", hideBubbles);
           setTimeout(showBubbles, 2000);
           setTimeout(() => {
-            if (!bubblesDisabled) showToast("Hi, I am Bubbles, I am your helper");
+            if (!bubblesDisabled) {
+              showToast("Hi, I am Bubbles");
+              setTimeout(() => {
+                if (!bubblesDisabled) showToast("Bubbles is your entertainer");
+              }, 4000);
+            }
           }, 5000);
         }
 
