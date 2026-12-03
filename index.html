@@ -62,6 +62,57 @@
         color: #fff;
         font-weight: 700;
       }
+      .page-nav-link {
+        position: relative;
+        display: block;
+        border-radius: 0.5rem;
+        padding: 0.25rem 0.5rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #3f3f46;
+        text-decoration: none;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
+      .page-nav-link::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 2px;
+        height: 0;
+        border-radius: 9999px;
+        background-color: #eb58e3;
+        transform: translateY(-50%);
+        transition: height 0.2s ease;
+      }
+      .page-nav-link:hover {
+        background-color: rgba(89, 102, 204, 0.1);
+        color: #5966cc;
+      }
+      .page-nav-link.is-active {
+        background-color: rgba(235, 88, 227, 0.1);
+        color: #eb58e3;
+        font-weight: 700;
+      }
+      .page-nav-link.is-active::before {
+        height: 1rem;
+      }
+      .dark .page-nav-link {
+        color: #d4d4d8;
+      }
+      .dark .page-nav-link:hover {
+        background-color: rgba(140, 151, 234, 0.14);
+        color: #8c97ea;
+      }
+      .dark .page-nav-link.is-active {
+        background-color: rgba(235, 88, 227, 0.16);
+        color: #eb58e3;
+      }
+      section[id] {
+        scroll-margin-top: 5rem;
+      }
       .about-link {
         display: inline-flex;
         align-items: center;
@@ -322,7 +373,23 @@
       </div>
     </div>
 
-    <div class="relative flex w-full flex-col">
+    <nav
+      id="pageNav"
+      aria-label="Page sections"
+      class="fixed top-20 bottom-4 left-4 z-30 hidden w-32 rounded-3xl border border-black/10 bg-white/70 px-3 py-4 shadow-[0_10px_30px_rgba(9,9,11,0.12)] backdrop-blur-md xl:flex xl:flex-col dark:border-white/10 dark:bg-[#0e0d1a]/80 dark:shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
+    >
+      <p class="mb-3 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+        contents
+      </p>
+      <ul class="flex flex-col gap-1">
+        <li><a href="#hello" class="page-nav-link">hello</a></li>
+        <li><a href="#about" class="page-nav-link">about</a></li>
+        <li><a href="#projects" class="page-nav-link">projects</a></li>
+        <li><a href="#books" class="page-nav-link">books</a></li>
+      </ul>
+    </nav>
+
+    <div class="relative flex w-full flex-col xl:pl-40">
       <audio id="bgMusic" src="audio/music.mp3" loop preload="auto" class="hidden"></audio>
       <header class="pointer-events-none relative z-40 flex flex-none flex-col">
         <div class="pointer-events-auto h-20 pt-6">
@@ -468,7 +535,7 @@
             <div class="mx-auto w-full max-w-7xl lg:px-8">
               <div class="relative px-4 sm:px-8 lg:px-12">
                 <div class="mx-auto max-w-2xl lg:max-w-5xl">
-                  <section class="in-bottom" style="animation-delay: 0.05s">
+                  <section id="hello" class="in-bottom" style="animation-delay: 0.05s">
                     <div class="mb-5 flex items-center gap-4">
                       <h2 class="section-label text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">hello</h2>
                       <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
@@ -551,7 +618,7 @@
                     </div>
                   </section>
 
-                  <section class="in-bottom mt-12" style="animation-delay: 0.1s">
+                  <section id="about" class="in-bottom mt-12" style="animation-delay: 0.1s">
                     <div class="mb-5 flex items-center gap-4">
                       <h2 class="section-label text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">about</h2>
                       <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
@@ -674,7 +741,7 @@
                     </div>
                   </section>
 
-                  <section class="in-bottom mt-12" style="animation-delay: 0.15s">
+                  <section id="projects" class="in-bottom mt-12" style="animation-delay: 0.15s">
                     <div class="mb-5 flex items-center gap-4">
                       <h2 class="section-label text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">projects</h2>
                       <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
@@ -695,7 +762,7 @@
                     </div>
                   </section>
 
-                  <section class="in-bottom mt-12" style="animation-delay: 0.2s">
+                  <section id="books" class="in-bottom mt-12" style="animation-delay: 0.2s">
                     <div class="mb-5 flex items-center gap-4">
                       <h2 class="section-label text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">books</h2>
                       <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
@@ -1098,6 +1165,30 @@
         }
 
         renderProjects();
+
+        const pageNavLinks = Array.from(document.querySelectorAll("#pageNav a"));
+        if (pageNavLinks.length && "IntersectionObserver" in window) {
+          const navSections = pageNavLinks
+            .map((link) => document.querySelector(link.getAttribute("href")))
+            .filter(Boolean);
+
+          const setActiveNav = (id) => {
+            pageNavLinks.forEach((link) => {
+              link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
+            });
+          };
+
+          const navObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) setActiveNav(entry.target.id);
+              });
+            },
+            { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
+          );
+
+          navSections.forEach((section) => navObserver.observe(section));
+        }
 
         const scrollHint = document.getElementById("scrollHint");
         if (scrollHint) {
