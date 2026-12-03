@@ -245,6 +245,19 @@
       .fade-in {
         animation: fade-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
+      @keyframes slide-in-left {
+        from {
+          transform: translateX(-2rem);
+          opacity: 0;
+        }
+        to {
+          transform: none;
+          opacity: 1;
+        }
+      }
+      .slide-in-left {
+        animation: slide-in-left 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
       @keyframes confetti-fall {
         0% {
           transform: translateY(-10vh) rotate(0deg);
@@ -264,7 +277,8 @@
       @media (prefers-reduced-motion: reduce) {
         .drop-in-sm,
         .in-bottom,
-        .fade-in {
+        .fade-in,
+        .slide-in-left {
           animation: none;
         }
       }
@@ -366,7 +380,8 @@
     <nav
       id="pageNav"
       aria-label="Page sections"
-      class="fixed top-20 bottom-4 left-4 z-30 hidden w-32 rounded-3xl border border-black/10 bg-white/70 px-3 py-4 shadow-[0_10px_30px_rgba(9,9,11,0.12)] backdrop-blur-md xl:flex xl:flex-col dark:border-white/10 dark:bg-[#0e0d1a]/80 dark:shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
+      class="slide-in-left fixed top-20 bottom-4 left-4 z-30 hidden w-32 rounded-3xl border border-black/10 bg-white/70 px-3 py-4 shadow-[0_10px_30px_rgba(9,9,11,0.12)] backdrop-blur-md xl:flex xl:flex-col dark:border-white/10 dark:bg-[#0e0d1a]/80 dark:shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
+      style="animation-delay: 0.15s"
     >
       <p class="mb-3 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
         Contents
@@ -527,7 +542,7 @@
             <div class="mx-auto w-full max-w-7xl lg:px-8">
               <div class="relative px-4 sm:px-8 lg:px-12">
                 <div class="mx-auto max-w-2xl lg:max-w-5xl">
-                  <section id="links" class="in-bottom" style="animation-delay: 0.05s">
+                  <section id="links" style="animation-delay: 0.05s">
                     <div class="mb-5 flex items-center gap-4">
                       <h2 class="section-label text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">links</h2>
                       <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
@@ -630,7 +645,7 @@
                     </div>
                   </section>
 
-                  <section id="about" class="in-bottom mt-12" style="animation-delay: 0.1s">
+                  <section id="about" class="mt-12" style="animation-delay: 0.1s">
                     <div class="mb-5 flex items-center gap-4">
                       <h2 class="section-label text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">about</h2>
                       <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
@@ -699,7 +714,7 @@
                     </div>
                   </section>
 
-                  <section id="projects" class="in-bottom mt-12" style="animation-delay: 0.15s">
+                  <section id="projects" class="mt-12" style="animation-delay: 0.15s">
                     <div class="mb-5 flex items-center gap-4">
                       <h2 class="section-label text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">projects</h2>
                       <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
@@ -728,7 +743,7 @@
         </div>
       </main>
 
-      <footer class="in-bottom mt-32 flex-none" style="animation-delay: 0.25s">
+      <footer class="mt-32 flex-none" style="animation-delay: 0.25s">
         <div class="sm:px-8">
           <div class="mx-auto w-full max-w-7xl lg:px-8">
             <div class="relative px-4 pb-16 pt-10 sm:px-8 lg:px-12">
