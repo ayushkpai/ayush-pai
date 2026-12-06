@@ -429,22 +429,6 @@
 
                   <div class="drop-in-sm fixed top-6 right-6 z-10 flex items-center gap-1.5 sm:gap-2 sm:right-8 lg:right-20" style="animation-delay: 0.1s">
                       <button
-                        id="surpriseBtn"
-                        type="button"
-                        aria-label="Open a random project"
-                        class="pointer-events-auto flex h-10 items-center justify-center gap-2 rounded-full border-2 border-[#5966cc]/60 bg-white/90 px-3 text-sm font-semibold text-[#5966cc] shadow-[0_0_0_4px_rgba(89,102,204,0.08),0_8px_20px_rgba(89,102,204,0.1)] backdrop-blur-sm transition hover:border-[#eb58e3] hover:text-[#eb58e3] hover:shadow-[0_0_0_4px_rgba(235,88,227,0.1)] dark:border-[#8c97ea]/50 dark:bg-[#16122b]/80 dark:text-[#8c97ea] dark:hover:border-[#eb58e3] dark:hover:text-[#eb58e3] sm:px-4"
-                      >
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-5 w-5 flex-none">
-                          <rect x="3" y="3" width="18" height="18" rx="2" />
-                          <circle cx="8.5" cy="8.5" r="1.25" fill="currentColor" stroke="none" />
-                          <circle cx="15.5" cy="8.5" r="1.25" fill="currentColor" stroke="none" />
-                          <circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none" />
-                          <circle cx="8.5" cy="15.5" r="1.25" fill="currentColor" stroke="none" />
-                          <circle cx="15.5" cy="15.5" r="1.25" fill="currentColor" stroke="none" />
-                        </svg>
-                        <span class="hidden sm:inline">Surprise</span>
-                      </button>
-                      <button
                         id="themeToggle"
                         type="button"
                         aria-label="Toggle theme"
@@ -1266,14 +1250,6 @@
         }
         if (projectsNextBtn) {
           projectsNextBtn.addEventListener("click", () => showProject(currentProject + 1));
-        }
-
-        const surpriseBtn = document.getElementById("surpriseBtn");
-        if (surpriseBtn) {
-          surpriseBtn.addEventListener("click", () => {
-            const idx = Math.floor(Math.random() * projectCards.length);
-            openProjectsSheet(idx);
-          });
         }
 
         // show only the first card initially
