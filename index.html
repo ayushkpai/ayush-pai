@@ -1524,18 +1524,24 @@
           setTimeout(() => card.remove(), 400);
         }
 
-        function showToast(message) {
+        function showToast(message, tone) {
           const card = document.createElement("div");
           card.className =
             "pointer-events-auto relative flex items-center gap-2.5 overflow-hidden rounded-2xl border border-zinc-900/10 bg-white/60 py-2 pr-2 pl-3 shadow-[0_10px_30px_rgba(9,9,11,0.12)] ring-1 ring-inset ring-white/50 backdrop-blur-xl backdrop-saturate-150 dark:border-white/15 dark:bg-white/10 dark:shadow-[0_10px_30px_rgba(0,0,0,0.35)] dark:ring-white/10";
           card.dataset.message = message;
 
-          const tick = document.createElement("span");
-          tick.className =
-            "flex h-5 w-5 flex-none items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400";
-          tick.innerHTML =
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-3 w-3"><path d="m5 13 4 4L19 7" /></svg>';
-          card.appendChild(tick);
+          const isError = tone === "error";
+          const badge = document.createElement("span");
+          badge.className =
+            "flex h-5 w-5 flex-none items-center justify-center rounded-full " +
+            (isError
+              ? "bg-[#eb58e3]/15 text-[#eb58e3]"
+              : "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400");
+          badge.innerHTML =
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-3 w-3"><path d="' +
+            (isError ? "M6 6l12 12M18 6 6 18" : "m5 13 4 4L19 7") +
+            '" /></svg>';
+          card.appendChild(badge);
 
           const heading = document.createElement("p");
           heading.className = "min-w-0 flex-1 truncate text-sm font-medium text-zinc-900 dark:text-white";
@@ -1552,7 +1558,9 @@
           card.appendChild(close);
 
           const bar = document.createElement("div");
-          bar.className = "flash-progress absolute bottom-0 left-0 h-0.5 bg-emerald-500";
+          bar.className =
+            "flash-progress absolute bottom-0 left-0 h-0.5 " +
+            (isError ? "bg-[#eb58e3]" : "bg-emerald-500");
           card.appendChild(bar);
 
           toastContainer.appendChild(card);
@@ -1605,6 +1613,25 @@
           hidePageLoader();
         } else {
           window.addEventListener("load", hidePageLoader);
+        }
+
+        // 404.html redirects here with ?error=404, so the visitor learns why the
+        // page they asked for never showed up.
+        const errorParams = new URLSearchParams(window.location.search);
+        if (errorParams.get("error") === "404") {
+          const from = errorParams.get("from");
+          history.replaceState(null, "", window.location.pathname + window.location.hash);
+
+          const message =
+            from && from !== "/" && from !== "/?"
+              ? "404 \u2014 " + from + " doesn't exist."
+              : "404 \u2014 that page doesn't exist.";
+
+          const report = () => {
+            setTimeout(() => showToast(message, "error"), 600);
+          };
+          if (document.readyState === "complete") report();
+          else window.addEventListener("load", report, { once: true });
         }
 
         // Konami code easter egg: ↑↑↓↓←→←→BA
