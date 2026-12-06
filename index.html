@@ -1533,12 +1533,12 @@
           const isError = tone === "error";
           const badge = document.createElement("span");
           badge.className =
-            "flex h-5 w-5 flex-none items-center justify-center rounded-full " +
+            "flex h-6 w-6 flex-none items-center justify-center rounded-full " +
             (isError
-              ? "bg-[#eb58e3]/15 text-[#eb58e3]"
-              : "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400");
+              ? "bg-[#eb58e3] text-[#141225]"
+              : "bg-emerald-500 text-white");
           badge.innerHTML =
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-3 w-3"><path d="' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-3.5 w-3.5"><path d="' +
             (isError ? "M6 6l12 12M18 6 6 18" : "m5 13 4 4L19 7") +
             '" /></svg>';
           card.appendChild(badge);
