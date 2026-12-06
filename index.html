@@ -8,7 +8,13 @@
     
     <script>
       (function () {
-        var stored = localStorage.getItem("theme");
+        var stored = null;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch (e) {
+          // Storage can be blocked (private mode, cookie restrictions); fall back
+          // to the system preference instead of leaving the page unstyled.
+        }
         var dark =
           stored === "dark" ||
           (stored !== "light" &&
@@ -16,6 +22,13 @@
         if (dark !== false) document.documentElement.classList.add("dark");
       })();
     </script>
+    <noscript>
+      <style>
+        #pageLoader {
+          display: none !important;
+        }
+      </style>
+    </noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -698,7 +711,14 @@
                       <h2 class="section-label text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">projects</h2>
                       <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
                     </div>
-                    <div id="projectsGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2"></div>
+                    <div id="projectsGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <noscript class="sm:col-span-2">
+                        <p class="card-copy rounded-2xl border border-black p-6 text-sm text-zinc-700 dark:text-zinc-200">
+                          The project grid needs JavaScript. Every project is also listed under
+                          <strong>More on GitHub</strong> below.
+                        </p>
+                      </noscript>
+                    </div>
                     <div class="mt-8 flex justify-center">
                       <a
                         href="https://github.com/ayushkpai?tab=repositories"
@@ -1077,7 +1097,8 @@
         }
 
         function anyOverlayOpen() {
-          return !document.getElementById("githubBackdrop").classList.contains("hidden");
+          const backdrop = document.getElementById("githubBackdrop");
+          return !!backdrop && !backdrop.classList.contains("hidden");
         }
         function restoreScrollIfIdle() {
           if (!anyOverlayOpen()) document.body.style.overflow = "";
@@ -1097,6 +1118,7 @@
         const githubSheet = document.getElementById("githubSheet");
 
         function openGithubSheet() {
+          if (!githubBackdrop || !githubSheet) return;
           githubBackdrop.classList.remove("hidden");
           void githubSheet.offsetWidth;
           githubBackdrop.classList.remove("opacity-0");
@@ -1105,6 +1127,7 @@
         }
 
         function closeGithubSheet() {
+          if (!githubBackdrop || !githubSheet) return;
           githubSheet.classList.add("translate-y-full");
           githubBackdrop.classList.add("opacity-0");
           setTimeout(() => {
@@ -1113,11 +1136,13 @@
           }, 300);
         }
 
-        githubOpenBtn.addEventListener("click", openGithubSheet);
-        githubCloseBtn.addEventListener("click", closeGithubSheet);
-        githubBackdrop.addEventListener("click", (e) => {
-          if (e.target === githubBackdrop) closeGithubSheet();
-        });
+        if (githubOpenBtn) githubOpenBtn.addEventListener("click", openGithubSheet);
+        if (githubCloseBtn) githubCloseBtn.addEventListener("click", closeGithubSheet);
+        if (githubBackdrop) {
+          githubBackdrop.addEventListener("click", (e) => {
+            if (e.target === githubBackdrop) closeGithubSheet();
+          });
+        }
 
         // Command palette (⌘K)
         const command = document.getElementById("command");
@@ -1293,6 +1318,7 @@
         window.addEventListener("keydown", (e) => {
           if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
             e.preventDefault();
+            if (!command) return;
             if (command.classList.contains("invisible")) {
               openCommand();
             } else {
@@ -1302,7 +1328,6 @@
         });
 
         const bgMusic = document.getElementById("bgMusic");
-        bgMusic.volume = 0.55;
         const musicToggle = document.getElementById("musicToggle");
         const musicIconOn = document.getElementById("musicIconOn");
         const musicIconOff = document.getElementById("musicIconOff");
@@ -1311,10 +1336,12 @@
         const musicVolume = document.getElementById("musicVolume");
         const musicVolumeLabel = document.getElementById("musicVolumeLabel");
 
-        musicVolume.value = Math.round(bgMusic.volume * 100);
-        musicVolumeLabel.textContent = musicVolume.value;
+        if (bgMusic) bgMusic.volume = 0.55;
+        if (bgMusic && musicVolume) musicVolume.value = Math.round(bgMusic.volume * 100);
+        if (musicVolume && musicVolumeLabel) musicVolumeLabel.textContent = musicVolume.value;
 
         function syncMusicUI() {
+          if (!bgMusic || !musicToggle || !musicIconOn || !musicIconOff) return;
           const on = !bgMusic.paused;
           musicToggle.setAttribute("aria-pressed", String(on));
           musicIconOn.classList.toggle("hidden", !on);
@@ -1322,58 +1349,70 @@
         }
 
         function openVolumePopover() {
+          if (!volumePopover || !volumeToggle) return;
           volumePopover.classList.remove("hidden");
           volumeToggle.setAttribute("aria-expanded", "true");
         }
 
         function closeVolumePopover() {
+          if (!volumePopover || !volumeToggle) return;
           volumePopover.classList.add("hidden");
           volumeToggle.setAttribute("aria-expanded", "false");
         }
 
-        musicToggle.addEventListener("click", () => {
-          if (bgMusic.paused) {
-            bgMusic.volume = musicVolume.value / 100;
-            bgMusic.play().catch(() => syncMusicUI());
-            showToast("Music playing");
-          } else {
-            bgMusic.pause();
-            showToast("Music paused");
-          }
-        });
+        if (musicToggle && bgMusic && musicVolume) {
+          musicToggle.addEventListener("click", () => {
+            if (bgMusic.paused) {
+              bgMusic.volume = musicVolume.value / 100;
+              bgMusic.play().catch(() => syncMusicUI());
+              showToast("Music playing");
+            } else {
+              bgMusic.pause();
+              showToast("Music paused");
+            }
+          });
+        }
 
-        volumeToggle.addEventListener("click", (e) => {
-          e.stopPropagation();
-          if (volumePopover.classList.contains("hidden")) {
-            openVolumePopover();
-          } else {
-            closeVolumePopover();
-          }
-        });
+        if (volumeToggle && volumePopover) {
+          volumeToggle.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (volumePopover.classList.contains("hidden")) {
+              openVolumePopover();
+            } else {
+              closeVolumePopover();
+            }
+          });
+        }
 
-        musicVolume.addEventListener("input", () => {
-          const v = Math.max(1, Number(musicVolume.value));
-          musicVolume.value = v;
-          bgMusic.volume = v / 100;
-          musicVolumeLabel.textContent = v;
-        });
+        if (musicVolume && musicVolumeLabel && bgMusic) {
+          musicVolume.addEventListener("input", () => {
+            const v = Math.max(1, Number(musicVolume.value));
+            musicVolume.value = v;
+            bgMusic.volume = v / 100;
+            musicVolumeLabel.textContent = v;
+          });
 
-        musicVolume.addEventListener("change", () => {
-          showToast(`Volume ${musicVolume.value}%`);
-        });
+          musicVolume.addEventListener("change", () => {
+            showToast(`Volume ${musicVolume.value}%`);
+          });
+        }
 
-        document.addEventListener("click", (e) => {
-          if (
-            !volumePopover.classList.contains("hidden") &&
-            !volumePopover.contains(e.target) &&
-            !volumeToggle.contains(e.target)
-          ) {
-            closeVolumePopover();
-          }
-        });
+        if (volumePopover && volumeToggle) {
+          document.addEventListener("click", (e) => {
+            if (
+              !volumePopover.classList.contains("hidden") &&
+              !volumePopover.contains(e.target) &&
+              !volumeToggle.contains(e.target)
+            ) {
+              closeVolumePopover();
+            }
+          });
+        }
 
-        bgMusic.addEventListener("play", syncMusicUI);
-        bgMusic.addEventListener("pause", syncMusicUI);
+        if (bgMusic) {
+          bgMusic.addEventListener("play", syncMusicUI);
+          bgMusic.addEventListener("pause", syncMusicUI);
+        }
         syncMusicUI();
 
         const toastContainer = document.getElementById("toastContainer");
@@ -1389,6 +1428,7 @@
         }
 
         function showToast(message, tone) {
+          if (!toastContainer) return;
           const card = document.createElement("div");
           card.className =
             "pointer-events-auto relative flex items-center gap-2.5 overflow-hidden rounded-2xl border border-zinc-900/10 bg-white/60 py-2 pr-2 pl-3 shadow-[0_10px_30px_rgba(9,9,11,0.12)] ring-1 ring-inset ring-white/50 backdrop-blur-xl backdrop-saturate-150 dark:border-white/15 dark:bg-white/10 dark:shadow-[0_10px_30px_rgba(0,0,0,0.35)] dark:ring-white/10";
@@ -1436,7 +1476,15 @@
             .forEach((other) => {
               if (other !== card && other.dataset.message === message) other.remove();
             });
-          while (toastContainer.children.length > 3) dismissToast(toastContainer.firstElementChild);
+          // Dismiss everything older than the newest three. dismissToast leaves a
+          // card in the DOM until its exit animation ends, so skipping cards that
+          // are already leaving keeps this from looping on the same node forever.
+          const activeToasts = Array.from(toastContainer.children).filter(
+            (other) => !other.dataset.leaving
+          );
+          activeToasts
+            .slice(0, Math.max(0, activeToasts.length - 3))
+            .forEach(dismissToast);
         }
 
         const themeToggle = document.getElementById("themeToggle");
@@ -1457,12 +1505,18 @@
           link.href = "data:image/svg+xml," + encodeURIComponent(svg);
         }
         setFavicon(document.documentElement.classList.contains("dark"));
-        themeToggle.addEventListener("click", () => {
-          const isDark = document.documentElement.classList.toggle("dark");
-          localStorage.setItem("theme", isDark ? "dark" : "light");
-          setFavicon(isDark);
-          showToast(isDark ? "Dark mode on" : "Light mode on");
-        });
+        if (themeToggle) {
+          themeToggle.addEventListener("click", () => {
+            const isDark = document.documentElement.classList.toggle("dark");
+            try {
+              localStorage.setItem("theme", isDark ? "dark" : "light");
+            } catch (e) {
+              // Storage blocked: the theme still applies for this page view.
+            }
+            setFavicon(isDark);
+            showToast(isDark ? "Dark mode on" : "Light mode on");
+          });
+        }
 
 
         document.body.style.overflow = "hidden";
@@ -1470,6 +1524,7 @@
 
         const pageLoader = document.getElementById("pageLoader");
         function hidePageLoader() {
+          if (!pageLoader) return;
           pageLoader.classList.add("opacity-0", "pointer-events-none");
           setTimeout(() => pageLoader.remove(), 550);
         }
