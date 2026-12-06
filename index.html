@@ -110,6 +110,30 @@
         background-color: rgba(235, 88, 227, 0.16);
         color: #eb58e3;
       }
+      .page-nav-sublink {
+        display: block;
+        border-radius: 0.375rem;
+        padding: 0.15rem 0.4rem;
+        font-size: 0.6rem;
+        font-weight: 500;
+        line-height: 1.35;
+        color: #52525b;
+        text-decoration: none;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
+      .page-nav-sublink:hover {
+        background-color: rgba(89, 102, 204, 0.1);
+        color: #5966cc;
+      }
+      .dark .page-nav-sublink {
+        color: #a1a1aa;
+      }
+      .dark .page-nav-sublink:hover {
+        background-color: rgba(140, 151, 234, 0.14);
+        color: #8c97ea;
+      }
       section[id] {
         scroll-margin-top: 5rem;
       }
@@ -358,10 +382,21 @@
       <p class="mb-3 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
         Contents
       </p>
-      <ul class="flex flex-col gap-1">
-        <li><a href="#links" class="page-nav-link">Links</a></li>
+      <ul class="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto">
+        <li>
+          <a href="#links" class="page-nav-link">Links</a>
+          <ul class="mb-1 ml-2 flex flex-col border-l border-black/10 pl-2 dark:border-white/10">
+            <li><a href="https://github.com/ayushkpai" target="_blank" rel="noopener noreferrer" class="page-nav-sublink">GitHub</a></li>
+            <li><a href="https://github.com/paiandco" target="_blank" rel="noopener noreferrer" class="page-nav-sublink">Pai &amp; Co</a></li>
+            <li><a href="https://www.bribooks.com/bookstore/the-cake-lover-by-ayush-pai/" target="_blank" rel="noopener noreferrer" class="page-nav-sublink">The Cake Lover</a></li>
+            <li><a href="https://github.com/ayushkpai/ap" target="_blank" rel="noopener noreferrer" class="page-nav-sublink">ap cli</a></li>
+          </ul>
+        </li>
         <li><a href="#about" class="page-nav-link">About</a></li>
-        <li><a href="#projects" class="page-nav-link">Projects</a></li>
+        <li>
+          <a href="#projects" class="page-nav-link">Projects</a>
+          <ul id="pageNavProjects" class="mb-1 ml-2 flex flex-col border-l border-black/10 pl-2 dark:border-white/10"></ul>
+        </li>
       </ul>
       <div class="mt-auto flex items-center gap-2 pt-4">
         <img
@@ -1011,7 +1046,17 @@
 
         renderProjects();
 
-        const pageNavLinks = Array.from(document.querySelectorAll("#pageNav a"));
+        const pageNavProjects = document.getElementById("pageNavProjects");
+        if (pageNavProjects) {
+          pageNavProjects.innerHTML = projects
+            .map(
+              (project) =>
+                `<li><a href="${project.url}" target="_blank" rel="noopener noreferrer" class="page-nav-sublink">${project.name}</a></li>`,
+            )
+            .join("");
+        }
+
+        const pageNavLinks = Array.from(document.querySelectorAll("#pageNav a[href^='#']"));
         if (pageNavLinks.length && "IntersectionObserver" in window) {
           const navSections = pageNavLinks
             .map((link) => document.querySelector(link.getAttribute("href")))
