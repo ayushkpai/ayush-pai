@@ -782,6 +782,9 @@
         ></button>
 
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Command palette"
           class="relative w-full max-w-xl scale-95 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/95 shadow-2xl backdrop-blur-xl transition-transform duration-200 dark:border-white/10 dark:bg-[#141225]/95"
         >
           <div class="flex items-center gap-3 border-b border-zinc-100 px-5 dark:border-white/5">
@@ -811,6 +814,12 @@
           </div>
 
           <div id="commandItems" class="max-h-80 overflow-y-auto p-2"></div>
+          <p
+            id="commandEmpty"
+            class="hidden px-4 pb-3 text-sm text-zinc-500 dark:text-zinc-400"
+          >
+            No matches. Try a project name.
+          </p>
 
           <div class="flex items-center justify-between border-t border-zinc-100 px-5 py-3 text-[10px] text-zinc-400 dark:border-white/5 dark:text-zinc-500">
             <span>Navigate with your keyboard</span>
@@ -826,6 +835,8 @@
 
       <div
         id="githubSheet"
+        role="dialog"
+        aria-modal="true"
         aria-label="GitHub accounts"
         class="fixed inset-x-0 bottom-0 z-[80] mx-auto flex w-full max-w-md translate-y-full flex-col rounded-t-3xl border-t border-white/10 bg-white shadow-2xl transition-transform duration-300 ease-out dark:bg-[#141225]"
       >
@@ -1017,6 +1028,23 @@
           },
         ];
 
+        // The project data above is authored by hand, but escaping it keeps a
+        // future edit from turning the grid, sidebar or palette into an
+        // injection point. Icons stay raw markup on purpose.
+        function escapeHtml(value) {
+          return String(value == null ? "" : value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
+
+        function safeUrl(url) {
+          const value = String(url == null ? "" : url).trim();
+          return /^(https?:\/\/|\/|#)/i.test(value) ? value : "#";
+        }
+
         const projectPillClass =
           "group inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#5966cc]/60 bg-[#5966cc]/5 px-5 py-2 text-sm font-semibold text-[#5966cc] shadow-[0_0_0_4px_rgba(89,102,204,0.08),0_8px_20px_rgba(89,102,204,0.12)] transition hover:border-[#eb58e3] hover:bg-[#eb58e3]/10 hover:text-[#eb58e3] hover:shadow-[0_0_0_4px_rgba(235,88,227,0.1),0_10px_25px_rgba(235,88,227,0.18)] active:bg-[#eb58e3]/20 dark:border-[#8c97ea]/50 dark:bg-[#8c97ea]/5 dark:text-[#8c97ea] dark:hover:border-[#eb58e3] dark:hover:bg-[#eb58e3]/10 dark:hover:text-[#eb58e3]";
 
@@ -1027,12 +1055,12 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-6 w-6 flex-none">
                   ${project.icon}
                 </svg>
-                <span>${project.name}</span>
+                <span>${escapeHtml(project.name)}</span>
               </h2>
-              <p class="mt-2 text-sm text-zinc-700 dark:text-zinc-200">${project.blurb}</p>
+              <p class="mt-2 text-sm text-zinc-700 dark:text-zinc-200">${escapeHtml(project.blurb)}</p>
               <div class="mt-6">
-                <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="${projectPillClass}">
-                  ${project.action}
+                <a href="${escapeHtml(safeUrl(project.url))}" target="_blank" rel="noopener noreferrer" class="${projectPillClass}">
+                  ${escapeHtml(project.action)}
                   <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="h-4 w-4 stroke-current transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                     <path d="M6 5h5v5M11 5 5 11" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
@@ -1058,7 +1086,7 @@
           pageNavProjects.innerHTML = projects
             .map(
               (project) =>
-                `<li><a href="${project.url}" target="_blank" rel="noopener noreferrer" class="page-nav-sublink">${project.name}</a></li>`,
+                `<li><a href="${escapeHtml(safeUrl(project.url))}" target="_blank" rel="noopener noreferrer" class="page-nav-sublink">${escapeHtml(project.name)}</a></li>`,
             )
             .join("");
         }
@@ -1071,7 +1099,10 @@
 
           const setActiveNav = (id) => {
             pageNavLinks.forEach((link) => {
-              link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
+              const active = link.getAttribute("href") === `#${id}`;
+              link.classList.toggle("is-active", active);
+              if (active) link.setAttribute("aria-current", "true");
+              else link.removeAttribute("aria-current");
             });
           };
 
@@ -1117,13 +1148,17 @@
         const githubBackdrop = document.getElementById("githubBackdrop");
         const githubSheet = document.getElementById("githubSheet");
 
+        let sheetReturnFocus = null;
+
         function openGithubSheet() {
           if (!githubBackdrop || !githubSheet) return;
+          sheetReturnFocus = document.activeElement;
           githubBackdrop.classList.remove("hidden");
           void githubSheet.offsetWidth;
           githubBackdrop.classList.remove("opacity-0");
           githubSheet.classList.remove("translate-y-full");
           document.body.style.overflow = "hidden";
+          if (githubCloseBtn) setTimeout(() => githubCloseBtn.focus(), 50);
         }
 
         function closeGithubSheet() {
@@ -1133,6 +1168,10 @@
           setTimeout(() => {
             githubBackdrop.classList.add("hidden");
             restoreScrollIfIdle();
+            if (sheetReturnFocus && typeof sheetReturnFocus.focus === "function") {
+              sheetReturnFocus.focus();
+            }
+            sheetReturnFocus = null;
           }, 300);
         }
 
@@ -1143,14 +1182,38 @@
             if (e.target === githubBackdrop) closeGithubSheet();
           });
         }
+        if (githubSheet) {
+          githubSheet.addEventListener("keydown", (e) => trapFocus(githubSheet, e));
+        }
 
         // Command palette (⌘K)
         const command = document.getElementById("command");
         const commandPanel = command ? command.querySelector(":scope > div") : null;
         const commandInput = document.getElementById("commandInput");
         const commandItemsContainer = document.getElementById("commandItems");
+        const commandEmpty = document.getElementById("commandEmpty");
         let commandItems = [];
         let selectedIndex = 0;
+        let commandReturnFocus = null;
+
+        // Keep Tab inside an open overlay instead of letting focus escape to the
+        // page behind it.
+        function trapFocus(container, e) {
+          if (e.key !== "Tab") return;
+          const focusable = container.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          );
+          if (!focusable.length) return;
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (e.shiftKey && (document.activeElement === first || document.activeElement === container)) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
 
         function buildCommandItems() {
           if (!commandItemsContainer) return;
@@ -1175,14 +1238,14 @@
 
           projects.forEach((project) => {
             const a = document.createElement("a");
-            a.href = project.url;
+            a.href = safeUrl(project.url);
             a.target = "_blank";
             a.rel = "noopener noreferrer";
             a.setAttribute("data-command-item", "");
             a.setAttribute("data-search", `${project.name} ${project.blurb}`.toLowerCase());
             a.className =
               "flex items-center justify-between rounded-xl px-4 py-3 text-sm text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/5 dark:hover:text-white";
-            a.innerHTML = `<span>${project.name}</span><span class="text-zinc-400">↗</span>`;
+            a.innerHTML = `<span>${escapeHtml(project.name)}</span><span class="text-zinc-400">↗</span>`;
             commandItemsContainer.appendChild(a);
           });
 
@@ -1198,16 +1261,21 @@
             closeCommand();
             setTimeout(() => {
               const section = document.getElementById("projects");
-              if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+              if (section) {
+                const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                section.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+              }
             }, 220);
           });
           commandItemsContainer.appendChild(projectsLink);
 
           commandItems = [...document.querySelectorAll("[data-command-item]")];
+          if (commandEmpty) commandEmpty.classList.add("hidden");
         }
 
         function openCommand() {
           if (!command || !commandPanel) return;
+          commandReturnFocus = document.activeElement;
           buildCommandItems();
           command.classList.remove("invisible", "pointer-events-none", "opacity-0");
           requestAnimationFrame(() => {
@@ -1231,6 +1299,10 @@
           setTimeout(() => {
             command.classList.add("invisible", "pointer-events-none");
             restoreScrollIfIdle();
+            if (commandReturnFocus && typeof commandReturnFocus.focus === "function") {
+              commandReturnFocus.focus();
+            }
+            commandReturnFocus = null;
           }, 200);
         }
 
@@ -1285,6 +1357,12 @@
             });
             selectedIndex = 0;
             updateSelection();
+            if (commandEmpty) {
+              const anyVisible = commandItems.some(
+                (item) => !item.classList.contains("hidden")
+              );
+              commandEmpty.classList.toggle("hidden", anyVisible);
+            }
           });
           commandInput.addEventListener("keydown", (e) => {
             const visibleItems = getVisibleItems();
@@ -1313,6 +1391,9 @@
         const commandCloseBtn = command ? command.querySelector("[data-command-close]") : null;
         if (commandCloseBtn) {
           commandCloseBtn.addEventListener("click", closeCommand);
+        }
+        if (commandPanel) {
+          commandPanel.addEventListener("keydown", (e) => trapFocus(commandPanel, e));
         }
 
         window.addEventListener("keydown", (e) => {
@@ -1364,8 +1445,11 @@
           musicToggle.addEventListener("click", () => {
             if (bgMusic.paused) {
               bgMusic.volume = musicVolume.value / 100;
-              bgMusic.play().catch(() => syncMusicUI());
-              showToast("Music playing");
+              bgMusic.play().then(() => {
+                showToast("Music playing");
+              }).catch(() => {
+                syncMusicUI();
+              });
             } else {
               bgMusic.pause();
               showToast("Music paused");
