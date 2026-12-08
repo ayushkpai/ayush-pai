@@ -266,22 +266,6 @@
       .slide-in-left {
         animation: slide-in-left 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
-      @keyframes confetti-fall {
-        0% {
-          transform: translateY(-10vh) rotate(0deg);
-          opacity: 1;
-        }
-        100% {
-          transform: translateY(110vh) rotate(720deg);
-          opacity: 0;
-        }
-      }
-      .confetti-piece {
-        position: fixed;
-        top: 0;
-        pointer-events: none;
-        animation: confetti-fall 2.5s ease-out forwards;
-      }
       @media (prefers-reduced-motion: reduce) {
         .drop-in-sm,
         .in-bottom,
@@ -1651,75 +1635,6 @@
           if (document.readyState === "complete") report();
           else window.addEventListener("load", report, { once: true });
         }
-
-        // Konami code easter egg: ↑↑↓↓←→←→BA
-        const KONAMI = [
-          "ArrowUp",
-          "ArrowUp",
-          "ArrowDown",
-          "ArrowDown",
-          "ArrowLeft",
-          "ArrowRight",
-          "ArrowLeft",
-          "ArrowRight",
-          "b",
-          "a",
-        ];
-        let konamiIndex = 0;
-        const confettiColors = [
-          "#5966cc",
-          "#eb58e3",
-          "#8c97ea",
-          "#f59e0b",
-          "#10b981",
-          "#ef4444",
-          "#3b82f6",
-          "#f472b6",
-        ];
-
-        function fireConfetti() {
-          const reduced = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-          ).matches;
-          if (reduced) {
-            showToast("Konami! 🎉");
-            return;
-          }
-          const container = document.createElement("div");
-          container.className =
-            "pointer-events-none fixed inset-0 z-[95] overflow-hidden";
-          container.setAttribute("aria-hidden", "true");
-          for (let i = 0; i < 140; i++) {
-            const piece = document.createElement("div");
-            piece.className = "confetti-piece";
-            piece.style.left = Math.random() * 100 + "vw";
-            piece.style.background =
-              confettiColors[Math.floor(Math.random() * confettiColors.length)];
-            piece.style.animationDelay = Math.random() * 0.6 + "s";
-            piece.style.animationDuration = 2 + Math.random() * 1.5 + "s";
-            piece.style.width = 6 + Math.random() * 6 + "px";
-            piece.style.height = 8 + Math.random() * 10 + "px";
-            piece.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
-            container.appendChild(piece);
-          }
-          document.body.appendChild(container);
-          setTimeout(() => container.remove(), 4000);
-          showToast("Konami! 🎉");
-        }
-
-        window.addEventListener("keydown", (e) => {
-          const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-          const expected = KONAMI[konamiIndex];
-          if (key.toLowerCase() === expected.toLowerCase()) {
-            konamiIndex++;
-            if (konamiIndex === KONAMI.length) {
-              konamiIndex = 0;
-              fireConfetti();
-            }
-          } else {
-            konamiIndex = key.toLowerCase() === KONAMI[0].toLowerCase() ? 1 : 0;
-          }
-        });
       </script>
     </div>
   </body>
