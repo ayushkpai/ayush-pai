@@ -34,6 +34,7 @@ Commit the regenerated `styles.css` with any HTML class change, otherwise the de
 - Overlay z-index ladder: scroll hint `z-50`, volume widget `z-50`, GitHub backdrop `z-[70]`, GitHub sheet `z-[80]`, toasts `z-[90]`, page loader `z-[100]`.
 - Animation: `drop-in-sm` / `in-bottom` / `fade-in` at `0.9s cubic-bezier(0.22, 1, 0.36, 1)`, disabled under `prefers-reduced-motion`. The music widget uses `fade-in` with `animation-delay: 0.8s` so it appears after the page loader.
 - Scrollbars are intentionally hidden; `#scrollHint` fades out once you reach the bottom of the page.
+- Copy is the owner's own: "Rubix" (not "Rubik's") is intentional — never correct it.
 
 ## Git
 
