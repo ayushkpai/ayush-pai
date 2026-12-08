@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ayush Pai</title>
+    <meta name="theme-color" content="#f5f4fb" />
     <link rel="icon" type="image/png" href="images/logo.png" />
     
     <script>
@@ -20,6 +21,8 @@
           (stored !== "light" &&
             window.matchMedia("(prefers-color-scheme: dark)").matches);
         if (dark !== false) document.documentElement.classList.add("dark");
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.content = dark !== false ? "#0e0d1a" : "#f5f4fb";
       })();
     </script>
     <noscript>
@@ -1637,6 +1640,8 @@
           }
           link.type = "image/svg+xml";
           link.href = "data:image/svg+xml," + encodeURIComponent(svg);
+          const themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) themeMeta.content = isDark ? "#0e0d1a" : "#f5f4fb";
         }
         setFavicon(document.documentElement.classList.contains("dark"));
         if (themeToggle) {
