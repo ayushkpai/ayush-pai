@@ -22,7 +22,7 @@ npm run build:css   # rebuild styles.css after editing classes
 npm run watch:css   # rebuild on save while developing
 ```
 
-Commit the regenerated `styles.css` with any HTML class change, otherwise the deployed page uses stale styles.
+Commit the regenerated `styles.css` with any HTML class change, otherwise the deployed page uses stale styles. `build:css` also stamps the stylesheet link with `styles.css?v=<hash>` so browsers fetch the new file.
 
 ## Conventions
 
