@@ -296,16 +296,17 @@
       }
       @keyframes wallpaper-spin-in {
         from {
-          transform: scale(0.35) rotate(-160deg);
+          transform: scale(0.05) rotate(0deg);
           opacity: 0;
         }
         to {
-          transform: scale(1) rotate(0deg);
+          transform: scale(1) rotate(360deg);
           opacity: 1;
         }
       }
       .hero-wallpaper {
-        animation: wallpaper-spin-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+        transform-origin: center;
+        animation: wallpaper-spin-in 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
       }
       .reveal-ready [data-reveal] {
         opacity: 0;
