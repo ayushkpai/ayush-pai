@@ -1626,25 +1626,10 @@
         }
 
         const themeToggle = document.getElementById("themeToggle");
-        function setFavicon(isDark) {
-          const color = isDark ? "#8c97ea" : "#5966cc";
-          const svg =
-            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>" +
-            "<rect width='32' height='32' rx='8' fill='" + color + "' opacity='.15'/>" +
-            "<text x='16' y='21' text-anchor='middle' font-family='Inter,sans-serif' font-weight='700' font-size='14' fill='" + color + "'>AP</text>" +
-            "</svg>";
-          let link = document.querySelector("link[rel~='icon']");
-          if (!link) {
-            link = document.createElement("link");
-            link.rel = "icon";
-            document.head.appendChild(link);
-          }
-          link.type = "image/svg+xml";
-          link.href = "data:image/svg+xml," + encodeURIComponent(svg);
+        function syncThemeColor(isDark) {
           const themeMeta = document.querySelector('meta[name="theme-color"]');
           if (themeMeta) themeMeta.content = isDark ? "#0e0d1a" : "#f5f4fb";
         }
-        setFavicon(document.documentElement.classList.contains("dark"));
         if (themeToggle) {
           themeToggle.addEventListener("click", () => {
             const isDark = document.documentElement.classList.toggle("dark");
@@ -1653,7 +1638,7 @@
             } catch (e) {
               // Storage blocked: the theme still applies for this page view.
             }
-            setFavicon(isDark);
+            syncThemeColor(isDark);
             showToast(isDark ? "Dark mode on" : "Light mode on");
           });
         }
