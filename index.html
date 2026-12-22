@@ -46,7 +46,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=66e62206" />
+    <link rel="stylesheet" href="styles.css?v=6350ced6" />
     <style>
       html {
         scroll-behavior: smooth;
@@ -293,6 +293,10 @@
       }
       .slide-in-left {
         animation: slide-in-left 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .hero-section {
+        height: calc(100vh - 7rem);
+        height: calc(100dvh - 7rem);
       }
       @keyframes wallpaper-spin-in {
         from {
@@ -593,7 +597,7 @@
         </div>
       </header>
 
-      <section class="relative m-4 h-[calc(100vh-2rem)] overflow-hidden rounded-3xl" aria-label="Hero">
+      <section class="hero-section relative m-4 overflow-hidden rounded-3xl" aria-label="Hero">
         <img
           src="images/wallpaper.png"
           alt=""
