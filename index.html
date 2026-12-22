@@ -25,6 +25,12 @@
         if (dark !== false) document.documentElement.classList.add("dark");
         var themeMeta = document.querySelector('meta[name="theme-color"]');
         if (themeMeta) themeMeta.content = dark !== false ? "#0e0d1a" : "#f5f4fb";
+        if (
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          "IntersectionObserver" in window
+        ) {
+          document.documentElement.classList.add("reveal-ready");
+        }
       })();
     </script>
     <noscript>
@@ -288,14 +294,84 @@
       .slide-in-left {
         animation: slide-in-left 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
+      @keyframes wallpaper-spin-in {
+        from {
+          transform: scale(0.35) rotate(-160deg);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1) rotate(0deg);
+          opacity: 1;
+        }
+      }
+      .hero-wallpaper {
+        animation: wallpaper-spin-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+      }
+      .reveal-ready [data-reveal] {
+        opacity: 0;
+        transition:
+          opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+          filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: var(--reveal-delay, 0ms);
+      }
+      .reveal-ready [data-reveal="up"] {
+        transform: translateY(40px) scale(0.97);
+      }
+      .reveal-ready [data-reveal="left"] {
+        transform: translateX(-48px) rotate(-1.5deg);
+      }
+      .reveal-ready [data-reveal="right"] {
+        transform: translateX(48px) rotate(1.5deg);
+      }
+      .reveal-ready [data-reveal="zoom"] {
+        transform: scale(0.86);
+      }
+      .reveal-ready [data-reveal="blur"] {
+        filter: blur(12px);
+        transform: translateY(24px) scale(1.03);
+      }
+      .reveal-ready [data-reveal="tilt"] {
+        transform: perspective(900px) rotateX(14deg) translateY(36px);
+        transform-origin: top center;
+      }
+      .reveal-ready [data-reveal="pop"] {
+        transform: scale(0.88) translateY(24px);
+        transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .reveal-ready [data-reveal="heading"] {
+        transform: translateX(-28px);
+      }
+      .reveal-ready [data-reveal="heading"] > :last-child {
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: calc(var(--reveal-delay, 0ms) + 120ms);
+      }
+      .reveal-ready [data-reveal].is-visible {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+      .reveal-ready [data-reveal="heading"].is-visible > :last-child {
+        transform: scaleX(1);
+      }
       @media (prefers-reduced-motion: reduce) {
         .drop-in-sm,
         .in-bottom,
         .fade-in,
         .slide-in-left,
         .nudge-down,
-        .page-hit {
+        .page-hit,
+        .hero-wallpaper {
           animation: none;
+        }
+        .reveal-ready [data-reveal],
+        .reveal-ready [data-reveal="heading"] > :last-child {
+          opacity: 1;
+          transform: none;
+          filter: none;
+          transition: none;
         }
       }
       * {
@@ -520,7 +596,7 @@
         <img
           src="images/wallpaper.png"
           alt=""
-          class="absolute inset-0 h-full w-full object-cover"
+          class="hero-wallpaper absolute inset-0 h-full w-full object-cover"
         />
         <div class="absolute inset-0 bg-white/50 dark:bg-[#0e0d1a]/60"></div>
         <div class="relative z-10 flex h-full items-center justify-center gap-4 px-4">
@@ -565,12 +641,12 @@
               <div class="relative px-4 sm:px-8 lg:px-12">
                 <div class="mx-auto max-w-2xl lg:max-w-5xl">
                   <section id="links" style="animation-delay: 0.05s">
-                    <div class="mb-5 flex items-center gap-4">
+                    <div class="mb-5 flex items-center gap-4" data-reveal="heading">
                       <h2 class="section-label font-mono text-xs font-semibold tracking-[0.05em] text-zinc-500 dark:text-zinc-400">$ ls links/</h2>
                       <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
                     </div>
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <div class="rounded-2xl card-copy border border-black p-6">
+                      <div class="rounded-2xl card-copy border border-black p-6" data-reveal="left">
                         <h2 class="flex items-center gap-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                           <svg viewBox="0 0 24 24" aria-hidden="true" class="h-6 w-6 flex-none fill-zinc-800 dark:fill-zinc-200">
                             <path
@@ -594,7 +670,7 @@
                           </button>
                         </div>
                       </div>
-                      <div class="rounded-2xl card-copy border border-black p-6">
+                      <div class="rounded-2xl card-copy border border-black p-6" data-reveal="right">
                         <div class="flex items-center gap-4">
                           <img src="images/paiandco.png" alt="Pai &amp; Co" class="h-10 w-10 flex-none rounded-xl object-contain" />
                           <div class="min-w-0 flex-1">
@@ -618,7 +694,7 @@
                           </a>
                         </div>
                       </div>
-                      <div class="rounded-2xl card-copy border border-black p-6">
+                      <div class="rounded-2xl card-copy border border-black p-6" data-reveal="zoom">
                         <h2 class="flex items-center gap-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                           <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-6 w-6 flex-none">
                             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" class="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500" />
@@ -642,11 +718,11 @@
                   </section>
 
                   <section id="about" class="mt-12" style="animation-delay: 0.1s">
-                    <div class="mb-5 flex items-center gap-4">
+                    <div class="mb-5 flex items-center gap-4" data-reveal="heading">
                       <h2 class="section-label font-mono text-xs font-semibold tracking-[0.05em] text-zinc-500 dark:text-zinc-400">$ whoami</h2>
                       <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
                     </div>
-                    <div class="rounded-2xl card-copy border border-black p-6">
+                    <div class="rounded-2xl card-copy border border-black p-6" data-reveal="tilt">
                       <div class="flex items-center gap-4">
                         <img
                           src="images/logo.png"
@@ -730,7 +806,7 @@
                   </section>
 
                   <section id="projects" class="mt-12" style="animation-delay: 0.15s">
-                    <div class="mb-5 flex items-center gap-4">
+                    <div class="mb-5 flex items-center gap-4" data-reveal="heading">
                       <h2 class="section-label font-mono text-xs font-semibold tracking-[0.05em] text-zinc-500 dark:text-zinc-400">$ ls projects/</h2>
                       <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
                     </div>
@@ -742,7 +818,7 @@
                         </p>
                       </noscript>
                     </div>
-                    <div class="mt-8 flex justify-center">
+                    <div class="mt-8 flex justify-center" data-reveal="pop">
                       <a
                         href="https://github.com/ayushkpai?tab=repositories"
                         target="_blank"
@@ -774,6 +850,7 @@
             <div class="relative px-4 pb-16 pt-10 sm:px-8 lg:px-12">
               <div
                 class="flex flex-col items-center gap-3 rounded-2xl card-copy border border-black px-6 py-6 text-center sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-0"
+                data-reveal="blur"
               >
                 <span class="hidden sm:block" aria-hidden="true"></span>
                 <p class="text-sm text-zinc-600 dark:text-zinc-300">
@@ -1071,9 +1148,11 @@
         const projectPillClass =
           "group inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#5966cc]/60 bg-[#5966cc]/5 px-5 py-2 text-sm font-semibold text-[#5966cc] shadow-[0_0_0_4px_rgba(89,102,204,0.08),0_8px_20px_rgba(89,102,204,0.12)] transition hover:border-[#eb58e3] hover:bg-[#eb58e3]/10 hover:text-[#eb58e3] hover:shadow-[0_0_0_4px_rgba(235,88,227,0.1),0_10px_25px_rgba(235,88,227,0.18)] active:bg-[#eb58e3]/20 dark:border-[#8c97ea]/50 dark:bg-[#8c97ea]/5 dark:text-[#8c97ea] dark:hover:border-[#eb58e3] dark:hover:bg-[#eb58e3]/10 dark:hover:text-[#eb58e3]";
 
-        function projectCardMarkup(project, cardClass) {
+        const projectRevealVariants = ["left", "right", "up", "zoom", "tilt", "pop"];
+
+        function projectCardMarkup(project, cardClass, revealVariant) {
           return `
-            <div class="${cardClass}">
+            <div class="${cardClass}" data-reveal="${revealVariant || "up"}">
               <h2 class="flex items-center gap-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-6 w-6 flex-none">
                   ${project.icon}
@@ -1097,12 +1176,49 @@
 
           if (grid) {
             grid.innerHTML = projects
-              .map((project) => projectCardMarkup(project, "rounded-2xl card-copy border border-black p-6"))
+              .map((project, index) =>
+                projectCardMarkup(
+                  project,
+                  "rounded-2xl card-copy border border-black p-6",
+                  projectRevealVariants[index % projectRevealVariants.length]
+                )
+              )
               .join("");
           }
         }
 
         renderProjects();
+
+        function initScrollReveal() {
+          if (!document.documentElement.classList.contains("reveal-ready")) return;
+          const reveals = Array.from(document.querySelectorAll("[data-reveal]"));
+          if (!reveals.length) return;
+
+          reveals.forEach((el) => {
+            const siblings = Array.from(el.parentElement ? el.parentElement.children : []).filter(
+              (child) => child.hasAttribute("data-reveal")
+            );
+            const index = siblings.indexOf(el);
+            if (siblings.length > 1 && index > -1) {
+              el.style.setProperty("--reveal-delay", `${Math.min(index, 5) * 90}ms`);
+            }
+          });
+
+          const revealObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("is-visible");
+                revealObserver.unobserve(entry.target);
+              });
+            },
+            { rootMargin: "0px 0px -10% 0px", threshold: 0.1 }
+          );
+
+          reveals.forEach((el) => revealObserver.observe(el));
+        }
+
+        initScrollReveal();
 
         const pageNavProjects = document.getElementById("pageNavProjects");
         if (pageNavProjects) {
