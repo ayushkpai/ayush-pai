@@ -46,7 +46,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=6350ced6" />
+    <link rel="stylesheet" href="styles.css?v=50947822" />
     <style>
       html {
         scroll-behavior: smooth;
@@ -270,17 +270,6 @@
           opacity: 1;
         }
       }
-      @keyframes fade-in {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
-      .fade-in {
-        animation: fade-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-      }
       @keyframes slide-in-left {
         from {
           transform: translateX(-2rem);
@@ -364,7 +353,6 @@
       @media (prefers-reduced-motion: reduce) {
         .drop-in-sm,
         .in-bottom,
-        .fade-in,
         .slide-in-left,
         .nudge-down,
         .page-hit,
@@ -509,7 +497,6 @@
     </nav>
 
     <div class="relative flex w-full flex-col xl:pl-40">
-      <audio id="bgMusic" src="audio/music.mp3" loop preload="auto" class="hidden"></audio>
       <header class="pointer-events-none relative z-40 flex flex-none flex-col">
         <div class="pointer-events-auto h-20 pt-6">
           <div class="sm:px-8">
@@ -1009,61 +996,6 @@
       </div>
 
 
-      <div class="fade-in pointer-events-none fixed right-5 bottom-5 z-50 flex flex-col items-end gap-3" style="animation-delay: 0.8s">
-        <div
-          id="volumePopover"
-          class="pointer-events-auto hidden w-56 rounded-2xl border border-zinc-100 bg-white/95 p-4 shadow-2xl backdrop-blur-md dark:border-[#5966cc]/25 dark:bg-[#141225]/95"
-        >
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Volume</span>
-            <span id="musicVolumeLabel" class="text-xs font-medium tabular-nums text-zinc-500 dark:text-zinc-400">55</span>
-          </div>
-          <input
-            id="musicVolume"
-            type="range"
-            min="1"
-            max="100"
-            value="55"
-            aria-label="Volume"
-            class="mt-3 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-zinc-200 accent-[#eb58e3] dark:bg-[#5966cc]/30"
-          />
-        </div>
-
-        <div class="pointer-events-auto flex items-center gap-1 rounded-full border-2 border-[#5966cc]/60 bg-white/90 p-1 shadow-[0_0_0_4px_rgba(89,102,204,0.08),0_8px_20px_rgba(89,102,204,0.1)] backdrop-blur-sm dark:border-[#8c97ea]/50 dark:bg-[#16122b]/80">
-          <button
-            id="musicToggle"
-            type="button"
-            aria-label="Play or pause music"
-            aria-pressed="false"
-            class="flex h-11 w-11 items-center justify-center rounded-full text-zinc-500 transition hover:bg-[#eb58e3]/10 hover:text-[#eb58e3] dark:text-zinc-300 dark:hover:text-[#eb58e3]"
-          >
-            <svg id="musicIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="hidden h-5 w-5">
-              <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-              <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
-            </svg>
-            <svg id="musicIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-5 w-5">
-              <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-              <path d="m16 9 5 5m0-5-5 5" />
-            </svg>
-          </button>
-          <span class="h-6 w-px bg-zinc-200 dark:bg-white/10" aria-hidden="true"></span>
-          <button
-            id="volumeToggle"
-            type="button"
-            aria-label="Adjust volume"
-            aria-expanded="false"
-            class="flex h-11 w-11 items-center justify-center rounded-full text-zinc-500 transition hover:bg-[#eb58e3]/10 hover:text-[#eb58e3] dark:text-zinc-300 dark:hover:text-[#eb58e3]"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-5 w-5">
-              <path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4" />
-              <circle cx="16" cy="6" r="2" />
-              <circle cx="8" cy="12" r="2" />
-              <circle cx="14" cy="18" r="2" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
       <div
         id="toastContainer"
         role="status"
@@ -1283,7 +1215,6 @@
           if (e.key === "Escape") {
             closeCommand();
             closeGithubSheet();
-            closeVolumePopover();
           }
         });
 
@@ -1584,97 +1515,6 @@
             }
           }
         });
-
-        const bgMusic = document.getElementById("bgMusic");
-        const musicToggle = document.getElementById("musicToggle");
-        const musicIconOn = document.getElementById("musicIconOn");
-        const musicIconOff = document.getElementById("musicIconOff");
-        const volumeToggle = document.getElementById("volumeToggle");
-        const volumePopover = document.getElementById("volumePopover");
-        const musicVolume = document.getElementById("musicVolume");
-        const musicVolumeLabel = document.getElementById("musicVolumeLabel");
-
-        if (bgMusic) bgMusic.volume = 0.55;
-        if (bgMusic && musicVolume) musicVolume.value = Math.round(bgMusic.volume * 100);
-        if (musicVolume && musicVolumeLabel) musicVolumeLabel.textContent = musicVolume.value;
-
-        function syncMusicUI() {
-          if (!bgMusic || !musicToggle || !musicIconOn || !musicIconOff) return;
-          const on = !bgMusic.paused;
-          musicToggle.setAttribute("aria-pressed", String(on));
-          musicIconOn.classList.toggle("hidden", !on);
-          musicIconOff.classList.toggle("hidden", on);
-        }
-
-        function openVolumePopover() {
-          if (!volumePopover || !volumeToggle) return;
-          volumePopover.classList.remove("hidden");
-          volumeToggle.setAttribute("aria-expanded", "true");
-        }
-
-        function closeVolumePopover() {
-          if (!volumePopover || !volumeToggle) return;
-          volumePopover.classList.add("hidden");
-          volumeToggle.setAttribute("aria-expanded", "false");
-        }
-
-        if (musicToggle && bgMusic && musicVolume) {
-          musicToggle.addEventListener("click", () => {
-            if (bgMusic.paused) {
-              bgMusic.volume = musicVolume.value / 100;
-              bgMusic.play().then(() => {
-                showToast("Music playing");
-              }).catch(() => {
-                syncMusicUI();
-              });
-            } else {
-              bgMusic.pause();
-              showToast("Music paused");
-            }
-          });
-        }
-
-        if (volumeToggle && volumePopover) {
-          volumeToggle.addEventListener("click", (e) => {
-            e.stopPropagation();
-            if (volumePopover.classList.contains("hidden")) {
-              openVolumePopover();
-            } else {
-              closeVolumePopover();
-            }
-          });
-        }
-
-        if (musicVolume && musicVolumeLabel && bgMusic) {
-          musicVolume.addEventListener("input", () => {
-            const v = Math.max(1, Number(musicVolume.value));
-            musicVolume.value = v;
-            bgMusic.volume = v / 100;
-            musicVolumeLabel.textContent = v;
-          });
-
-          musicVolume.addEventListener("change", () => {
-            showToast(`Volume ${musicVolume.value}%`);
-          });
-        }
-
-        if (volumePopover && volumeToggle) {
-          document.addEventListener("click", (e) => {
-            if (
-              !volumePopover.classList.contains("hidden") &&
-              !volumePopover.contains(e.target) &&
-              !volumeToggle.contains(e.target)
-            ) {
-              closeVolumePopover();
-            }
-          });
-        }
-
-        if (bgMusic) {
-          bgMusic.addEventListener("play", syncMusicUI);
-          bgMusic.addEventListener("pause", syncMusicUI);
-        }
-        syncMusicUI();
 
         const toastContainer = document.getElementById("toastContainer");
 
