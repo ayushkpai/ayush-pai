@@ -46,7 +46,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=b112aeb4" />
+    <link rel="stylesheet" href="styles.css?v=548bd41a" />
     <style>
       html {
         scroll-behavior: smooth;
@@ -637,6 +637,7 @@
   <body
     class="flex w-full flex-col bg-[#f5f4fb] font-sans text-zinc-900 dark:bg-[#0e0d1a] dark:text-zinc-200"
   >
+    <div id="scrollProgress" aria-hidden="true" class="pointer-events-none fixed right-4 bottom-4 z-[60] rounded-full border border-black/10 bg-white/80 px-3 py-1 font-mono text-[0.65rem] font-semibold tracking-[0.08em] text-[#5966cc] shadow-[0_8px_20px_rgba(9,9,11,0.08)] backdrop-blur-md dark:border-white/10 dark:bg-[#141225]/80 dark:text-[#8c97ea]">1%</div>
     <div
       id="pageLoader"
       class="fixed inset-0 z-[100] flex items-center justify-center bg-[#f5f4fb] backdrop-blur-sm transition-opacity duration-500 dark:bg-[#0e0d1a]"
@@ -2002,13 +2003,21 @@
         }
 
         const scrollHint = document.getElementById("scrollHint");
-        if (scrollHint) {
-          const updateScrollHint = () => {
+        const scrollProgress = document.getElementById("scrollProgress");
+        const updateScrollUi = () => {
+          if (scrollHint) {
             scrollHint.classList.toggle("opacity-0", window.scrollY > window.innerHeight * 0.6);
-          };
-          window.addEventListener("scroll", updateScrollHint, { passive: true });
-          updateScrollHint();
-        }
+          }
+          if (scrollProgress) {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+            const percent = Math.round(progress * 100);
+            scrollProgress.textContent = `${Math.min(100, Math.max(1, percent))}%`;
+          }
+        };
+        window.addEventListener("scroll", updateScrollUi, { passive: true });
+        window.addEventListener("resize", updateScrollUi);
+        updateScrollUi();
 
         function anyOverlayOpen() {
           const backdrop = document.getElementById("githubBackdrop");
