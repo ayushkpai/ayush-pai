@@ -1595,6 +1595,7 @@
             name: "Voter",
             blurb: "Loved it? Liked it? Tried it? Cast your vote.",
             url: "https://ayushkpai.github.io/voter",
+            github: "https://github.com/ayushkpai/voter",
             action: "Visit Voter",
             category: "tool",
             icon: '<rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 11l2 2 4-4" />',
@@ -1603,6 +1604,7 @@
             name: "Speed Racer X",
             blurb: "Floor it and chase the finish line.",
             url: "https://ayushkpai.github.io/speed-racer-x",
+            github: "https://github.com/ayushkpai/speed-racer-x",
             action: "Play Speed Racer X",
             category: "game",
             icon: '<path d="M3 17h18M5 17l2-8h10l2 8M7 9V6a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v3M9 13h.01M15 13h.01" />',
@@ -1611,6 +1613,7 @@
             name: "Treasure Rush",
             blurb: "Grab the loot, dash out of the temple.",
             url: "https://ayushkpai.github.io/treasure-rush",
+            github: "https://github.com/ayushkpai/treasure-rush",
             action: "Play Treasure Rush",
             category: "game",
             icon: '<path d="M6 3h12l4 6-10 12L2 9l4-6Z" /><path d="M2 9h20M10 3l-2 6 4 12M14 3l2 6-4 12" />',
@@ -1619,6 +1622,7 @@
             name: "Neon Ninja",
             blurb: "Sprint through a neon city, one leap ahead.",
             url: "https://ayushkpai.github.io/neon-ninja",
+            github: "https://github.com/ayushkpai/neon-ninja",
             action: "Play Neon Ninja",
             category: "game",
             icon: '<path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6Z" />',
@@ -1627,6 +1631,7 @@
             name: "Cosmic Survivor",
             blurb: "Outlast the cosmos in your rocket for 45 seconds.",
             url: "https://ayushkpai.github.io/cosmic-survivor",
+            github: "https://github.com/ayushkpai/cosmic-survivor",
             action: "Play Cosmic Survivor",
             category: "game",
             icon: '<path d="M12 2l1.5 4.5H18l-3.7 2.7 1.4 4.3L12 10.8 8.3 13.5l1.4-4.3L6 6.5h4.5Z" /><path d="M4 20h16M6 20l2-4M18 20l-2-4" />',
@@ -1635,6 +1640,7 @@
             name: "Robot Factory",
             blurb: "Keep the line moving — sort every robot.",
             url: "https://ayushkpai.github.io/robot-factory",
+            github: "https://github.com/ayushkpai/robot-factory",
             action: "Play Robot Factory",
             category: "game",
             icon: '<rect x="5" y="8" width="14" height="10" rx="2" /><path d="M9 8V6a3 3 0 0 1 6 0v2M9 13h.01M15 13h.01M12 18v3M8 21h8" /><circle cx="12" cy="4" r="1.5" />',
@@ -1643,6 +1649,7 @@
             name: "Retro Grand Prix",
             blurb: "Old-school Formula 1 thrills, lap after lap.",
             url: "https://ayushkpai.github.io/retro-grand-prix",
+            github: "https://github.com/ayushkpai/retro-grand-prix",
             action: "Play Retro Grand Prix",
             category: "game",
             icon: '<path d="M3 17h18M5 17a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm14 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM7 13l2-6h6l2 6M10 7h4" />',
@@ -1651,6 +1658,7 @@
             name: "Palm Tree",
             blurb: "Catch the coconuts before they hit the sand.",
             url: "https://ayushkpai.github.io/palm-tree",
+            github: "https://github.com/ayushkpai/palm-tree",
             action: "Play Palm Tree",
             category: "game",
             icon: '<path d="M12 21v-7" /><path d="M12 14c-1.5-2-4-3-7-3 1-2.5 3.5-4 7-4-2-1.5-3-3.5-3-6 2.5.5 4.5 2 6 4.5 1.5-2.5 3.5-4 6-4.5 0 2.5-1 4.5-3 6 3.5 0 6 1.5 7 4-3 0-5.5 1-7 3Z" /><circle cx="9" cy="18" r="1.5" /><circle cx="15" cy="19" r="1.5" />',
@@ -1680,13 +1688,31 @@
         const projectRevealVariants = ["left", "right", "up", "zoom", "tilt", "pop"];
 
         function projectCardMarkup(project, cardClass, revealVariant) {
+          const githubLink = project.github
+            ? `
+                <a
+                  href="${escapeHtml(safeUrl(project.github))}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="tooltip-btn inline-flex h-8 w-8 flex-none items-center justify-center rounded-full border-2 border-[#5966cc]/60 bg-[#5966cc]/5 text-[#5966cc] transition hover:border-[#eb58e3] hover:bg-[#eb58e3]/10 hover:text-[#eb58e3] dark:border-[#8c97ea]/50 dark:bg-[#8c97ea]/5 dark:text-[#8c97ea] dark:hover:border-[#eb58e3] dark:hover:bg-[#eb58e3]/10 dark:hover:text-[#eb58e3]"
+                  data-tooltip="GitHub"
+                  aria-label="Open ${escapeHtml(project.name)} on GitHub"
+                  title="GitHub"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current">
+                    <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z" />
+                  </svg>
+                </a>`
+            : "";
+
           return `
             <div class="${cardClass}" data-category="${escapeHtml(project.category || "other")}" data-reveal="${revealVariant || "up"}">
               <h2 class="flex items-center gap-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-6 w-6 flex-none">
                   ${project.icon}
                 </svg>
-                <span>${escapeHtml(project.name)}</span>
+                <span class="min-w-0 flex-1">${escapeHtml(project.name)}</span>
+                ${githubLink}
               </h2>
               <p class="mt-2 text-sm text-zinc-700 dark:text-zinc-200">${escapeHtml(project.blurb)}</p>
               <div class="mt-6 flex items-center gap-2">
