@@ -27,13 +27,18 @@ Commit the regenerated `styles.css` with any HTML class change, otherwise the de
 ## Conventions
 
 - Keep the page as a single `index.html` with inline CSS/JS unless asked to split it.
-- The home page has a single section headed "hello" with a hairline rule, then a `grid-cols-1 sm:grid-cols-2` grid. Projects live in the header "Projects" offcanvas.
-- Cards: `rounded-2xl card-copy border border-black p-6`. Cards are not clickable; every action is an internal pill button/link.
-- Buttons use the shared pill style: `rounded-full border-2 border-[#5966cc]/60 bg-[#5966cc]/5 px-5 py-2 ...` with pink (`#eb58e3`) hover and the `dark:` equivalents.
+- Page sections (in order): `#about`, `#links`, `#projects`, `#ap`, `#cake-lover`. The desktop sidebar is `#pageNav`; the mobile drawer (`#mobileNavDrawer`) clones its contents into `#mobileNavList` after projects render. Keep nav links/hashes in sync when adding/removing sections.
+- Projects are the single source of truth in the `projects` array in `index.html`. `renderProjects()` renders cards into `#projectsGrid`; filters render from project categories (`game`/`tool`/`book`, labels in `initProjectFilters()`). Project objects: `name`, `blurb`, `url`, `action`, `category`, `icon` (raw SVG inner markup). For playable/site projects, prefer the GitHub Pages URL (`https://ayushkpai.github.io/<repo>`).
+- Project blurbs: write short, catchy copy in the site's voice; do not copy GitHub repo descriptions.
+- Cake Lover section: use the BriBooks-hosted cover image URL; do not download a local copy unless asked. Do not hardcode Bribooks rating/appreciation counts.
+- Cards: `rounded-2xl card-copy border border-black p-6`. Cards are not clickable; actions are pill buttons/links. External links use `target="_blank"` with `rel="noopener noreferrer"`.
+- Buttons use the shared pill style: `rounded-full border-2 border-[#5966cc]/60 bg-[#5966cc]/5 px-5 py-2 ...` with pink (`#eb58e3`) hover and `dark:` equivalents.
+- Copy buttons use `.copy-link-btn` with `data-copy-url`; optional `data-copy-toast` and `data-tooltip` (default tooltip restored after copy). Reuse the existing delegated copy handler/toast.
 - Dark mode: `class` strategy on `<html>`, toggled by `#themeToggle`, persisted in `localStorage` under `theme`.
-- Overlay z-index ladder: scroll hint `z-50`, GitHub backdrop `z-[70]`, GitHub sheet `z-[80]`, toasts `z-[90]`, page loader `z-[100]`.
-- Animation: animations use `0.9s cubic-bezier(0.22, 1, 0.36, 1)` and are disabled under `prefers-reduced-motion`.
-- Scrollbars are intentionally hidden; `#scrollHint` fades out once you reach the bottom of the page.
+- Overlays: GitHub sheet (`#githubBackdrop`/`#githubSheet`), mobile nav drawer (`#mobileNavBackdrop`/`#mobileNavDrawer`), command palette (`#command`), toasts (`#toastContainer`), page loader. Z-index ladder: scroll hint `z-50`, backdrops `z-[70]`, sheets/drawer/command `z-[80]`, toasts `z-[90]`, loader `z-[100]`. Keep `anyOverlayOpen()` aligned with overlay visibility checks.
+- Scroll reveal uses `data-reveal` (`heading`, `up`, `left`, `right`, `zoom`, `blur`, `tilt`, `pop`) with `initScrollReveal()`; animations use `0.9s cubic-bezier(0.22, 1, 0.36, 1)` and are disabled under `prefers-reduced-motion`.
+- Command palette (`Cmd/Ctrl+K`) searches desktop nav links (`#pageNav a`).
+- Scrollbars are intentionally hidden; `#scrollHint` fades out at page bottom.
 - Copy is the owner's own: "Rubix" (not "Rubik's") is intentional — never correct it.
 
 ## Git
