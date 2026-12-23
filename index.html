@@ -896,7 +896,7 @@
             <input
               id="commandInput"
               type="text"
-              placeholder="grep this page..."
+              placeholder="Open a link..."
               autocomplete="off"
               class="h-14 flex-1 bg-transparent text-sm text-zinc-900 outline-none placeholder:text-zinc-400 dark:text-zinc-100 dark:placeholder:text-zinc-500"
             />
@@ -910,7 +910,7 @@
             id="commandEmpty"
             class="hidden px-4 pb-3 text-sm text-zinc-500 dark:text-zinc-400"
           >
-            No matches on this page.
+            No matching links.
           </p>
 
           <div class="flex items-center justify-between border-t border-zinc-100 px-5 py-3 text-[10px] text-zinc-400 dark:border-white/5 dark:text-zinc-500">
@@ -1290,34 +1290,21 @@
           }
         }
 
-        // The palette greps the rendered page: every heading, paragraph, link and
-        // chip becomes a result that jumps to and flashes its spot on the page.
+        // The palette is a quick-open for the sidebar links.
         function commandSectionName(el) {
-          if (el.closest("footer")) return "Footer";
-          const section = el.closest("section[id]");
-          if (!section) return "";
-          return section.id.charAt(0).toUpperCase() + section.id.slice(1);
+          if (el.closest("#pageNavProjects")) return "Project";
+          if (el.classList.contains("page-nav-sublink")) return "Link";
+          return "Section";
         }
 
         function pageSearchEntries() {
-          const nodes = Array.from(
-            document.querySelectorAll(
-              "main h2, main h3, main p, main a[href], .about-chip, footer p, footer a[href]"
-            )
-          );
-          const entries = nodes
-            .filter((el) => el.offsetParent !== null)
+          return Array.from(document.querySelectorAll("#pageNav a[href]"))
             .map((el) => ({
               el,
+              href: el.getAttribute("href"),
               text: (el.textContent || "").replace(/\s+/g, " ").trim(),
             }))
             .filter((entry) => entry.text.length > 1);
-
-          // Drop containers whose text is already covered by a nested entry.
-          return entries.filter(
-            (entry) =>
-              !entries.some((other) => other !== entry && entry.el.contains(other.el))
-          );
         }
 
         function highlightMatch(text, query) {
@@ -1372,7 +1359,12 @@
             }
             button.addEventListener("click", () => {
               closeCommand();
-              setTimeout(() => jumpToEntry(entry.el), 220);
+              if (entry.href.startsWith("#")) {
+                const target = document.querySelector(entry.href);
+                if (target) setTimeout(() => jumpToEntry(target), 220);
+              } else {
+                window.open(entry.href, "_blank", "noopener,noreferrer");
+              }
             });
             commandItemsContainer.appendChild(button);
           });
