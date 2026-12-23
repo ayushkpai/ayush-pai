@@ -46,7 +46,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=50947822" />
+    <link rel="stylesheet" href="styles.css?v=e4904a20" />
     <style>
       html {
         scroll-behavior: smooth;
@@ -157,6 +157,25 @@
       .dark .page-nav-sublink:hover {
         background-color: rgba(140, 151, 234, 0.14);
         color: #8c97ea;
+      }
+      #mobileNavDrawer .page-nav-link {
+        border-radius: 0.75rem;
+        padding: 0.6rem 0.75rem;
+        font-size: 0.9rem;
+      }
+      #mobileNavDrawer .page-nav-link::before {
+        left: 0.25rem;
+      }
+      #mobileNavDrawer .page-nav-link.is-active::before {
+        height: 1.1rem;
+      }
+      #mobileNavDrawer .page-nav-sublink {
+        border-radius: 0.5rem;
+        padding: 0.45rem 0.65rem;
+        font-size: 0.8rem;
+      }
+      #mobileNavDrawer ul ul {
+        gap: 0.1rem;
       }
       section[id] {
         scroll-margin-top: 5rem;
@@ -633,6 +652,28 @@
                   </div>
 
                   <div class="drop-in-sm fixed top-6 right-6 z-10 flex items-center gap-1.5 sm:gap-2 sm:right-8 lg:right-20" style="animation-delay: 0.1s">
+                      <button
+                        id="sectionMenuBtn"
+                        type="button"
+                        aria-label="Open section menu"
+                        aria-controls="mobileNavDrawer"
+                        aria-expanded="false"
+                        data-tooltip="Sections"
+                        class="tooltip-btn tooltip-bottom pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#5966cc]/60 bg-white/90 text-[#5966cc] shadow-[0_0_0_4px_rgba(89,102,204,0.08),0_8px_20px_rgba(89,102,204,0.1)] backdrop-blur-sm transition hover:border-[#eb58e3] hover:text-[#eb58e3] hover:shadow-[0_0_0_4px_rgba(235,88,227,0.1)] dark:border-[#8c97ea]/50 dark:bg-[#16122b]/80 dark:text-[#8c97ea] dark:hover:border-[#eb58e3] dark:hover:text-[#eb58e3] xl:hidden"
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                          class="h-5 w-5 flex-none"
+                        >
+                          <path d="M4 7h16M4 12h16M4 17h10" />
+                        </svg>
+                      </button>
                       <button
                         id="themeToggle"
                         type="button"
@@ -1194,6 +1235,48 @@
 
 
       <div
+        id="mobileNavBackdrop"
+        class="fixed inset-0 z-[70] hidden bg-zinc-950/50 opacity-0 backdrop-blur-sm transition-opacity duration-300"
+      ></div>
+
+      <div
+        id="mobileNavDrawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Page sections"
+        class="fixed inset-y-0 left-0 z-[80] flex h-dvh w-64 max-w-[82vw] -translate-x-full flex-col overflow-hidden rounded-r-3xl border-r border-black/10 bg-white/95 shadow-[0_10px_40px_rgba(9,9,11,0.18)] backdrop-blur-xl transition-transform duration-300 ease-out dark:border-white/10 dark:bg-[#0e0d1a]/95 dark:shadow-[0_10px_40px_rgba(0,0,0,0.45)]"
+      >
+        <header class="sticky top-0 z-10 flex flex-none shrink-0 items-center justify-between bg-white/95 px-5 pt-5 pb-4 dark:bg-[#0e0d1a]/95">
+          <span class="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+            Contents
+          </span>
+          <button
+            id="mobileNavCloseBtn"
+            type="button"
+            aria-label="Close section menu"
+            class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-zinc-200/80 text-zinc-400 transition hover:border-[#eb58e3]/60 hover:text-[#eb58e3] dark:border-[#5966cc]/30 dark:hover:border-[#eb58e3] dark:hover:text-[#eb58e3]"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-5 w-5">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </header>
+        <nav id="mobileNavList" aria-label="Page sections" class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4"></nav>
+        <div class="sticky bottom-0 z-10 mt-auto flex flex-none shrink-0 items-center gap-2 border-t border-black/10 bg-white/95 px-5 py-4 dark:border-white/10 dark:bg-[#0e0d1a]/95">
+          <img
+            src="images/logo.png"
+            alt="Ayush Pai"
+            width="1254"
+            height="1254"
+            loading="lazy"
+            decoding="async"
+            class="h-7 w-7 flex-none rounded-full border border-[#5966cc]/40 object-cover dark:border-[#8c97ea]/40"
+          />
+          <span class="text-[0.7rem] font-semibold text-zinc-900 dark:text-zinc-100">Ayush Pai</span>
+        </div>
+      </div>
+
+      <div
         id="toastContainer"
         role="status"
         aria-live="polite"
@@ -1426,7 +1509,22 @@
             .join("");
         }
 
-        const pageNavLinks = Array.from(document.querySelectorAll("#pageNav a[href^='#']"));
+        const mobileNavList = document.getElementById("mobileNavList");
+        const pageNav = document.getElementById("pageNav");
+        if (mobileNavList && pageNav) {
+          const sourceList = pageNav.querySelector(":scope > ul");
+          if (sourceList) {
+            const clone = sourceList.cloneNode(true);
+            clone.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+            clone.classList.remove("min-h-0", "flex-1", "overflow-y-auto");
+            clone.classList.add("gap-1.5");
+            mobileNavList.replaceChildren(clone);
+          }
+        }
+
+        const pageNavLinks = Array.from(
+          document.querySelectorAll("#pageNav a[href^='#'], #mobileNavList a[href^='#']")
+        );
         if (pageNavLinks.length && "IntersectionObserver" in window) {
           const navSections = pageNavLinks
             .map((link) => document.querySelector(link.getAttribute("href")))
@@ -1464,7 +1562,13 @@
 
         function anyOverlayOpen() {
           const backdrop = document.getElementById("githubBackdrop");
-          return !!backdrop && !backdrop.classList.contains("hidden");
+          const mobileBackdrop = document.getElementById("mobileNavBackdrop");
+          const commandEl = document.getElementById("command");
+          return (
+            (!!backdrop && !backdrop.classList.contains("hidden")) ||
+            (!!mobileBackdrop && !mobileBackdrop.classList.contains("hidden")) ||
+            (!!commandEl && !commandEl.classList.contains("invisible"))
+          );
         }
         function restoreScrollIfIdle() {
           if (!anyOverlayOpen()) document.body.style.overflow = "";
@@ -1474,6 +1578,7 @@
           if (e.key === "Escape") {
             closeCommand();
             closeGithubSheet();
+            closeMobileNav();
           }
         });
 
@@ -1518,6 +1623,81 @@
         }
         if (githubSheet) {
           githubSheet.addEventListener("keydown", (e) => trapFocus(githubSheet, e));
+        }
+
+        // Mobile section offcanvas
+        const sectionMenuBtn = document.getElementById("sectionMenuBtn");
+        const mobileNavBackdrop = document.getElementById("mobileNavBackdrop");
+        const mobileNavDrawer = document.getElementById("mobileNavDrawer");
+        const mobileNavCloseBtn = document.getElementById("mobileNavCloseBtn");
+        let mobileNavReturnFocus = null;
+
+        function openMobileNav() {
+          if (!mobileNavBackdrop || !mobileNavDrawer) return;
+          mobileNavReturnFocus = document.activeElement;
+          mobileNavBackdrop.classList.remove("hidden");
+          void mobileNavDrawer.offsetWidth;
+          mobileNavBackdrop.classList.remove("opacity-0");
+          mobileNavDrawer.classList.remove("-translate-x-full");
+          document.body.style.overflow = "hidden";
+          if (sectionMenuBtn) sectionMenuBtn.setAttribute("aria-expanded", "true");
+          if (mobileNavCloseBtn) setTimeout(() => mobileNavCloseBtn.focus(), 50);
+        }
+
+        function closeMobileNav(options) {
+          if (!mobileNavBackdrop || !mobileNavDrawer) return;
+          if (mobileNavBackdrop.classList.contains("hidden")) return;
+          const restoreFocus = !options || options.restoreFocus !== false;
+          mobileNavDrawer.classList.add("-translate-x-full");
+          mobileNavBackdrop.classList.add("opacity-0");
+          if (sectionMenuBtn) sectionMenuBtn.setAttribute("aria-expanded", "false");
+          setTimeout(() => {
+            mobileNavBackdrop.classList.add("hidden");
+            restoreScrollIfIdle();
+            if (
+              restoreFocus &&
+              mobileNavReturnFocus &&
+              typeof mobileNavReturnFocus.focus === "function"
+            ) {
+              mobileNavReturnFocus.focus();
+            }
+            mobileNavReturnFocus = null;
+          }, 300);
+        }
+
+        if (sectionMenuBtn) sectionMenuBtn.addEventListener("click", openMobileNav);
+        if (mobileNavCloseBtn) mobileNavCloseBtn.addEventListener("click", () => closeMobileNav());
+        if (mobileNavBackdrop) {
+          mobileNavBackdrop.addEventListener("click", (e) => {
+            if (e.target === mobileNavBackdrop) closeMobileNav();
+          });
+        }
+        if (mobileNavDrawer) {
+          mobileNavDrawer.addEventListener("keydown", (e) => trapFocus(mobileNavDrawer, e));
+          mobileNavDrawer.addEventListener("click", (e) => {
+            const link = e.target instanceof Element ? e.target.closest("a[href]") : null;
+            if (!link) return;
+            const href = link.getAttribute("href") || "";
+            if (!href.startsWith("#")) {
+              closeMobileNav();
+              return;
+            }
+            const target = document.getElementById(href.slice(1));
+            if (!target) return;
+            e.preventDefault();
+            closeMobileNav({ restoreFocus: false });
+            document.body.style.overflow = "";
+            if (history.pushState) history.pushState(null, "", href);
+            const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+          });
+        }
+
+        const xlQuery = window.matchMedia("(min-width: 1280px)");
+        if (xlQuery.addEventListener) {
+          xlQuery.addEventListener("change", (e) => {
+            if (e.matches) closeMobileNav({ restoreFocus: false });
+          });
         }
 
         // Command palette (⌘K)
