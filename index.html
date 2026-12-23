@@ -234,6 +234,72 @@
         background-color: rgba(140, 151, 234, 0.1);
         color: #fff;
       }
+      .project-filter {
+        display: inline-flex;
+        cursor: pointer;
+        align-items: center;
+        gap: 0.35rem;
+        border-radius: 9999px;
+        border: 2px solid rgba(89, 102, 204, 0.6);
+        background-color: rgba(89, 102, 204, 0.05);
+        padding: 0.35rem 0.85rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 1.25rem;
+        color: #5966cc;
+        transition:
+          border-color 0.2s ease,
+          background-color 0.2s ease,
+          color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .project-filter:hover {
+        border-color: #eb58e3;
+        background-color: rgba(235, 88, 227, 0.1);
+        color: #eb58e3;
+      }
+      .project-filter:focus-visible {
+        outline: 2px solid #eb58e3;
+        outline-offset: 2px;
+      }
+      .project-filter.is-active {
+        border-color: #eb58e3;
+        background-color: rgba(235, 88, 227, 0.16);
+        color: #eb58e3;
+        box-shadow:
+          0 0 0 4px rgba(235, 88, 227, 0.1),
+          0 8px 20px rgba(235, 88, 227, 0.16);
+      }
+      .project-filter-count {
+        border-radius: 9999px;
+        background-color: rgba(89, 102, 204, 0.12);
+        padding: 0.05rem 0.4rem;
+        font-size: 0.65rem;
+        font-weight: 700;
+        line-height: 1.1rem;
+      }
+      .project-filter:hover .project-filter-count,
+      .project-filter.is-active .project-filter-count {
+        background-color: rgba(235, 88, 227, 0.18);
+      }
+      .dark .project-filter {
+        border-color: rgba(140, 151, 234, 0.5);
+        background-color: rgba(140, 151, 234, 0.05);
+        color: #8c97ea;
+      }
+      .dark .project-filter:hover,
+      .dark .project-filter.is-active {
+        border-color: #eb58e3;
+        background-color: rgba(235, 88, 227, 0.16);
+        color: #eb58e3;
+      }
+      .dark .project-filter-count {
+        background-color: rgba(140, 151, 234, 0.14);
+      }
+      .dark .project-filter:hover .project-filter-count,
+      .dark .project-filter.is-active .project-filter-count {
+        background-color: rgba(235, 88, 227, 0.2);
+      }
       #heroGlow {
         z-index: 1;
         background: radial-gradient(
@@ -1006,6 +1072,10 @@
                       <h2 class="section-label font-mono text-xs font-semibold tracking-[0.05em] text-zinc-500 dark:text-zinc-400">$ ls projects/</h2>
                       <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
                     </div>
+                    <div class="mb-5 flex flex-wrap items-center gap-2" data-reveal="up">
+                      <div id="projectFilters" role="group" aria-label="Filter projects" class="flex flex-wrap gap-2"></div>
+                      <p id="projectFilterStatus" class="sr-only" aria-live="polite"></p>
+                    </div>
                     <div id="projectsGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <noscript class="sm:col-span-2">
                         <p class="card-copy rounded-2xl border border-black p-6 text-sm text-zinc-700 dark:text-zinc-200">
@@ -1292,6 +1362,7 @@
             blurb: "Loved it? Liked it? Tried it? Cast your vote.",
             url: "https://ayushkpai.github.io/voter",
             action: "Visit Voter",
+            category: "tool",
             icon: '<rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 11l2 2 4-4" />',
           },
           {
@@ -1299,6 +1370,7 @@
             blurb: "Floor it and chase the finish line.",
             url: "https://ayushkpai.github.io/speed-racer-x",
             action: "Play Speed Racer X",
+            category: "game",
             icon: '<path d="M3 17h18M5 17l2-8h10l2 8M7 9V6a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v3M9 13h.01M15 13h.01" />',
           },
           {
@@ -1306,6 +1378,7 @@
             blurb: "Grab the loot, dash out of the temple.",
             url: "https://ayushkpai.github.io/treasure-rush",
             action: "Play Treasure Rush",
+            category: "game",
             icon: '<path d="M6 3h12l4 6-10 12L2 9l4-6Z" /><path d="M2 9h20M10 3l-2 6 4 12M14 3l2 6-4 12" />',
           },
           {
@@ -1313,6 +1386,7 @@
             blurb: "Sprint through a neon city, one leap ahead.",
             url: "https://ayushkpai.github.io/neon-ninja",
             action: "Play Neon Ninja",
+            category: "game",
             icon: '<path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6Z" />',
           },
           {
@@ -1320,6 +1394,7 @@
             blurb: "Outlast the cosmos in your rocket for 45 seconds.",
             url: "https://ayushkpai.github.io/cosmic-survivor",
             action: "Play Cosmic Survivor",
+            category: "game",
             icon: '<path d="M12 2l1.5 4.5H18l-3.7 2.7 1.4 4.3L12 10.8 8.3 13.5l1.4-4.3L6 6.5h4.5Z" /><path d="M4 20h16M6 20l2-4M18 20l-2-4" />',
           },
           {
@@ -1327,6 +1402,7 @@
             blurb: "Keep the line moving — sort every robot.",
             url: "https://ayushkpai.github.io/robot-factory",
             action: "Play Robot Factory",
+            category: "game",
             icon: '<rect x="5" y="8" width="14" height="10" rx="2" /><path d="M9 8V6a3 3 0 0 1 6 0v2M9 13h.01M15 13h.01M12 18v3M8 21h8" /><circle cx="12" cy="4" r="1.5" />',
           },
           {
@@ -1334,6 +1410,7 @@
             blurb: "Old-school Formula 1 thrills, lap after lap.",
             url: "https://ayushkpai.github.io/retro-grand-prix",
             action: "Play Retro Grand Prix",
+            category: "game",
             icon: '<path d="M3 17h18M5 17a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm14 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM7 13l2-6h6l2 6M10 7h4" />',
           },
           {
@@ -1341,6 +1418,7 @@
             blurb: "A pocket encyclopedia of funny jokes.",
             url: "https://ayushkpai.github.io/encyclopedia",
             action: "Visit Encyclopedia",
+            category: "book",
             icon: '<circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />',
           },
         ];
@@ -1369,7 +1447,7 @@
 
         function projectCardMarkup(project, cardClass, revealVariant) {
           return `
-            <div class="${cardClass}" data-reveal="${revealVariant || "up"}">
+            <div class="${cardClass}" data-category="${escapeHtml(project.category || "other")}" data-reveal="${revealVariant || "up"}">
               <h2 class="flex items-center gap-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-6 w-6 flex-none">
                   ${project.icon}
@@ -1420,6 +1498,71 @@
         }
 
         renderProjects();
+
+        function initProjectFilters() {
+          const container = document.getElementById("projectFilters");
+          const status = document.getElementById("projectFilterStatus");
+          if (!container) return;
+
+          const categoryLabels = { all: "All", game: "Games", book: "Joker", tool: "Tools" };
+          const categories = ["all", "game", "book", "tool"].filter(
+            (category) =>
+              category === "all" || projects.some((project) => project.category === category)
+          );
+
+          container.innerHTML = categories
+            .map((category, index) => {
+              const count =
+                category === "all"
+                  ? projects.length
+                  : projects.filter((project) => project.category === category).length;
+              return `
+                <button
+                  type="button"
+                  class="project-filter${index === 0 ? " is-active" : ""}"
+                  data-project-filter="${category}"
+                  aria-pressed="${index === 0 ? "true" : "false"}"
+                >
+                  ${escapeHtml(categoryLabels[category])}
+                  <span class="project-filter-count">${count}</span>
+                </button>`;
+            })
+            .join("");
+
+          container.addEventListener("click", (event) => {
+            const button =
+              event.target instanceof Element
+                ? event.target.closest("[data-project-filter]")
+                : null;
+            if (!button) return;
+
+            const filter = button.dataset.projectFilter;
+            container.querySelectorAll("[data-project-filter]").forEach((chip) => {
+              const active = chip === button;
+              chip.classList.toggle("is-active", active);
+              chip.setAttribute("aria-pressed", active ? "true" : "false");
+            });
+
+            let shown = 0;
+            document.querySelectorAll("#projectsGrid [data-category]").forEach((card) => {
+              const visible = filter === "all" || card.dataset.category === filter;
+              card.classList.toggle("hidden", !visible);
+              if (visible) shown += 1;
+            });
+
+            if (status) {
+              const label = categoryLabels[filter] || filter;
+              status.textContent =
+                filter === "all"
+                  ? `Showing all ${shown} projects.`
+                  : `Showing ${shown} ${
+                      shown === 1 ? label.toLowerCase().replace(/s$/, "") : label.toLowerCase()
+                    }.`;
+            }
+          });
+        }
+
+        initProjectFilters();
 
         document.addEventListener("click", (event) => {
           const button = event.target instanceof Element ? event.target.closest(".copy-link-btn") : null;
