@@ -46,7 +46,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=df89e168" />
+    <link rel="stylesheet" href="styles.css?v=0e2c09b1" />
     <style>
       html {
         scroll-behavior: smooth;
@@ -471,19 +471,16 @@
         height: calc(100vh - 7rem);
         height: calc(100dvh - 7rem);
       }
-      @keyframes wallpaper-spin-in {
+      @keyframes wallpaper-fade-in {
         from {
-          transform: scale(0.05) rotate(0deg);
           opacity: 0;
         }
         to {
-          transform: scale(1) rotate(360deg);
           opacity: 1;
         }
       }
       .hero-wallpaper {
-        transform-origin: center;
-        animation: wallpaper-spin-in 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+        animation: wallpaper-fade-in 5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
       }
       .reveal-ready [data-reveal] {
         opacity: 0;
@@ -815,33 +812,35 @@
           decoding="async"
           class="hero-wallpaper absolute inset-0 h-full w-full object-cover"
         />
-        <div class="absolute inset-0 bg-white/20 dark:bg-[#0e0d1a]/25"></div>
+        <div class="absolute inset-0 bg-white/10 dark:bg-[#0e0d1a]/15"></div>
         <div
           id="heroGlow"
           aria-hidden="true"
           class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500"
         ></div>
-        <div class="relative z-10 flex h-full items-center justify-center gap-4 px-4">
-          <img
-            src="images/logo.png"
-            alt="Ayush Pai logo"
-            width="1254"
-            height="1254"
-            decoding="async"
-            class="h-12 w-12 flex-none rounded-full border border-[#5966cc]/40 object-cover dark:border-[#8c97ea]/40"
-          />
-          <div class="border-l-2 border-[#5966cc] pl-4 text-left dark:border-[#8c97ea]">
-            <p class="text-2xl font-bold tracking-tight text-[#5966cc] sm:text-3xl dark:text-[#8c97ea]">
-              Ayush
-            </p>
-            <p class="text-3xl font-bold tracking-tight text-[#eb58e3] sm:text-4xl dark:text-[#eb58e3]">
-              Pai
-            </p>
+        <div class="relative z-10 flex h-full items-center justify-center px-4">
+          <div class="flex items-center justify-center gap-4 rounded-3xl bg-white/70 px-6 py-5 shadow-[0_12px_40px_rgba(9,9,11,0.16)] backdrop-blur-md dark:bg-[#0e0d1a]/40 dark:shadow-[0_12px_40px_rgba(0,0,0,0.35)]">
+            <img
+              src="images/logo.png"
+              alt="Ayush Pai logo"
+              width="1254"
+              height="1254"
+              decoding="async"
+              class="h-12 w-12 flex-none rounded-full border border-[#5966cc]/40 object-cover dark:border-[#8c97ea]/40"
+            />
+            <div class="border-l-2 border-[#5966cc] pl-4 text-left dark:border-[#8c97ea]">
+              <p class="text-2xl font-bold tracking-tight text-[#5966cc] sm:text-3xl dark:text-[#8c97ea]">
+                Ayush
+              </p>
+              <p class="text-3xl font-bold tracking-tight text-[#eb58e3] sm:text-4xl dark:text-[#eb58e3]">
+                Pai
+              </p>
+            </div>
           </div>
         </div>
         <div
           id="scrollHint"
-          class="pointer-events-none absolute top-[58%] left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 text-zinc-900 transition-opacity duration-300 dark:text-zinc-100"
+          class="pointer-events-none absolute top-[66%] left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 rounded-full bg-white/70 px-4 py-2 text-zinc-900 backdrop-blur-md transition-opacity duration-300 dark:bg-[#0e0d1a]/40 dark:text-zinc-100"
         >
           <span class="text-[0.6rem] font-semibold uppercase tracking-[0.25em]">scroll</span>
           <svg
