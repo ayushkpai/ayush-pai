@@ -46,7 +46,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=6ddba338" />
+    <link rel="stylesheet" href="styles.css?v=b81bdd25" />
     <style>
       html {
         scroll-behavior: smooth;
@@ -1613,6 +1613,51 @@
       </div>
 
       <div
+        id="laptopModal"
+        class="pointer-events-none fixed inset-0 z-[80] invisible flex items-center justify-center bg-black/60 px-4 opacity-0 backdrop-blur-sm transition-opacity duration-200"
+        aria-hidden="true"
+      >
+        <button
+          type="button"
+          id="laptopModalBackdrop"
+          class="absolute inset-0 cursor-default"
+          aria-label="Close dialog"
+          tabindex="-1"
+        ></button>
+        <div
+          id="laptopModalDialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="laptopModalTitle"
+          aria-describedby="laptopModalDesc"
+          class="relative z-10 w-full max-w-sm translate-y-2 scale-[0.98] rounded-2xl border border-black bg-white p-6 text-left opacity-0 shadow-2xl transition duration-200 dark:border-white/10 dark:bg-[#141225]"
+        >
+          <h2 id="laptopModalTitle" class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+            Use a laptop for a better experience.
+          </h2>
+          <p id="laptopModalDesc" class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+            These games are easier to play with a keyboard and a larger screen.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center justify-end gap-2">
+            <button
+              type="button"
+              id="laptopModalClose"
+              class="rounded-full border-2 border-[#5966cc]/60 bg-[#5966cc]/5 px-4 py-2 text-sm font-semibold text-[#5966cc] transition hover:border-[#eb58e3] hover:bg-[#eb58e3]/10 hover:text-[#eb58e3] dark:border-[#8c97ea]/50 dark:bg-[#8c97ea]/5 dark:text-[#8c97ea] dark:hover:border-[#eb58e3] dark:hover:bg-[#eb58e3]/10 dark:hover:text-[#eb58e3]"
+            >
+              Use a laptop
+            </button>
+            <button
+              type="button"
+              id="laptopModalContinue"
+              class="rounded-full border-2 border-[#eb58e3]/60 bg-[#eb58e3]/5 px-4 py-2 text-sm font-semibold text-[#eb58e3] transition hover:border-[#eb58e3] hover:bg-[#eb58e3]/15"
+            >
+              Continue anyway
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
         id="toastContainer"
         role="status"
         aria-live="polite"
@@ -1748,7 +1793,7 @@
               </h2>
               <p class="mt-2 text-sm text-zinc-700 dark:text-zinc-200">${escapeHtml(project.blurb)}</p>
               <div class="mt-6 flex items-center gap-2">
-                <a href="${escapeHtml(safeUrl(project.url))}" target="_blank" rel="noopener noreferrer" class="${projectPillClass}">
+                <a href="${escapeHtml(safeUrl(project.url))}" target="_blank" rel="noopener noreferrer" class="${projectPillClass}"${project.category === "game" ? ' data-game-link="true"' : ""}>
                   ${escapeHtml(project.action)}
                   <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="h-4 w-4 stroke-current transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                     <path d="M6 5h5v5M11 5 5 11" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -1889,6 +1934,81 @@
             });
         });
 
+        function isPhoneOrTablet() {
+          const ua = navigator.userAgent || "";
+          if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return true;
+          // iPadOS 13+ reports itself as a Mac, but has touch points.
+          if (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) return true;
+          return false;
+        }
+
+        document.addEventListener("click", (event) => {
+          if (!isPhoneOrTablet()) return;
+          const gameLink =
+            event.target instanceof Element ? event.target.closest("[data-game-link]") : null;
+          if (!gameLink) return;
+          event.preventDefault();
+          openLaptopModal(gameLink.href, gameLink);
+        });
+
+        const laptopModal = document.getElementById("laptopModal");
+        const laptopModalDialog = document.getElementById("laptopModalDialog");
+        const laptopModalBackdrop = document.getElementById("laptopModalBackdrop");
+        const laptopModalClose = document.getElementById("laptopModalClose");
+        const laptopModalContinue = document.getElementById("laptopModalContinue");
+        let laptopModalHref = "";
+        let laptopModalReturnFocus = null;
+
+        function openLaptopModal(href, trigger) {
+          if (!laptopModal || !laptopModalDialog) return;
+          laptopModalHref = href || "";
+          laptopModalReturnFocus = trigger || document.activeElement;
+          laptopModal.classList.remove("invisible", "pointer-events-none");
+          laptopModal.classList.add("pointer-events-auto");
+          laptopModal.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+          requestAnimationFrame(() => {
+            laptopModal.classList.remove("opacity-0");
+            laptopModalDialog.classList.remove("opacity-0", "translate-y-2", "scale-[0.98]");
+            laptopModalDialog.classList.add("opacity-100", "translate-y-0", "scale-100");
+            if (laptopModalClose) laptopModalClose.focus({ preventScroll: true });
+          });
+        }
+
+        function closeLaptopModal() {
+          if (!laptopModal || laptopModal.classList.contains("invisible") || !laptopModalDialog) return;
+          laptopModal.classList.add("opacity-0", "pointer-events-none");
+          laptopModal.classList.remove("pointer-events-auto");
+          laptopModal.setAttribute("aria-hidden", "true");
+          laptopModalDialog.classList.add("opacity-0", "translate-y-2", "scale-[0.98]");
+          laptopModalDialog.classList.remove("opacity-100", "translate-y-0", "scale-100");
+          laptopModalHref = "";
+          setTimeout(() => {
+            laptopModal.classList.add("invisible");
+            restoreScrollIfIdle();
+            if (laptopModalReturnFocus && typeof laptopModalReturnFocus.focus === "function") {
+              laptopModalReturnFocus.focus({ preventScroll: true });
+            }
+            laptopModalReturnFocus = null;
+          }, 200);
+        }
+
+        if (laptopModalClose) laptopModalClose.addEventListener("click", closeLaptopModal);
+        if (laptopModalBackdrop) laptopModalBackdrop.addEventListener("click", closeLaptopModal);
+        if (laptopModalContinue) {
+          laptopModalContinue.addEventListener("click", () => {
+            const href = laptopModalHref;
+            closeLaptopModal();
+            if (href) window.open(href, "_blank", "noopener,noreferrer");
+          });
+        }
+        if (laptopModal) {
+          laptopModal.addEventListener("click", (event) => {
+            if (event.target === laptopModal) closeLaptopModal();
+          });
+          laptopModal.addEventListener("keydown", (event) => trapFocus(laptopModalDialog, event));
+        }
+
         function initScrollReveal() {
           if (!document.documentElement.classList.contains("reveal-ready")) return;
           const reveals = Array.from(document.querySelectorAll("[data-reveal]"));
@@ -2018,11 +2138,13 @@
           const mobileBackdrop = document.getElementById("mobileNavBackdrop");
           const commandEl = document.getElementById("command");
           const lightbox = document.getElementById("lightbox");
+          const laptopModalEl = document.getElementById("laptopModal");
           return (
             (!!backdrop && !backdrop.classList.contains("hidden")) ||
             (!!mobileBackdrop && !mobileBackdrop.classList.contains("hidden")) ||
             (!!commandEl && !commandEl.classList.contains("invisible")) ||
-            (!!lightbox && !lightbox.classList.contains("invisible"))
+            (!!lightbox && !lightbox.classList.contains("invisible")) ||
+            (!!laptopModalEl && !laptopModalEl.classList.contains("invisible"))
           );
         }
         function restoreScrollIfIdle() {
@@ -2095,6 +2217,7 @@
 
         window.addEventListener("keydown", (e) => {
           if (e.key === "Escape") {
+            closeLaptopModal();
             closeLightbox();
             closeCommand();
             closeGithubSheet();
