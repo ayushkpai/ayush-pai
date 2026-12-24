@@ -1365,7 +1365,7 @@
                 data-reveal="blur"
               >
                 <p class="text-sm text-zinc-600 dark:text-zinc-300">
-                  © 2026 Ayush Pai. All rights reserved.
+                  © <span data-current-year></span> Ayush Pai. All rights reserved.
                 </p>
               </div>
             </div>
@@ -2001,6 +2001,10 @@
 
           navSections.forEach((section) => navObserver.observe(section));
         }
+
+        document
+          .querySelectorAll("[data-current-year]")
+          .forEach((el) => (el.textContent = String(new Date().getFullYear())));
 
         const scrollHint = document.getElementById("scrollHint");
         const scrollProgress = document.getElementById("scrollProgress");
