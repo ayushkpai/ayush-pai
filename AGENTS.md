@@ -10,7 +10,7 @@ Personal site for Ayush Pai — https://ayushpai.com (GitHub Pages, `main` branc
 ## Files
 
 - `index.html` — the whole site: markup, inline `<style>`, inline `<script>`, overlays, and theme controls.
-- `404.html` — meta refresh to `/`.
+- `404.html` — self-contained 404 page in the site's theme (inline CSS, logo, gradient `404`, single `Back Home` link); no redirect, no build dependency. Only link on the page must be Back Home.
 - `images/` — assets referenced by `index.html`.
 - `src/input.css`, `tailwind.config.js` — Tailwind source; output is `styles.css`.
 
