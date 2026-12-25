@@ -46,7 +46,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=a978b827" />
+    <link rel="stylesheet" href="styles.css?v=ae1a1b7b" />
     <style>
       html {
         scroll-behavior: smooth;
@@ -2004,6 +2004,120 @@
       </div>
 
       <div
+        id="projectInfoModal"
+        class="pointer-events-none fixed inset-0 z-[80] invisible flex items-center justify-center bg-black/60 px-4 py-6 opacity-0 backdrop-blur-sm transition-opacity duration-200 motion-reduce:transition-none"
+        aria-hidden="true"
+      >
+        <button
+          type="button"
+          id="projectInfoBackdrop"
+          class="absolute inset-0 cursor-default"
+          aria-label="Close project info"
+          tabindex="-1"
+        ></button>
+        <div
+          id="projectInfoDialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="projectInfoTitle"
+          aria-describedby="projectInfoBlurb"
+          class="relative z-10 flex max-h-[min(86vh,44rem)] w-full max-w-lg translate-y-2 scale-[0.98] flex-col overflow-hidden rounded-2xl border border-black bg-white opacity-0 shadow-2xl transition duration-200 motion-reduce:transition-none dark:border-white/10 dark:bg-[#141225]"
+        >
+          <div class="flex items-start gap-4 border-b border-black/10 p-5 dark:border-white/10">
+            <span
+              id="projectInfoIcon"
+              class="flex h-11 w-11 flex-none items-center justify-center rounded-2xl border border-[#5966cc]/40 bg-[#5966cc]/10 text-[#5966cc] dark:border-[#8c97ea]/40 dark:bg-[#8c97ea]/10 dark:text-[#8c97ea]"
+            ></span>
+            <div class="min-w-0 flex-1">
+              <p
+                id="projectInfoCategory"
+                class="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400"
+              >
+                Project
+              </p>
+              <h2
+                id="projectInfoTitle"
+                class="mt-0.5 text-xl font-semibold text-zinc-900 dark:text-zinc-100"
+              ></h2>
+            </div>
+            <button
+              type="button"
+              id="projectInfoClose"
+              class="flex h-9 w-9 flex-none items-center justify-center rounded-full border-2 border-[#5966cc]/60 bg-[#5966cc]/5 text-[#5966cc] transition hover:border-[#eb58e3] hover:bg-[#eb58e3]/10 hover:text-[#eb58e3] dark:border-[#8c97ea]/50 dark:bg-[#8c97ea]/5 dark:text-[#8c97ea] dark:hover:border-[#eb58e3] dark:hover:bg-[#eb58e3]/10 dark:hover:text-[#eb58e3]"
+              aria-label="Close project info"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-4 w-4">
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </div>
+          <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5">
+            <p
+              id="projectInfoBlurb"
+              class="text-sm font-semibold text-zinc-900 dark:text-zinc-100"
+            ></p>
+            <p
+              id="projectInfoAbout"
+              class="mt-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-200"
+            ></p>
+            <div class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <h3 class="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+                  Highlights
+                </h3>
+                <ul
+                  id="projectInfoHighlights"
+                  class="mt-2.5 space-y-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-200"
+                ></ul>
+              </div>
+              <div>
+                <h3 class="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+                  Built with
+                </h3>
+                <div id="projectInfoTech" class="mt-2.5 flex flex-wrap gap-2"></div>
+                <div id="projectInfoControlsWrap" class="mt-5 hidden">
+                  <h3 class="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+                    Controls
+                  </h3>
+                  <ul
+                    id="projectInfoControls"
+                    class="mt-2.5 space-y-2 text-sm text-zinc-700 dark:text-zinc-200"
+                  ></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 border-t border-black/10 p-4 dark:border-white/10">
+            <a
+              id="projectInfoVisit"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group inline-flex min-w-0 flex-1 items-center justify-center gap-2 rounded-full border-2 border-[#5966cc]/60 bg-[#5966cc]/5 px-5 py-2 text-sm font-semibold text-[#5966cc] shadow-[0_0_0_4px_rgba(89,102,204,0.08),0_8px_20px_rgba(89,102,204,0.12)] transition hover:border-[#eb58e3] hover:bg-[#eb58e3]/10 hover:text-[#eb58e3] hover:shadow-[0_0_0_4px_rgba(235,88,227,0.1),0_10px_25px_rgba(235,88,227,0.18)] active:bg-[#eb58e3]/20 dark:border-[#8c97ea]/50 dark:bg-[#8c97ea]/5 dark:text-[#8c97ea] dark:hover:border-[#eb58e3] dark:hover:bg-[#eb58e3]/10 dark:hover:text-[#eb58e3]"
+            >
+              <span id="projectInfoVisitLabel">Open project</span>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="h-4 w-4 stroke-current transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <path d="M6 5h5v5M11 5 5 11" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
+            <a
+              id="projectInfoGithub"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tooltip-btn inline-flex h-10 w-10 flex-none items-center justify-center rounded-full border-2 border-[#5966cc]/60 bg-[#5966cc]/5 text-[#5966cc] transition hover:border-[#eb58e3] hover:bg-[#eb58e3]/10 hover:text-[#eb58e3] dark:border-[#8c97ea]/50 dark:bg-[#8c97ea]/5 dark:text-[#8c97ea] dark:hover:border-[#eb58e3] dark:hover:bg-[#eb58e3]/10 dark:hover:text-[#eb58e3]"
+              data-tooltip="GitHub"
+              aria-label="Open project on GitHub"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current">
+                <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div
         id="toastContainer"
         role="status"
         aria-live="polite"
@@ -2022,6 +2136,16 @@
             action: "Visit Voter",
             category: "tool",
             icon: '<rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 11l2 2 4-4" />',
+            info: {
+              about:
+                "A small voting app with two ways to weigh in. Item Voting lets you add items and gather feedback on each one, while Just Vote is a quick check-in: Good, OK, or Needs Improvement. It has one build on Ruby on Rails and another in HTML, CSS, and JavaScript.",
+              highlights: [
+                "Two ways to vote: Item Voting and Just Vote",
+                "Three feedback options: Good, OK, and Needs Improvement",
+                "Add items and see community results in one place",
+              ],
+              tech: ["Ruby on Rails", "HTML", "CSS", "JavaScript"],
+            },
           },
           {
             name: "Speed Racer X",
@@ -2031,6 +2155,23 @@
             action: "Play Speed Racer X",
             category: "game",
             icon: '<path d="M3 17h18M5 17l2-8h10l2 8M7 9V6a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v3M9 13h.01M15 13h.01" />',
+            info: {
+              about:
+                "A neon highway arcade racer built for quick 60-second runs. Pick your machine, weave through traffic, bank near misses, and burn nitro to chase a new best score.",
+              highlights: [
+                "60-second runs with three lives",
+                "Combo multiplier up to ×5",
+                "Nitro boosts and near-miss tracking",
+                "A garage of machines to choose from",
+              ],
+              tech: ["HTML", "CSS", "JavaScript"],
+              controls: [
+                { keys: ["←", "→", "A", "D"], action: "Steer" },
+                { keys: ["Space"], action: "Nitro" },
+                { keys: ["P"], action: "Pause" },
+                { keys: ["Drag"], action: "Steer on touch" },
+              ],
+            },
           },
           {
             name: "Treasure Rush",
@@ -2040,6 +2181,21 @@
             action: "Play Treasure Rush",
             category: "game",
             icon: '<path d="M6 3h12l4 6-10 12L2 9l4-6Z" /><path d="M2 9h20M10 3l-2 6 4 12M14 3l2 6-4 12" />',
+            info: {
+              about:
+                "A 60-second temple run with treasure on the line. Collect what you can, find every chest to open the exit gate, and get out before the temple seals you in.",
+              highlights: [
+                "60-second run with three lives",
+                "Coins +10, gems +30, chests +100",
+                "Keys open locked gates — find every chest, then reach the gate",
+                "Sunken Halls leads on to Serpent Vaults",
+              ],
+              tech: ["HTML", "CSS", "JavaScript"],
+              controls: [
+                { keys: ["W", "A", "S", "D", "↑", "←", "↓", "→"], action: "Move" },
+                { keys: ["Swipe"], action: "Move on touch" },
+              ],
+            },
           },
           {
             name: "Neon Ninja",
@@ -2049,6 +2205,22 @@
             action: "Play Neon Ninja",
             category: "game",
             icon: '<path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6Z" />',
+            info: {
+              about:
+                "A neon-drenched survival run through the city grid. Jump, slide, and air-slash drones to stay alive for sixty seconds and leave with a higher score.",
+              highlights: [
+                "Survive 60 seconds with three lives",
+                "Jump, slide, and air-slash drones",
+                "Chain moves for a higher score",
+                "Tracks score, coins, drones, and distance",
+              ],
+              tech: ["HTML", "CSS", "JavaScript"],
+              controls: [
+                { keys: ["Space", "↑"], action: "Jump" },
+                { keys: ["↓"], action: "Slide" },
+                { keys: ["Tap"], action: "On-screen controls on touch" },
+              ],
+            },
           },
           {
             name: "Cosmic Survivor",
@@ -2058,6 +2230,23 @@
             action: "Play Cosmic Survivor",
             category: "game",
             icon: '<path d="M12 2l1.5 4.5H18l-3.7 2.7 1.4 4.3L12 10.8 8.3 13.5l1.4-4.3L6 6.5h4.5Z" /><path d="M4 20h16M6 20l2-4M18 20l-2-4" />',
+            info: {
+              about:
+                "A 45-second dash through a debris-filled asteroid field. Fly your rocket, harvest crystals, and stay alive in Sector 7 for as long as you can.",
+              highlights: [
+                "Survive 45 seconds with three lives",
+                "Crystals add +20 to your score",
+                "Tracks your best score and survival time",
+                "Set in Sector 7's asteroid field",
+              ],
+              tech: ["HTML", "CSS", "JavaScript"],
+              controls: [
+                { keys: ["W", "A", "S", "D", "↑", "←", "↓", "→"], action: "Fly" },
+                { keys: ["Drag"], action: "Fly on touch" },
+                { keys: ["P"], action: "Pause" },
+                { keys: ["M"], action: "Sound" },
+              ],
+            },
           },
           {
             name: "Robot Factory",
@@ -2067,6 +2256,21 @@
             action: "Play Robot Factory",
             category: "game",
             icon: '<rect x="5" y="8" width="14" height="10" rx="2" /><path d="M9 8V6a3 3 0 0 1 6 0v2M9 13h.01M15 13h.01M12 18v3M8 21h8" /><circle cx="12" cy="4" r="1.5" />',
+            info: {
+              about:
+                "A fast-paced sorting-shift arcade game. Read the order, spot the robot that matches, and send it to the right machine before it drops off the line.",
+              highlights: [
+                "45-second sorting shift with +10 / −5 scoring",
+                "Order rule flips every 10 seconds: color, shape, or type",
+                "Four sorting machines, mapped to keys 1–4",
+                "Chain three sorts for a multiplier; six clean sorts trigger double points",
+              ],
+              tech: ["HTML", "CSS", "JavaScript"],
+              controls: [
+                { keys: ["1", "2", "3", "4"], action: "Pick a sorting machine" },
+                { keys: ["Tap"], action: "Pick a machine on touch" },
+              ],
+            },
           },
           {
             name: "Retro Grand Prix",
@@ -2076,6 +2280,23 @@
             action: "Play Retro Grand Prix",
             category: "game",
             icon: '<path d="M3 17h18M5 17a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm14 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM7 13l2-6h6l2 6M10 7h4" />',
+            info: {
+              about:
+                "A retro Formula 1 racer set at Abu Dhabi's Yas Marina Circuit. Set a qualifying lap, pick your tyres, make a mid-race pit stop, and chase the flag over three laps.",
+              highlights: [
+                "3 laps at Yas Marina Circuit, Abu Dhabi",
+                "20 drivers, 10 teams, and 16 turns",
+                "Qualifying hot lap sets your grid position",
+                "Soft, medium, and hard tyres with a mid-race pit stop",
+                "Slipstream to charge boost",
+              ],
+              tech: ["HTML", "CSS", "JavaScript"],
+              controls: [
+                { keys: ["↑", "↓", "←", "→"], action: "Drive" },
+                { keys: ["Space"], action: "Boost" },
+                { keys: ["GAS", "BRK", "DRS"], action: "On-screen controls on touch" },
+              ],
+            },
           },
           {
             name: "Palm Tree",
@@ -2085,6 +2306,21 @@
             action: "Play Palm Tree",
             category: "game",
             icon: '<path d="M12 21v-7" /><path d="M12 14c-1.5-2-4-3-7-3 1-2.5 3.5-4 7-4-2-1.5-3-3.5-3-6 2.5.5 4.5 2 6 4.5 1.5-2.5 3.5-4 6-4.5 0 2.5-1 4.5-3 6 3.5 0 6 1.5 7 4-3 0-5.5 1-7 3Z" /><circle cx="9" cy="18" r="1.5" /><circle cx="15" cy="19" r="1.5" />',
+            info: {
+              about:
+                "A breezy coconut-catching arcade game. Slide your basket under the falling coconuts, protect your three lives, and hang on as the drops speed up.",
+              highlights: [
+                "Catch the coconuts before they hit the sand",
+                "Three lives; the pace speeds up the longer you last",
+                "Tracks your score and personal best",
+                "Beat your best score to unlock a 2-minute glass-boat ride",
+              ],
+              tech: ["HTML", "CSS", "JavaScript"],
+              controls: [
+                { keys: ["←", "→", "A", "D"], action: "Move the basket" },
+                { keys: ["Mouse", "Touch"], action: "Drag to move" },
+              ],
+            },
           },
         ];
 
@@ -2136,7 +2372,21 @@
                     ${project.icon}
                   </svg>
                   <span class="min-w-0 flex-1">${escapeHtml(project.name)}</span>
-                  ${githubLink}
+                  <span class="flex flex-none items-center gap-1">
+                    <button
+                      type="button"
+                      class="tooltip-btn inline-flex h-8 w-8 flex-none items-center justify-center rounded-full text-[#5966cc]/55 transition hover:bg-[#eb58e3]/10 hover:text-[#eb58e3] focus-visible:bg-[#eb58e3]/10 focus-visible:text-[#eb58e3] active:bg-[#eb58e3]/15 dark:text-[#8c97ea]/60 dark:hover:bg-[#eb58e3]/10 dark:hover:text-[#eb58e3] dark:focus-visible:bg-[#eb58e3]/10 dark:focus-visible:text-[#eb58e3]"
+                      data-project-info="${escapeHtml(project.name)}"
+                      data-tooltip="Project info"
+                      aria-label="Project info for ${escapeHtml(project.name)}"
+                      aria-haspopup="dialog"
+                    >
+                      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" class="h-4 w-4">
+                        <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" />
+                      </svg>
+                    </button>
+                    ${githubLink}
+                  </span>
                 </h2>
                 <p class="mt-2 text-sm text-zinc-700 dark:text-zinc-200">${escapeHtml(project.blurb)}</p>
                 <div class="mt-6 flex items-center gap-2">
@@ -2307,6 +2557,203 @@
 
         initProjectFilters();
 
+        // Project info modal: opened from the info button on each project card.
+        const projectInfoModal = document.getElementById("projectInfoModal");
+        const projectInfoDialog = document.getElementById("projectInfoDialog");
+        const projectInfoBackdrop = document.getElementById("projectInfoBackdrop");
+        const projectInfoCloseBtn = document.getElementById("projectInfoClose");
+        const projectInfoIcon = document.getElementById("projectInfoIcon");
+        const projectInfoCategory = document.getElementById("projectInfoCategory");
+        const projectInfoTitle = document.getElementById("projectInfoTitle");
+        const projectInfoBlurb = document.getElementById("projectInfoBlurb");
+        const projectInfoAbout = document.getElementById("projectInfoAbout");
+        const projectInfoHighlights = document.getElementById("projectInfoHighlights");
+        const projectInfoTech = document.getElementById("projectInfoTech");
+        const projectInfoControlsWrap = document.getElementById("projectInfoControlsWrap");
+        const projectInfoControls = document.getElementById("projectInfoControls");
+        const projectInfoVisit = document.getElementById("projectInfoVisit");
+        const projectInfoVisitLabel = document.getElementById("projectInfoVisitLabel");
+        const projectInfoGithub = document.getElementById("projectInfoGithub");
+        const projectInfoCategoryLabels = { game: "Game", tool: "Tool", book: "Book" };
+        let projectInfoReturnFocus = null;
+        let projectInfoCloseTimer = null;
+        let projectInfoFrame = null;
+
+        function populateProjectInfo(project) {
+          const info = project.info || {};
+
+          projectInfoIcon.innerHTML = "";
+          const iconSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          iconSvg.setAttribute("viewBox", "0 0 24 24");
+          iconSvg.setAttribute("fill", "none");
+          iconSvg.setAttribute("stroke", "currentColor");
+          iconSvg.setAttribute("stroke-width", "1.5");
+          iconSvg.setAttribute("stroke-linecap", "round");
+          iconSvg.setAttribute("stroke-linejoin", "round");
+          iconSvg.setAttribute("aria-hidden", "true");
+          iconSvg.setAttribute("class", "h-6 w-6");
+          iconSvg.innerHTML = project.icon || "";
+          projectInfoIcon.appendChild(iconSvg);
+
+          projectInfoCategory.textContent =
+            projectInfoCategoryLabels[project.category] || "Project";
+          projectInfoTitle.textContent = project.name;
+          projectInfoBlurb.textContent = project.blurb || "";
+          projectInfoAbout.textContent = info.about || "";
+          projectInfoAbout.classList.toggle("hidden", !info.about);
+
+          projectInfoHighlights.innerHTML = "";
+          (info.highlights || []).forEach((highlight) => {
+            const item = document.createElement("li");
+            item.className = "flex gap-2";
+            const dot = document.createElement("span");
+            dot.className =
+              "mt-[0.45rem] h-1.5 w-1.5 flex-none rounded-full bg-[#5966cc] dark:bg-[#8c97ea]";
+            dot.setAttribute("aria-hidden", "true");
+            const text = document.createElement("span");
+            text.textContent = highlight;
+            item.append(dot, text);
+            projectInfoHighlights.appendChild(item);
+          });
+
+          projectInfoTech.innerHTML = "";
+          const tech = info.tech || [];
+          tech.forEach((label) => {
+            const chip = document.createElement("span");
+            chip.className = "about-chip";
+            chip.textContent = label;
+            projectInfoTech.appendChild(chip);
+          });
+          projectInfoTech.classList.toggle("hidden", !tech.length);
+          if (projectInfoTech.previousElementSibling) {
+            projectInfoTech.previousElementSibling.classList.toggle("hidden", !tech.length);
+          }
+
+          projectInfoControls.innerHTML = "";
+          const controls = info.controls || [];
+          projectInfoControlsWrap.classList.toggle("hidden", !controls.length);
+          controls.forEach(({ keys, action }) => {
+            const item = document.createElement("li");
+            item.className = "flex flex-wrap items-center gap-1.5";
+            const keyGroup = document.createElement("span");
+            keyGroup.className = "flex flex-wrap items-center gap-1";
+            (keys || []).forEach((key) => {
+              const kbd = document.createElement("kbd");
+              kbd.className =
+                "inline-flex min-w-[1.5rem] items-center justify-center rounded-md border border-black/15 bg-zinc-900/[0.04] px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold text-zinc-700 shadow-[inset_0_-1px_0_rgba(9,9,11,0.08)] dark:border-white/15 dark:bg-white/[0.06] dark:text-zinc-200 dark:shadow-none";
+              kbd.textContent = key;
+              keyGroup.appendChild(kbd);
+            });
+            const actionLabel = document.createElement("span");
+            actionLabel.className = "text-xs text-zinc-600 dark:text-zinc-300";
+            actionLabel.textContent = action;
+            item.append(keyGroup, actionLabel);
+            projectInfoControls.appendChild(item);
+          });
+
+          projectInfoVisit.href = safeUrl(project.url);
+          projectInfoVisitLabel.textContent = project.action || "Open project";
+          if (project.category === "game") {
+            projectInfoVisit.setAttribute("data-game-link", "true");
+          } else {
+            projectInfoVisit.removeAttribute("data-game-link");
+          }
+
+          if (project.github) {
+            projectInfoGithub.classList.remove("hidden");
+            projectInfoGithub.href = safeUrl(project.github);
+            projectInfoGithub.setAttribute(
+              "aria-label",
+              `Open ${project.name} on GitHub`
+            );
+          } else {
+            projectInfoGithub.classList.add("hidden");
+            projectInfoGithub.removeAttribute("href");
+          }
+        }
+
+        function openProjectInfo(project, trigger) {
+          if (!projectInfoModal || !projectInfoDialog) return;
+          if (projectInfoCloseTimer) {
+            clearTimeout(projectInfoCloseTimer);
+            projectInfoCloseTimer = null;
+          }
+          if (projectInfoFrame) cancelAnimationFrame(projectInfoFrame);
+          projectInfoReturnFocus = trigger || document.activeElement;
+          populateProjectInfo(project);
+          projectInfoModal.classList.remove("invisible", "pointer-events-none");
+          projectInfoModal.classList.add("pointer-events-auto");
+          projectInfoModal.setAttribute("aria-hidden", "false");
+          void projectInfoModal.offsetWidth;
+          document.body.style.overflow = "hidden";
+          projectInfoFrame = requestAnimationFrame(() => {
+            projectInfoFrame = null;
+            projectInfoModal.classList.remove("opacity-0");
+            projectInfoDialog.classList.remove(
+              "opacity-0",
+              "translate-y-2",
+              "scale-[0.98]"
+            );
+            projectInfoDialog.classList.add("opacity-100", "translate-y-0", "scale-100");
+            (projectInfoCloseBtn || projectInfoDialog).focus({ preventScroll: true });
+          });
+        }
+
+        function closeProjectInfo(options = {}) {
+          if (
+            !projectInfoModal ||
+            projectInfoModal.classList.contains("invisible") ||
+            !projectInfoDialog
+          ) {
+            return;
+          }
+          if (projectInfoFrame) {
+            cancelAnimationFrame(projectInfoFrame);
+            projectInfoFrame = null;
+          }
+          const shouldRestoreFocus = options.restoreFocus !== false;
+          const returnFocus = shouldRestoreFocus ? projectInfoReturnFocus : null;
+          if (!shouldRestoreFocus) projectInfoReturnFocus = null;
+          projectInfoModal.classList.add("opacity-0", "pointer-events-none");
+          projectInfoModal.classList.remove("pointer-events-auto");
+          projectInfoModal.setAttribute("aria-hidden", "true");
+          projectInfoDialog.classList.add("opacity-0", "translate-y-2", "scale-[0.98]");
+          projectInfoDialog.classList.remove("opacity-100", "translate-y-0", "scale-100");
+          if (projectInfoCloseTimer) clearTimeout(projectInfoCloseTimer);
+          projectInfoCloseTimer = setTimeout(() => {
+            projectInfoCloseTimer = null;
+            projectInfoModal.classList.add("invisible");
+            restoreScrollIfIdle();
+            if (returnFocus && typeof returnFocus.focus === "function") {
+              returnFocus.focus({ preventScroll: true });
+            }
+            if (shouldRestoreFocus) projectInfoReturnFocus = null;
+          }, 200);
+        }
+
+        if (projectInfoCloseBtn) {
+          projectInfoCloseBtn.addEventListener("click", () => closeProjectInfo());
+        }
+        if (projectInfoBackdrop) {
+          projectInfoBackdrop.addEventListener("click", () => closeProjectInfo());
+        }
+        if (projectInfoModal) {
+          projectInfoModal.addEventListener("click", (event) => {
+            if (event.target === projectInfoModal) closeProjectInfo();
+          });
+          projectInfoModal.addEventListener("keydown", (event) =>
+            trapFocus(projectInfoDialog, event)
+          );
+        }
+
+        document.addEventListener("click", (event) => {
+          const button =
+            event.target instanceof Element ? event.target.closest("[data-project-info]") : null;
+          if (!button) return;
+          const project = projects.find((entry) => entry.name === button.dataset.projectInfo);
+          if (project) openProjectInfo(project, button);
+        });
+
         document.addEventListener("click", (event) => {
           const button = event.target instanceof Element ? event.target.closest(".copy-link-btn") : null;
           if (!button) return;
@@ -2354,7 +2801,12 @@
             event.target instanceof Element ? event.target.closest("[data-game-link]") : null;
           if (!gameLink) return;
           event.preventDefault();
-          openLaptopModal(gameLink.href, gameLink);
+          let returnFocus = gameLink;
+          if (projectInfoModal && !projectInfoModal.classList.contains("invisible")) {
+            returnFocus = projectInfoReturnFocus || gameLink;
+            closeProjectInfo({ restoreFocus: false });
+          }
+          openLaptopModal(gameLink.href, returnFocus);
         });
 
         const laptopModal = document.getElementById("laptopModal");
@@ -2615,12 +3067,14 @@
           const commandEl = document.getElementById("command");
           const lightbox = document.getElementById("lightbox");
           const laptopModalEl = document.getElementById("laptopModal");
+          const projectInfoEl = document.getElementById("projectInfoModal");
           return (
             (!!backdrop && !backdrop.classList.contains("hidden")) ||
             (!!mobileBackdrop && !mobileBackdrop.classList.contains("hidden")) ||
             (!!commandEl && !commandEl.classList.contains("invisible")) ||
             (!!lightbox && !lightbox.classList.contains("invisible")) ||
-            (!!laptopModalEl && !laptopModalEl.classList.contains("invisible"))
+            (!!laptopModalEl && !laptopModalEl.classList.contains("invisible")) ||
+            (!!projectInfoEl && !projectInfoEl.classList.contains("invisible"))
           );
         }
         function restoreScrollIfIdle() {
@@ -2695,6 +3149,7 @@
           if (e.key === "Escape") {
             closeLaptopModal();
             closeLightbox();
+            closeProjectInfo();
             closeCommand();
             closeGithubSheet();
             closeMobileNav();
