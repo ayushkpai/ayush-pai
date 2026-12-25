@@ -46,7 +46,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=8059f43b" />
+    <link rel="stylesheet" href="styles.css?v=b835ccce" />
     <style>
       html {
         scroll-behavior: smooth;
@@ -492,6 +492,11 @@
           0 1px 1px rgba(14, 13, 26, 0.85),
           0 2px 9px rgba(14, 13, 26, 0.6);
       }
+      .dark #scrollHint {
+        text-shadow:
+          0 1px 1px rgba(255, 255, 255, 0.65),
+          0 0 10px rgba(255, 255, 255, 0.45);
+      }
       .liquid-glass {
         isolation: isolate;
         overflow: hidden;
@@ -927,15 +932,15 @@
         </div>
         <div
           id="scrollHint"
-          class="liquid-glass pointer-events-none absolute top-[66%] left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 rounded-full px-4 py-2 text-zinc-900 transition-opacity duration-300 dark:text-zinc-100"
+          class="liquid-glass pointer-events-none absolute top-[66%] left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 rounded-full px-4 py-2 text-zinc-900 transition-opacity duration-300 dark:text-[#2a1f7a]"
         >
-          <span class="text-[0.6rem] font-semibold uppercase tracking-[0.25em]">scroll</span>
+          <span class="text-[0.65rem] font-bold uppercase tracking-[0.25em]">scroll</span>
           <svg
             class="h-5 w-5 animate-bounce"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
+            strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
