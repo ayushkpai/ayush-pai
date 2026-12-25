@@ -334,10 +334,13 @@
           0 0 0 4px rgba(140, 151, 234, 0.08),
           0 12px 30px rgba(0, 0, 0, 0.4);
       }
-      .card-copy h2 > svg {
+      .card-copy h2 > svg,
+      .card-copy .card-icon {
+        transform-origin: center;
         transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .card-copy:hover h2 > svg {
+      .card-copy:hover h2 > svg,
+      .card-copy:hover .card-icon {
         transform: rotate(-8deg) scale(1.12);
       }
       .tilt-card {
@@ -893,7 +896,8 @@
           filter: none;
           transition: none;
         }
-        .card-copy:hover h2 > svg {
+        .card-copy:hover h2 > svg,
+        .card-copy:hover .card-icon {
           transform: none;
         }
       }
@@ -1361,7 +1365,7 @@
                           height="1254"
                           loading="lazy"
                           decoding="async"
-                          class="h-12 w-12 flex-none rounded-full border border-[#5966cc]/40 object-cover dark:border-[#8c97ea]/40"
+                          class="card-icon h-12 w-12 flex-none rounded-full border border-[#5966cc]/40 object-cover dark:border-[#8c97ea]/40"
                         />
                         <img
                           src="images/bubbles.png"
@@ -1370,7 +1374,7 @@
                           height="1024"
                           loading="lazy"
                           decoding="async"
-                          class="h-12 w-12 flex-none rounded-full object-cover"
+                          class="card-icon h-12 w-12 flex-none rounded-full object-cover"
                         />
                         <p class="text-base text-zinc-900 dark:text-zinc-100">
                           Hi! My name is Ayush Pai
@@ -1475,7 +1479,7 @@
                       </div>
                       <div class="rounded-2xl card-copy border border-black p-6" data-reveal="right">
                         <div class="flex items-center gap-4">
-                          <img src="images/paiandco.png" alt="Pai &amp; Co" width="500" height="500" loading="lazy" decoding="async" class="h-10 w-10 flex-none rounded-xl object-contain" />
+                          <img src="images/paiandco.png" alt="Pai &amp; Co" width="500" height="500" loading="lazy" decoding="async" class="card-icon h-10 w-10 flex-none rounded-xl object-contain" />
                           <div class="min-w-0 flex-1">
                             <h2 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Pai &amp; Co</h2>
                             <p class="mt-1 text-sm text-zinc-700 dark:text-zinc-200">
@@ -1557,7 +1561,7 @@
                     </div>
                     <div class="rounded-2xl card-copy border border-black p-6" data-reveal="up">
                       <div class="flex items-start gap-4">
-                        <span class="flex h-12 w-12 flex-none items-center justify-center rounded-2xl border border-[#5966cc]/40 bg-[#5966cc]/10 text-[#5966cc] dark:border-[#8c97ea]/40 dark:bg-[#8c97ea]/10 dark:text-[#8c97ea]">
+                        <span class="card-icon flex h-12 w-12 flex-none items-center justify-center rounded-2xl border border-[#5966cc]/40 bg-[#5966cc]/10 text-[#5966cc] dark:border-[#8c97ea]/40 dark:bg-[#8c97ea]/10 dark:text-[#8c97ea]">
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-6 w-6">
                             <path d="M4 17l6-6-6-6" />
                             <path d="M12 19h8" />
@@ -1729,7 +1733,7 @@
                         </button>
                         <div class="min-w-0 flex-1">
                           <div class="flex items-start gap-4">
-                            <span class="flex h-12 w-12 flex-none items-center justify-center rounded-2xl border border-[#5966cc]/40 bg-[#5966cc]/10 text-[#5966cc] dark:border-[#8c97ea]/40 dark:bg-[#8c97ea]/10 dark:text-[#8c97ea]">
+                            <span class="card-icon flex h-12 w-12 flex-none items-center justify-center rounded-2xl border border-[#5966cc]/40 bg-[#5966cc]/10 text-[#5966cc] dark:border-[#8c97ea]/40 dark:bg-[#8c97ea]/10 dark:text-[#8c97ea]">
                               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-6 w-6">
                                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                                 <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
