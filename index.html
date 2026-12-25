@@ -482,6 +482,16 @@
       .hero-wallpaper {
         animation: wallpaper-fade-in 5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
       }
+      .hero-name p {
+        text-shadow:
+          0 1px 1px rgba(14, 13, 26, 0.45),
+          0 2px 8px rgba(14, 13, 26, 0.4);
+      }
+      .dark .hero-name p {
+        text-shadow:
+          0 1px 1px rgba(14, 13, 26, 0.85),
+          0 2px 9px rgba(14, 13, 26, 0.6);
+      }
       .liquid-glass {
         isolation: isolate;
         overflow: hidden;
@@ -905,7 +915,7 @@
               decoding="async"
               class="h-12 w-12 flex-none rounded-full border border-[#5966cc]/40 object-cover dark:border-[#8c97ea]/40"
             />
-            <div class="border-l-2 border-[#5966cc] pl-4 text-left dark:border-[#8c97ea]">
+            <div class="hero-name border-l-2 border-[#5966cc] pl-4 text-left dark:border-[#8c97ea]">
               <p class="text-2xl font-bold tracking-tight text-[#5966cc] sm:text-3xl dark:text-[#8c97ea]">
                 Ayush
               </p>
