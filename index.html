@@ -340,6 +340,68 @@
       .card-copy:hover h2 > svg {
         transform: rotate(-8deg) scale(1.12);
       }
+      .tilt-card {
+        position: relative;
+        display: flex;
+        min-width: 0;
+      }
+      .tilt-card-inner {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+        transition:
+          transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .tilt-card-inner.is-tilting {
+        transition:
+          transform 0.08s linear,
+          border-color 0.25s ease,
+          box-shadow 0.25s ease;
+        will-change: transform;
+      }
+      .tilt-card-inner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+          240px circle at var(--tilt-glow-x, 50%) var(--tilt-glow-y, 50%),
+          rgba(89, 102, 204, 0.2),
+          rgba(235, 88, 227, 0.12) 42%,
+          transparent 72%
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+      }
+      .tilt-card-inner.is-tilting::after {
+        opacity: 1;
+      }
+      .dark .tilt-card-inner::after {
+        background: radial-gradient(
+          240px circle at var(--tilt-glow-x, 50%) var(--tilt-glow-y, 50%),
+          rgba(140, 151, 234, 0.22),
+          rgba(235, 88, 227, 0.14) 42%,
+          transparent 72%
+        );
+      }
+      .tilt-card-inner > * {
+        position: relative;
+        z-index: 1;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tilt-card-inner {
+          transform: none;
+          transition: none;
+        }
+        .tilt-card-inner::after {
+          display: none;
+        }
+      }
       .copy-link-btn .check-icon {
         display: none;
       }
@@ -2067,37 +2129,39 @@
             : "";
 
           return `
-            <div class="${cardClass}" data-category="${escapeHtml(project.category || "other")}" data-reveal="${revealVariant || "up"}">
-              <h2 class="flex items-center gap-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-6 w-6 flex-none">
-                  ${project.icon}
-                </svg>
-                <span class="min-w-0 flex-1">${escapeHtml(project.name)}</span>
-                ${githubLink}
-              </h2>
-              <p class="mt-2 text-sm text-zinc-700 dark:text-zinc-200">${escapeHtml(project.blurb)}</p>
-              <div class="mt-6 flex items-center gap-2">
-                <a href="${escapeHtml(safeUrl(project.url))}" target="_blank" rel="noopener noreferrer" class="${projectPillClass}"${project.category === "game" ? ' data-game-link="true"' : ""}>
-                  ${escapeHtml(project.action)}
-                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="h-4 w-4 stroke-current transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                    <path d="M6 5h5v5M11 5 5 11" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <div class="tilt-card" data-category="${escapeHtml(project.category || "other")}" data-reveal="${revealVariant || "up"}">
+              <div class="tilt-card-inner ${cardClass}">
+                <h2 class="flex items-center gap-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-6 w-6 flex-none">
+                    ${project.icon}
                   </svg>
-                </a>
-                <button
-                  type="button"
-                  class="copy-link-btn inline-flex h-10 w-10 flex-none items-center justify-center rounded-full border-2 border-[#5966cc]/60 bg-[#5966cc]/5 text-[#5966cc] shadow-[0_0_0_4px_rgba(89,102,204,0.08),0_8px_20px_rgba(89,102,204,0.12)] transition hover:border-[#eb58e3] hover:bg-[#eb58e3]/10 hover:text-[#eb58e3] hover:shadow-[0_0_0_4px_rgba(235,88,227,0.1),0_10px_25px_rgba(235,88,227,0.18)] active:bg-[#eb58e3]/20 dark:border-[#8c97ea]/50 dark:bg-[#8c97ea]/5 dark:text-[#8c97ea] dark:hover:border-[#eb58e3] dark:hover:bg-[#eb58e3]/10 dark:hover:text-[#eb58e3]"
-                  data-copy-url="${escapeHtml(safeUrl(project.url))}"
-                  data-tooltip="Copy link"
-                  aria-label="Copy link to ${escapeHtml(project.name)}"
-                >
-                  <svg class="copy-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <rect x="9" y="9" width="11" height="11" rx="2" />
-                    <path d="M5 15V6a2 2 0 0 1 2-2h9" />
-                  </svg>
-                  <svg class="check-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="m5 13 4 4L19 7" />
-                  </svg>
-                </button>
+                  <span class="min-w-0 flex-1">${escapeHtml(project.name)}</span>
+                  ${githubLink}
+                </h2>
+                <p class="mt-2 text-sm text-zinc-700 dark:text-zinc-200">${escapeHtml(project.blurb)}</p>
+                <div class="mt-6 flex items-center gap-2">
+                  <a href="${escapeHtml(safeUrl(project.url))}" target="_blank" rel="noopener noreferrer" class="${projectPillClass}"${project.category === "game" ? ' data-game-link="true"' : ""}>
+                    ${escapeHtml(project.action)}
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="h-4 w-4 stroke-current transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <path d="M6 5h5v5M11 5 5 11" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </a>
+                  <button
+                    type="button"
+                    class="copy-link-btn inline-flex h-10 w-10 flex-none items-center justify-center rounded-full border-2 border-[#5966cc]/60 bg-[#5966cc]/5 text-[#5966cc] shadow-[0_0_0_4px_rgba(89,102,204,0.08),0_8px_20px_rgba(89,102,204,0.12)] transition hover:border-[#eb58e3] hover:bg-[#eb58e3]/10 hover:text-[#eb58e3] hover:shadow-[0_0_0_4px_rgba(235,88,227,0.1),0_10px_25px_rgba(235,88,227,0.18)] active:bg-[#eb58e3]/20 dark:border-[#8c97ea]/50 dark:bg-[#8c97ea]/5 dark:text-[#8c97ea] dark:hover:border-[#eb58e3] dark:hover:bg-[#eb58e3]/10 dark:hover:text-[#eb58e3]"
+                    data-copy-url="${escapeHtml(safeUrl(project.url))}"
+                    data-tooltip="Copy link"
+                    aria-label="Copy link to ${escapeHtml(project.name)}"
+                  >
+                    <svg class="copy-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="11" height="11" rx="2" />
+                      <path d="M5 15V6a2 2 0 0 1 2-2h9" />
+                    </svg>
+                    <svg class="check-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="m5 13 4 4L19 7" />
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>`;
         }
@@ -2119,6 +2183,64 @@
         }
 
         renderProjects();
+
+        function initCardTilt() {
+          document.querySelectorAll(".card-copy").forEach((card) => {
+            if (card.closest(".tilt-card") || !card.parentNode) return;
+            const wrapper = document.createElement("div");
+            wrapper.className = "tilt-card";
+            if (card.dataset.reveal) {
+              wrapper.dataset.reveal = card.dataset.reveal;
+              card.removeAttribute("data-reveal");
+            }
+            if (card.dataset.category) {
+              wrapper.dataset.category = card.dataset.category;
+              card.removeAttribute("data-category");
+            }
+            card.classList.add("tilt-card-inner");
+            card.parentNode.insertBefore(wrapper, card);
+            wrapper.appendChild(card);
+          });
+
+          if (
+            !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ) {
+            return;
+          }
+          const maxTilt = 5;
+          document.querySelectorAll(".tilt-card-inner").forEach((card) => {
+            const reset = () => {
+              card.classList.remove("is-tilting");
+              card.style.removeProperty("--tilt-x");
+              card.style.removeProperty("--tilt-y");
+              card.style.removeProperty("--tilt-glow-x");
+              card.style.removeProperty("--tilt-glow-y");
+            };
+            card.addEventListener("pointerenter", (event) => {
+              if (event.pointerType === "touch") return;
+              card.classList.add("is-tilting");
+            });
+            card.addEventListener("pointermove", (event) => {
+              if (event.pointerType === "touch") return;
+              const rect = (card.parentElement || card).getBoundingClientRect();
+              if (!rect.width || !rect.height) return;
+              const px = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+              const py = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+              const tiltX = (py - 0.5) * 2 * maxTilt;
+              const tiltY = (0.5 - px) * 2 * maxTilt;
+              card.style.setProperty("--tilt-x", `${tiltX.toFixed(2)}deg`);
+              card.style.setProperty("--tilt-y", `${tiltY.toFixed(2)}deg`);
+              card.style.setProperty("--tilt-glow-x", `${(px * 100).toFixed(1)}%`);
+              card.style.setProperty("--tilt-glow-y", `${(py * 100).toFixed(1)}%`);
+              if (!card.classList.contains("is-tilting")) card.classList.add("is-tilting");
+            });
+            card.addEventListener("pointerleave", reset);
+            card.addEventListener("pointercancel", reset);
+          });
+        }
+
+        initCardTilt();
 
         function initProjectFilters() {
           const container = document.getElementById("projectFilters");
