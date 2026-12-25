@@ -973,6 +973,101 @@
           animation: none;
         }
       }
+      .github-account-card {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        transition:
+          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.28s ease,
+          box-shadow 0.28s ease;
+      }
+      .github-account-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          radial-gradient(220px circle at 12% 50%, rgba(89, 102, 204, 0.18), transparent 65%),
+          linear-gradient(115deg, rgba(89, 102, 204, 0.1), rgba(235, 88, 227, 0.13));
+        opacity: 0;
+        transition: opacity 0.28s ease;
+        pointer-events: none;
+      }
+      .dark .github-account-card::before {
+        background:
+          radial-gradient(220px circle at 12% 50%, rgba(140, 151, 234, 0.24), transparent 65%),
+          linear-gradient(115deg, rgba(89, 102, 204, 0.16), rgba(235, 88, 227, 0.16));
+      }
+      .github-account-card:hover,
+      .github-account-card:focus-visible {
+        transform: translateY(-2px);
+        border-color: rgba(89, 102, 204, 0.6);
+        box-shadow: 0 10px 26px rgba(89, 102, 204, 0.18);
+        outline: none;
+      }
+      .dark .github-account-card:hover,
+      .dark .github-account-card:focus-visible {
+        border-color: rgba(140, 151, 234, 0.55);
+        box-shadow:
+          0 10px 28px rgba(0, 0, 0, 0.38),
+          0 0 0 3px rgba(140, 151, 234, 0.12);
+      }
+      .github-account-card:hover::before,
+      .github-account-card:focus-visible::before {
+        opacity: 1;
+      }
+      .github-account-avatar {
+        transition:
+          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+          background-color 0.28s ease,
+          box-shadow 0.28s ease;
+      }
+      .github-account-card:hover .github-account-avatar,
+      .github-account-card:focus-visible .github-account-avatar {
+        transform: scale(1.06) rotate(-4deg);
+        background: linear-gradient(135deg, #5966cc, #eb58e3);
+        box-shadow: 0 6px 16px rgba(89, 102, 204, 0.28);
+      }
+      .github-account-avatar svg {
+        transition:
+          fill 0.28s ease,
+          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .github-account-card:hover .github-account-avatar svg,
+      .github-account-card:focus-visible .github-account-avatar svg {
+        fill: #fff;
+        transform: scale(1.05);
+      }
+      .github-account-arrow {
+        transition:
+          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+          color 0.28s ease,
+          filter 0.28s ease;
+      }
+      .github-account-card:hover .github-account-arrow,
+      .github-account-card:focus-visible .github-account-arrow {
+        transform: translateX(4px);
+        color: #eb58e3;
+        filter: drop-shadow(0 0 5px rgba(235, 88, 227, 0.35));
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .github-account-card,
+        .github-account-avatar,
+        .github-account-avatar svg,
+        .github-account-arrow,
+        .github-account-card::before {
+          transition: none;
+        }
+        .github-account-card:hover,
+        .github-account-card:focus-visible,
+        .github-account-card:hover .github-account-avatar,
+        .github-account-card:focus-visible .github-account-avatar,
+        .github-account-card:hover .github-account-arrow,
+        .github-account-card:focus-visible .github-account-arrow {
+          transform: none;
+        }
+      }
       .review-stars {
         display: inline-flex;
         align-items: center;
@@ -1864,9 +1959,9 @@
             href="https://github.com/ayushkpai"
             target="_blank"
             rel="noopener noreferrer"
-            class="group flex min-w-0 flex-1 items-center gap-4 rounded-2xl border border-zinc-100 p-4 transition hover:border-[#5966cc]/60 dark:border-white/10 dark:hover:border-[#8c97ea]/50"
+            class="github-account-card group flex min-w-0 flex-1 items-center gap-4 rounded-2xl border border-zinc-100 p-4 transition dark:border-white/10"
           >
-            <span class="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-zinc-100 dark:bg-[#1d1e38]">
+            <span class="github-account-avatar flex h-10 w-10 flex-none items-center justify-center rounded-full bg-zinc-100 dark:bg-[#1d1e38]">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-5 w-5 fill-zinc-700 dark:fill-zinc-300">
                 <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.475 2 2 6.588 2 12.253c0 4.537 2.862 8.369 6.838 9.727.5.09.687-.218.687-.487 0-.243-.013-1.05-.013-1.91C7 20.059 6.35 18.957 6.15 18.38c-.113-.295-.6-1.205-1.025-1.448-.35-.192-.85-.667-.013-.68.788-.012 1.35.744 1.538 1.051.9 1.551 2.338 1.116 2.912.846.088-.666.35-1.115.638-1.371-2.225-.256-4.55-1.14-4.55-5.062 0-1.115.387-2.038 1.025-2.756-.1-.256-.45-1.307.1-2.717 0 0 .837-.269 2.75 1.051.8-.23 1.65-.346 2.5-.346.85 0 1.7.115 2.5.346 1.912-1.333 2.75-1.05 2.75-1.05.55 1.409.2 2.46.1 2.716.637.718 1.025 1.628 1.025 2.756 0 3.934-2.337 4.806-4.562 5.062.362.32.675.936.675 1.897 0 1.371-.013 2.473-.013 2.82 0 .268.188.589.688.486a10.039 10.039 0 0 0 4.932-3.74A10.447 10.447 0 0 0 22 12.253C22 6.588 17.525 2 12 2Z"/>
               </svg>
@@ -1875,7 +1970,7 @@
               <span class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">ayushkpai</span>
               <span class="block text-xs text-zinc-500 dark:text-zinc-400">account</span>
             </span>
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="h-4 w-4 flex-none stroke-current text-zinc-400 transition group-hover:translate-x-0.5 group-hover:text-[#5966cc] dark:text-zinc-500">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="github-account-arrow h-4 w-4 flex-none stroke-current text-zinc-400 transition dark:text-zinc-500">
               <path d="M6.75 5.75 9.25 8l-2.5 2.25" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
@@ -1901,9 +1996,9 @@
             href="https://github.com/paiandco"
             target="_blank"
             rel="noopener noreferrer"
-            class="group flex min-w-0 flex-1 items-center gap-4 rounded-2xl border border-zinc-100 p-4 transition hover:border-[#5966cc]/60 dark:border-white/10 dark:hover:border-[#8c97ea]/50"
+            class="github-account-card group flex min-w-0 flex-1 items-center gap-4 rounded-2xl border border-zinc-100 p-4 transition dark:border-white/10"
           >
-            <span class="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-zinc-100 dark:bg-[#1d1e38]">
+            <span class="github-account-avatar flex h-10 w-10 flex-none items-center justify-center rounded-full bg-zinc-100 dark:bg-[#1d1e38]">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-5 w-5 fill-zinc-700 dark:fill-zinc-300">
                 <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.475 2 2 6.588 2 12.253c0 4.537 2.862 8.369 6.838 9.727.5.09.687-.218.687-.487 0-.243-.013-1.05-.013-1.91C7 20.059 6.35 18.957 6.15 18.38c-.113-.295-.6-1.205-1.025-1.448-.35-.192-.85-.667-.013-.68.788-.012 1.35.744 1.538 1.051.9 1.551 2.338 1.116 2.912.846.088-.666.35-1.115.638-1.371-2.225-.256-4.55-1.14-4.55-5.062 0-1.115.387-2.038 1.025-2.756-.1-.256-.45-1.307.1-2.717 0 0 .837-.269 2.75 1.051.8-.23 1.65-.346 2.5-.346.85 0 1.7.115 2.5.346 1.912-1.333 2.75-1.05 2.75-1.05.55 1.409.2 2.46.1 2.716.637.718 1.025 1.628 1.025 2.756 0 3.934-2.337 4.806-4.562 5.062.362.32.675.936.675 1.897 0 1.371-.013 2.473-.013 2.82 0 .268.188.589.688.486a10.039 10.039 0 0 0 4.932-3.74A10.447 10.447 0 0 0 22 12.253C22 6.588 17.525 2 12 2Z"/>
               </svg>
@@ -1912,7 +2007,7 @@
               <span class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Pai &amp; Co</span>
               <span class="block text-xs text-zinc-500 dark:text-zinc-400">organisation</span>
             </span>
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="h-4 w-4 flex-none stroke-current text-zinc-400 transition group-hover:translate-x-0.5 group-hover:text-[#5966cc] dark:text-zinc-500">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="github-account-arrow h-4 w-4 flex-none stroke-current text-zinc-400 transition dark:text-zinc-500">
               <path d="M6.75 5.75 9.25 8l-2.5 2.25" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
