@@ -46,7 +46,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=0e2c09b1" />
+    <link rel="stylesheet" href="styles.css?v=8059f43b" />
     <style>
       html {
         scroll-behavior: smooth;
@@ -482,6 +482,83 @@
       .hero-wallpaper {
         animation: wallpaper-fade-in 5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
       }
+      .liquid-glass {
+        isolation: isolate;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.2) 0%,
+          rgba(255, 255, 255, 0.04) 48%,
+          rgba(255, 255, 255, 0.12) 100%
+        );
+        -webkit-backdrop-filter: blur(1.5px) saturate(125%);
+        backdrop-filter: blur(1.5px) saturate(125%);
+        box-shadow:
+          inset 0 1px 1px rgba(255, 255, 255, 0.9),
+          inset 0 -1px 1px rgba(255, 255, 255, 0.35),
+          inset 0 0 12px rgba(255, 255, 255, 0.12),
+          0 14px 40px rgba(9, 9, 11, 0.14);
+      }
+      .liquid-glass > * {
+        position: relative;
+        z-index: 1;
+      }
+      .liquid-glass::before,
+      .liquid-glass::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .liquid-glass::before {
+        inset: -30%;
+        background:
+          radial-gradient(closest-side at 22% 18%, rgba(255, 255, 255, 0.25), transparent 70%),
+          radial-gradient(closest-side at 78% 85%, rgba(235, 88, 227, 0.08), transparent 70%);
+        filter: blur(8px);
+      }
+      .liquid-glass::after {
+        background: linear-gradient(
+          115deg,
+          rgba(255, 255, 255, 0) 30%,
+          rgba(255, 255, 255, 0.55) 48%,
+          rgba(255, 255, 255, 0) 66%
+        );
+        mix-blend-mode: screen;
+      }
+      .dark .liquid-glass {
+        border-color: rgba(255, 255, 255, 0.25);
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.08) 0%,
+          rgba(14, 13, 26, 0.06) 48%,
+          rgba(255, 255, 255, 0.04) 100%
+        );
+        box-shadow:
+          inset 0 1px 1px rgba(255, 255, 255, 0.35),
+          inset 0 -1px 1px rgba(255, 255, 255, 0.1),
+          inset 0 0 14px rgba(140, 151, 234, 0.08),
+          0 14px 40px rgba(0, 0, 0, 0.3);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .liquid-glass::after {
+          animation: liquid-sheen 7s ease-in-out infinite;
+        }
+      }
+      @keyframes liquid-sheen {
+        0%,
+        100% {
+          transform: translateX(-18%);
+          opacity: 0.08;
+        }
+        50% {
+          transform: translateX(18%);
+          opacity: 0.22;
+        }
+      }
       .reveal-ready [data-reveal] {
         opacity: 0;
         transition:
@@ -819,7 +896,7 @@
           class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500"
         ></div>
         <div class="relative z-10 flex h-full items-center justify-center px-4">
-          <div class="flex items-center justify-center gap-4 rounded-3xl bg-white/70 px-6 py-5 shadow-[0_12px_40px_rgba(9,9,11,0.16)] backdrop-blur-md dark:bg-[#0e0d1a]/40 dark:shadow-[0_12px_40px_rgba(0,0,0,0.35)]">
+          <div class="liquid-glass relative flex items-center justify-center gap-4 rounded-3xl px-6 py-5">
             <img
               src="images/logo.png"
               alt="Ayush Pai logo"
@@ -840,7 +917,7 @@
         </div>
         <div
           id="scrollHint"
-          class="pointer-events-none absolute top-[66%] left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 rounded-full bg-white/70 px-4 py-2 text-zinc-900 backdrop-blur-md transition-opacity duration-300 dark:bg-[#0e0d1a]/40 dark:text-zinc-100"
+          class="liquid-glass pointer-events-none absolute top-[66%] left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 rounded-full px-4 py-2 text-zinc-900 transition-opacity duration-300 dark:text-zinc-100"
         >
           <span class="text-[0.6rem] font-semibold uppercase tracking-[0.25em]">scroll</span>
           <svg
