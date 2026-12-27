@@ -468,7 +468,7 @@ function renderProjectPage(project) {
       .actions {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 14px;
         margin-top: 28px;
       }
       .btn-primary,
