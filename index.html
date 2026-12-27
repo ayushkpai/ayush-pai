@@ -572,10 +572,13 @@
         display: block;
         white-space: nowrap;
       }
-      .digit-new {
-        animation: progress-roll-in 0.28s cubic-bezier(0.22, 0.8, 0.36, 1) both;
+      .digit-old {
+        animation: progress-digit-out 0.28s cubic-bezier(0.22, 0.8, 0.36, 1) both;
       }
-      @keyframes progress-roll-in {
+      .digit-new {
+        animation: progress-digit-in 0.28s cubic-bezier(0.22, 0.8, 0.36, 1) both;
+      }
+      @keyframes progress-digit-in {
         from {
           transform: translateY(100%);
         }
@@ -583,10 +586,19 @@
           transform: translateY(0);
         }
       }
+      @keyframes progress-digit-out {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(-100%);
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
         #scrollProgress {
           animation: none;
         }
+        .digit-old,
         .digit-new {
           animation: none;
         }
