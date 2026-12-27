@@ -359,7 +359,9 @@
         position: relative;
         flex: 1;
         min-width: 0;
-        transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+        transform:
+          translate3d(var(--stick-x, 0px), var(--stick-y, 0px), 0)
+          perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
         transition:
           transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
           border-color 0.25s ease,
@@ -372,44 +374,10 @@
           box-shadow 0.25s ease;
         will-change: transform;
       }
-      .tilt-card-inner::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-        border-radius: inherit;
-        background: radial-gradient(
-          240px circle at var(--tilt-glow-x, 50%) var(--tilt-glow-y, 50%),
-          rgba(89, 102, 204, 0.2),
-          rgba(235, 88, 227, 0.12) 42%,
-          transparent 72%
-        );
-        opacity: 0;
-        transition: opacity 0.3s ease;
-        pointer-events: none;
-      }
-      .tilt-card-inner.is-tilting::after {
-        opacity: 1;
-      }
-      .dark .tilt-card-inner::after {
-        background: radial-gradient(
-          240px circle at var(--tilt-glow-x, 50%) var(--tilt-glow-y, 50%),
-          rgba(140, 151, 234, 0.22),
-          rgba(235, 88, 227, 0.14) 42%,
-          transparent 72%
-        );
-      }
-      .tilt-card-inner > * {
-        position: relative;
-        z-index: 1;
-      }
       @media (prefers-reduced-motion: reduce) {
         .tilt-card-inner {
           transform: none;
           transition: none;
-        }
-        .tilt-card-inner::after {
-          display: none;
         }
       }
       .copy-link-btn .check-icon {
@@ -2649,13 +2617,14 @@
             return;
           }
           const maxTilt = 5;
+          const maxStick = 10;
           document.querySelectorAll(".tilt-card-inner").forEach((card) => {
             const reset = () => {
               card.classList.remove("is-tilting");
               card.style.removeProperty("--tilt-x");
               card.style.removeProperty("--tilt-y");
-              card.style.removeProperty("--tilt-glow-x");
-              card.style.removeProperty("--tilt-glow-y");
+              card.style.removeProperty("--stick-x");
+              card.style.removeProperty("--stick-y");
             };
             card.addEventListener("pointerenter", (event) => {
               if (event.pointerType === "touch") return;
@@ -2669,10 +2638,12 @@
               const py = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
               const tiltX = (py - 0.5) * 2 * maxTilt;
               const tiltY = (0.5 - px) * 2 * maxTilt;
+              const stickX = (px - 0.5) * 2 * maxStick;
+              const stickY = (py - 0.5) * 2 * maxStick;
               card.style.setProperty("--tilt-x", `${tiltX.toFixed(2)}deg`);
               card.style.setProperty("--tilt-y", `${tiltY.toFixed(2)}deg`);
-              card.style.setProperty("--tilt-glow-x", `${(px * 100).toFixed(1)}%`);
-              card.style.setProperty("--tilt-glow-y", `${(py * 100).toFixed(1)}%`);
+              card.style.setProperty("--stick-x", `${stickX.toFixed(2)}px`);
+              card.style.setProperty("--stick-y", `${stickY.toFixed(2)}px`);
               if (!card.classList.contains("is-tilting")) card.classList.add("is-tilting");
             });
             card.addEventListener("pointerleave", reset);
