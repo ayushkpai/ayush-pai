@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "build:css": "tailwindcss -i ./src/input.css -o ./styles.css --minify && node scripts/stamp-css.mjs",
+    "build:projects": "node scripts/build-project-pages.mjs",
     "watch:css": "tailwindcss -i ./src/input.css -o ./styles.css --watch"
   },
   "devDependencies": {
