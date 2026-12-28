@@ -46,7 +46,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=ae1a1b7b" />
+    <link rel="stylesheet" href="styles.css?v=dc799202" />
     <style>
       html {
         scroll-behavior: smooth;
@@ -239,18 +239,18 @@
         color: #fff;
       }
       .project-filter {
-        display: inline-flex;
+        display: flex;
+        width: 100%;
         cursor: pointer;
         align-items: center;
-        gap: 0.35rem;
-        border-radius: 9999px;
-        border: 2px solid rgba(89, 102, 204, 0.6);
-        background-color: rgba(89, 102, 204, 0.05);
-        padding: 0.35rem 0.85rem;
-        font-size: 0.75rem;
-        font-weight: 600;
-        line-height: 1.25rem;
-        color: #5966cc;
+        justify-content: space-between;
+        gap: 0.75rem;
+        border-radius: 1rem;
+        border: 1px solid rgba(9, 9, 11, 0.1);
+        background-color: rgba(255, 255, 255, 0.7);
+        padding: 0.85rem 1rem;
+        color: #3f3f46;
+        text-align: left;
         transition:
           border-color 0.2s ease,
           background-color 0.2s ease,
@@ -258,51 +258,81 @@
           box-shadow 0.2s ease;
       }
       .project-filter:hover {
-        border-color: #eb58e3;
-        background-color: rgba(235, 88, 227, 0.1);
-        color: #eb58e3;
+        border-color: rgba(235, 88, 227, 0.45);
+        background-color: rgba(235, 88, 227, 0.06);
+        color: #18181b;
       }
       .project-filter:focus-visible {
         outline: 2px solid #eb58e3;
         outline-offset: 2px;
       }
       .project-filter.is-active {
+        border-color: rgba(235, 88, 227, 0.55);
+        background-color: rgba(235, 88, 227, 0.08);
+        color: #18181b;
+        box-shadow: 0 0 0 4px rgba(235, 88, 227, 0.08);
+      }
+      .project-filter-radio {
+        display: inline-flex;
+        height: 1.1rem;
+        width: 1.1rem;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        border: 2px solid rgba(89, 102, 204, 0.45);
+        background: #fff;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+      .project-filter-radio-dot {
+        height: 0.45rem;
+        width: 0.45rem;
+        border-radius: 9999px;
+        background: #eb58e3;
+        transform: scale(0);
+        transition: transform 0.15s ease;
+      }
+      .project-filter.is-active .project-filter-radio {
         border-color: #eb58e3;
-        background-color: rgba(235, 88, 227, 0.16);
-        color: #eb58e3;
-        box-shadow:
-          0 0 0 4px rgba(235, 88, 227, 0.1),
-          0 8px 20px rgba(235, 88, 227, 0.16);
+      }
+      .project-filter.is-active .project-filter-radio-dot {
+        transform: scale(1);
       }
       .project-filter-count {
         border-radius: 9999px;
-        background-color: rgba(89, 102, 204, 0.12);
-        padding: 0.05rem 0.4rem;
-        font-size: 0.65rem;
+        background-color: rgba(89, 102, 204, 0.1);
+        padding: 0.15rem 0.55rem;
+        font-size: 0.7rem;
         font-weight: 700;
         line-height: 1.1rem;
+        color: #5966cc;
       }
-      .project-filter:hover .project-filter-count,
       .project-filter.is-active .project-filter-count {
-        background-color: rgba(235, 88, 227, 0.18);
+        background-color: rgba(235, 88, 227, 0.14);
+        color: #c026b8;
       }
       .dark .project-filter {
-        border-color: rgba(140, 151, 234, 0.5);
-        background-color: rgba(140, 151, 234, 0.05);
-        color: #8c97ea;
+        border-color: rgba(255, 255, 255, 0.1);
+        background-color: rgba(255, 255, 255, 0.04);
+        color: #d4d4d8;
       }
       .dark .project-filter:hover,
       .dark .project-filter.is-active {
-        border-color: #eb58e3;
-        background-color: rgba(235, 88, 227, 0.16);
-        color: #eb58e3;
+        border-color: rgba(235, 88, 227, 0.5);
+        background-color: rgba(235, 88, 227, 0.1);
+        color: #fafafa;
+      }
+      .dark .project-filter-radio {
+        border-color: rgba(140, 151, 234, 0.55);
+        background: rgba(20, 18, 37, 0.9);
       }
       .dark .project-filter-count {
         background-color: rgba(140, 151, 234, 0.14);
+        color: #c4b5fd;
       }
-      .dark .project-filter:hover .project-filter-count,
       .dark .project-filter.is-active .project-filter-count {
-        background-color: rgba(235, 88, 227, 0.2);
+        background-color: rgba(235, 88, 227, 0.18);
+        color: #f3a3ee;
       }
       #heroGlow {
         z-index: 1;
@@ -1536,9 +1566,22 @@
                       <h2 class="section-label font-mono text-xs font-semibold tracking-[0.05em] text-zinc-500 dark:text-zinc-400">$ ls projects/</h2>
                       <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
                     </div>
-                    <div class="mb-5 flex flex-wrap items-center gap-2" data-reveal="up">
-                      <div id="projectFilters" role="group" aria-label="Filter projects" class="flex flex-wrap gap-2"></div>
-                      <p id="projectFilterStatus" class="sr-only" aria-live="polite"></p>
+                    <div class="mb-5 flex flex-wrap items-center gap-3" data-reveal="up">
+                      <button
+                        type="button"
+                        id="projectFilterBtn"
+                        class="inline-flex items-center gap-2 rounded-full border-2 border-[#5966cc]/60 bg-[#5966cc]/5 px-4 py-2 text-sm font-semibold text-[#5966cc] transition hover:border-[#eb58e3] hover:bg-[#eb58e3]/10 hover:text-[#eb58e3] dark:border-[#8c97ea]/50 dark:bg-[#8c97ea]/5 dark:text-[#8c97ea] dark:hover:border-[#eb58e3] dark:hover:bg-[#eb58e3]/10 dark:hover:text-[#eb58e3]"
+                        aria-haspopup="dialog"
+                        aria-expanded="false"
+                        aria-controls="projectFilterDrawer"
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-4 w-4">
+                          <path d="M4 5h16M7 12h10M10 19h4" />
+                        </svg>
+                        <span>Filter</span>
+                        <span id="projectFilterActiveLabel" class="rounded-full bg-[#5966cc]/10 px-2 py-0.5 text-[0.65rem] font-semibold text-[#5966cc] dark:bg-[#8c97ea]/15 dark:text-[#8c97ea]">All</span>
+                      </button>
+                      <p id="projectFilterStatus" class="text-xs text-zinc-500 dark:text-zinc-400" aria-live="polite"></p>
                     </div>
                     <div id="projectsGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <noscript class="sm:col-span-2">
@@ -2090,6 +2133,49 @@
       </div>
 
       <div
+        id="projectFilterBackdrop"
+        class="fixed inset-0 z-[70] hidden bg-zinc-950/50 opacity-0 backdrop-blur-sm transition-opacity duration-300"
+      ></div>
+
+      <div
+        id="projectFilterDrawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Filter projects"
+        class="fixed inset-y-0 right-0 z-[80] flex h-dvh w-72 max-w-[85vw] translate-x-full flex-col overflow-hidden rounded-l-3xl border-l border-black/10 bg-white/95 shadow-[0_10px_40px_rgba(9,9,11,0.18)] backdrop-blur-xl transition-transform duration-300 ease-out dark:border-white/10 dark:bg-[#0e0d1a]/95 dark:shadow-[0_10px_40px_rgba(0,0,0,0.45)]"
+      >
+        <header class="flex flex-none items-center justify-between border-b border-black/10 px-5 py-4 dark:border-white/10">
+          <div>
+            <p class="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">Projects</p>
+            <h2 class="mt-1 text-lg font-semibold text-zinc-900 dark:text-zinc-100">Filter</h2>
+          </div>
+          <button
+            id="projectFilterCloseBtn"
+            type="button"
+            aria-label="Close filters"
+            class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-zinc-200/80 text-zinc-400 transition hover:border-[#eb58e3]/60 hover:text-[#eb58e3] dark:border-[#5966cc]/30 dark:hover:border-[#eb58e3] dark:hover:text-[#eb58e3]"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-5 w-5">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </header>
+        <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4">
+          <p class="mb-3 px-1 text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">Category</p>
+          <div id="projectFilters" class="flex flex-col gap-2" aria-label="Filter projects"></div>
+        </div>
+        <div class="border-t border-black/10 px-5 py-4 dark:border-white/10">
+          <button
+            type="button"
+            id="projectFilterClearBtn"
+            class="w-full rounded-full border-2 border-[#5966cc]/60 bg-[#5966cc]/5 px-4 py-2 text-sm font-semibold text-[#5966cc] transition hover:border-[#eb58e3] hover:bg-[#eb58e3]/10 hover:text-[#eb58e3] dark:border-[#8c97ea]/50 dark:bg-[#8c97ea]/5 dark:text-[#8c97ea] dark:hover:border-[#eb58e3] dark:hover:bg-[#eb58e3]/10 dark:hover:text-[#eb58e3]"
+          >
+            Show all
+          </button>
+        </div>
+      </div>
+
+      <div
         id="lightbox"
         class="pointer-events-none fixed inset-0 z-[80] invisible flex items-center justify-center bg-black/75 p-4 opacity-0 backdrop-blur-sm transition-opacity duration-200"
         aria-hidden="true"
@@ -2599,6 +2685,12 @@
         function initProjectFilters() {
           const container = document.getElementById("projectFilters");
           const status = document.getElementById("projectFilterStatus");
+          const btn = document.getElementById("projectFilterBtn");
+          const activeLabel = document.getElementById("projectFilterActiveLabel");
+          const drawer = document.getElementById("projectFilterDrawer");
+          const backdrop = document.getElementById("projectFilterBackdrop");
+          const closeBtn = document.getElementById("projectFilterCloseBtn");
+          const clearBtn = document.getElementById("projectFilterClearBtn");
           if (!container) return;
 
           const categoryLabels = { all: "All", game: "Games", tool: "Tools", fun: "Fun", book: "Book" };
@@ -2615,29 +2707,50 @@
                 category === "all"
                   ? projects.length
                   : projects.filter((project) => project.category === category).length;
+              const active = index === 0;
               return `
                 <button
                   type="button"
-                  class="project-filter${index === 0 ? " is-active" : ""}"
+                  class="project-filter${active ? " is-active" : ""}"
                   data-project-filter="${category}"
-                  aria-pressed="${index === 0 ? "true" : "false"}"
+                  aria-pressed="${active ? "true" : "false"}"
                 >
-                  ${escapeHtml(categoryLabels[category])}
+                  <span class="flex items-center gap-3">
+                    <span class="project-filter-radio" aria-hidden="true">
+                      <span class="project-filter-radio-dot"></span>
+                    </span>
+                    <span class="text-sm font-semibold">${escapeHtml(categoryLabels[category] || category)}</span>
+                  </span>
                   <span class="project-filter-count">${count}</span>
                 </button>`;
             })
             .join("");
 
-          container.addEventListener("click", (event) => {
-            const button =
-              event.target instanceof Element
-                ? event.target.closest("[data-project-filter]")
-                : null;
-            if (!button) return;
+          function openProjectFilterDrawer() {
+            if (!drawer || !backdrop) return;
+            backdrop.classList.remove("hidden");
+            drawer.classList.remove("translate-x-full");
+            drawer.classList.add("translate-x-0");
+            requestAnimationFrame(() => backdrop.classList.remove("opacity-0"));
+            if (btn) btn.setAttribute("aria-expanded", "true");
+            document.body.style.overflow = "hidden";
+          }
 
-            const filter = button.dataset.projectFilter;
+          function closeProjectFilterDrawer() {
+            if (!drawer || !backdrop) return;
+            drawer.classList.add("translate-x-full");
+            drawer.classList.remove("translate-x-0");
+            backdrop.classList.add("opacity-0");
+            if (btn) btn.setAttribute("aria-expanded", "false");
+            setTimeout(() => {
+              backdrop.classList.add("hidden");
+              restoreScrollIfIdle();
+            }, 300);
+          }
+
+          function applyFilter(filter) {
             container.querySelectorAll("[data-project-filter]").forEach((chip) => {
-              const active = chip === button;
+              const active = chip.dataset.projectFilter === filter;
               chip.classList.toggle("is-active", active);
               chip.setAttribute("aria-pressed", active ? "true" : "false");
             });
@@ -2646,17 +2759,37 @@
             document.querySelectorAll("#projectsGrid [data-category]").forEach((card) => {
               const visible = filter === "all" || card.dataset.category === filter;
               card.classList.toggle("hidden", !visible);
+              card.setAttribute("aria-hidden", visible ? "false" : "true");
               if (visible) shown += 1;
             });
 
+            const label = categoryLabels[filter] || filter;
+            if (activeLabel) activeLabel.textContent = label;
             if (status) {
-              const label = categoryLabels[filter] || filter;
               status.textContent =
                 filter === "all"
                   ? `Showing all ${shown} projects.`
-                  : `Showing ${shown} ${
-                      shown === 1 ? label.toLowerCase().replace(/s$/, "") : label.toLowerCase()
-                    }.`;
+                  : `Showing ${shown} ${shown === 1 ? label.toLowerCase().replace(/s$/, "") : label.toLowerCase()}.`;
+            }
+          }
+
+          container.addEventListener("click", (event) => {
+            const button =
+              event.target instanceof Element
+                ? event.target.closest("[data-project-filter]")
+                : null;
+            if (!button) return;
+            applyFilter(button.dataset.projectFilter);
+            closeProjectFilterDrawer();
+          });
+
+          if (btn) btn.addEventListener("click", openProjectFilterDrawer);
+          if (closeBtn) closeBtn.addEventListener("click", closeProjectFilterDrawer);
+          if (backdrop) backdrop.addEventListener("click", closeProjectFilterDrawer);
+          if (clearBtn) clearBtn.addEventListener("click", () => { applyFilter("all"); closeProjectFilterDrawer(); });
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && drawer && !drawer.classList.contains("translate-x-full")) {
+              closeProjectFilterDrawer();
             }
           });
         }
@@ -2968,12 +3101,14 @@
         function anyOverlayOpen() {
           const backdrop = document.getElementById("githubBackdrop");
           const mobileBackdrop = document.getElementById("mobileNavBackdrop");
+          const filterBackdrop = document.getElementById("projectFilterBackdrop");
           const commandEl = document.getElementById("command");
           const lightbox = document.getElementById("lightbox");
           const laptopModalEl = document.getElementById("laptopModal");
           return (
             (!!backdrop && !backdrop.classList.contains("hidden")) ||
             (!!mobileBackdrop && !mobileBackdrop.classList.contains("hidden")) ||
+            (!!filterBackdrop && !filterBackdrop.classList.contains("hidden")) ||
             (!!commandEl && !commandEl.classList.contains("invisible")) ||
             (!!lightbox && !lightbox.classList.contains("invisible")) ||
             (!!laptopModalEl && !laptopModalEl.classList.contains("invisible"))
@@ -3054,6 +3189,16 @@
             closeCommand();
             closeGithubSheet();
             closeMobileNav();
+            const filterDrawer = document.getElementById("projectFilterDrawer");
+            const filterBackdrop = document.getElementById("projectFilterBackdrop");
+            const filterBtn = document.getElementById("projectFilterBtn");
+            if (filterDrawer && !filterDrawer.classList.contains("translate-x-full")) {
+              filterDrawer.classList.add("translate-x-full");
+              filterDrawer.classList.remove("translate-x-0");
+              if (filterBackdrop) { filterBackdrop.classList.add("opacity-0"); setTimeout(() => filterBackdrop.classList.add("hidden"), 300); }
+              if (filterBtn) filterBtn.setAttribute("aria-expanded", "false");
+              restoreScrollIfIdle();
+            }
           }
         });
 
