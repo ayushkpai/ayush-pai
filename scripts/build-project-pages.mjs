@@ -672,7 +672,7 @@ function renderProjectPage(project) {
   </head>
   <body>
     <a
-      href="../index.html#projects"
+      href="/#projects"
       class="page-backdrop"
       aria-label="Close and return to Projects"
     ></a>
@@ -713,7 +713,7 @@ function renderProjectPage(project) {
                 />
               </svg>
             </a>
-            <a class="btn-close" href="../index.html#projects">Close</a>
+            <a class="btn-close" href="/#projects">Close</a>
           </div>
         </div>
       </div>
