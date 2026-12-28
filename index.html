@@ -272,30 +272,33 @@
         color: #18181b;
         box-shadow: 0 0 0 4px rgba(235, 88, 227, 0.08);
       }
-      .project-filter-radio {
+      .project-filter-check {
         display: inline-flex;
-        height: 1.1rem;
-        width: 1.1rem;
+        height: 1.15rem;
+        width: 1.15rem;
         flex: none;
         align-items: center;
         justify-content: center;
-        border-radius: 9999px;
+        border-radius: 0.3rem;
         border: 2px solid rgba(89, 102, 204, 0.45);
         background: #fff;
-        transition: border-color 0.2s ease, background-color 0.2s ease;
+        color: #fff;
+        transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
       }
-      .project-filter-radio-dot {
-        height: 0.45rem;
-        width: 0.45rem;
-        border-radius: 9999px;
-        background: #eb58e3;
-        transform: scale(0);
-        transition: transform 0.15s ease;
+      .project-filter-check-icon {
+        width: 0.75rem;
+        height: 0.75rem;
+        opacity: 0;
+        transform: scale(0.5);
+        transition: opacity 0.15s ease, transform 0.15s ease;
       }
-      .project-filter.is-active .project-filter-radio {
+      .project-filter.is-active .project-filter-check {
         border-color: #eb58e3;
+        background: #eb58e3;
+        color: #fff;
       }
-      .project-filter.is-active .project-filter-radio-dot {
+      .project-filter.is-active .project-filter-check-icon {
+        opacity: 1;
         transform: scale(1);
       }
       .project-filter-count {
@@ -322,7 +325,7 @@
         background-color: rgba(235, 88, 227, 0.1);
         color: #fafafa;
       }
-      .dark .project-filter-radio {
+      .dark .project-filter-check {
         border-color: rgba(140, 151, 234, 0.55);
         background: rgba(20, 18, 37, 0.9);
       }
@@ -2716,8 +2719,10 @@
                   aria-pressed="${active ? "true" : "false"}"
                 >
                   <span class="flex items-center gap-3">
-                    <span class="project-filter-radio" aria-hidden="true">
-                      <span class="project-filter-radio-dot"></span>
+                    <span class="project-filter-check" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="project-filter-check-icon">
+                        <path d="m3.5 8.5 3 3 6-7" />
+                      </svg>
                     </span>
                     <span class="text-sm font-semibold">${escapeHtml(categoryLabels[category] || category)}</span>
                   </span>
@@ -2748,29 +2753,53 @@
             }, 300);
           }
 
-          function applyFilter(filter) {
+          let selectedFilters = new Set(["all"]);
+
+          function syncFilterUI() {
+            const allActive = selectedFilters.has("all") || selectedFilters.size === 0;
             container.querySelectorAll("[data-project-filter]").forEach((chip) => {
-              const active = chip.dataset.projectFilter === filter;
+              const filter = chip.dataset.projectFilter;
+              const active = allActive ? filter === "all" : selectedFilters.has(filter);
               chip.classList.toggle("is-active", active);
               chip.setAttribute("aria-pressed", active ? "true" : "false");
             });
 
             let shown = 0;
             document.querySelectorAll("#projectsGrid [data-category]").forEach((card) => {
-              const visible = filter === "all" || card.dataset.category === filter;
+              const visible = allActive || selectedFilters.has(card.dataset.category);
               card.classList.toggle("hidden", !visible);
               card.setAttribute("aria-hidden", visible ? "false" : "true");
               if (visible) shown += 1;
             });
 
-            const label = categoryLabels[filter] || filter;
-            if (activeLabel) activeLabel.textContent = label;
-            if (status) {
-              status.textContent =
-                filter === "all"
-                  ? `Showing all ${shown} projects.`
-                  : `Showing ${shown} ${shown === 1 ? label.toLowerCase().replace(/s$/, "") : label.toLowerCase()}.`;
+            if (activeLabel) {
+              if (allActive) {
+                activeLabel.textContent = "All";
+              } else {
+                const labels = [...selectedFilters].map((f) => categoryLabels[f] || f);
+                activeLabel.textContent = labels.length === 1 ? labels[0] : `${labels.length} selected`;
+              }
             }
+            if (status) {
+              if (allActive) {
+                status.textContent = `Showing all ${shown} projects.`;
+              } else {
+                const labels = [...selectedFilters].map((f) => (categoryLabels[f] || f).toLowerCase());
+                status.textContent = `Showing ${shown} projects (${labels.join(", ")}).`;
+              }
+            }
+          }
+
+          function toggleFilter(filter) {
+            if (filter === "all") {
+              selectedFilters = new Set(["all"]);
+            } else {
+              if (selectedFilters.has("all")) selectedFilters.delete("all");
+              if (selectedFilters.has(filter)) selectedFilters.delete(filter);
+              else selectedFilters.add(filter);
+              if (selectedFilters.size === 0) selectedFilters.add("all");
+            }
+            syncFilterUI();
           }
 
           container.addEventListener("click", (event) => {
@@ -2779,14 +2808,13 @@
                 ? event.target.closest("[data-project-filter]")
                 : null;
             if (!button) return;
-            applyFilter(button.dataset.projectFilter);
-            closeProjectFilterDrawer();
+            toggleFilter(button.dataset.projectFilter);
           });
 
           if (btn) btn.addEventListener("click", openProjectFilterDrawer);
           if (closeBtn) closeBtn.addEventListener("click", closeProjectFilterDrawer);
           if (backdrop) backdrop.addEventListener("click", closeProjectFilterDrawer);
-          if (clearBtn) clearBtn.addEventListener("click", () => { applyFilter("all"); closeProjectFilterDrawer(); });
+          if (clearBtn) clearBtn.addEventListener("click", () => { selectedFilters = new Set(["all"]); syncFilterUI(); });
           document.addEventListener("keydown", (e) => {
             if (e.key === "Escape" && drawer && !drawer.classList.contains("translate-x-full")) {
               closeProjectFilterDrawer();
