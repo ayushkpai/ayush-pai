@@ -128,8 +128,8 @@ function renderProjectPage(project) {
     <title>${name} — Ayush Pai</title>
     <meta name="description" content="${blurb || escapeHtml(info.about || `${project.name} by Ayush Pai`)}" />
     <meta name="theme-color" content="#f5f4fb" />
-    <link rel="icon" type="image/png" href="../images/logo.png" />
-    <link rel="apple-touch-icon" href="../images/logo.png" />
+    <link rel="icon" type="image/png" href="../../images/logo.png" />
+    <link rel="apple-touch-icon" href="../../images/logo.png" />
     <script>
       (function () {
         var stored = null;
@@ -727,8 +727,9 @@ await mkdir("projects", { recursive: true });
 
 for (const project of projects) {
   const slug = projectSlug(project.name);
-  await writeFile(`projects/${slug}.html`, renderProjectPage(project), "utf8");
-  console.log(`projects/${slug}.html`);
+  await mkdir(`projects/${slug}`, { recursive: true });
+  await writeFile(`projects/${slug}/index.html`, renderProjectPage(project), "utf8");
+  console.log(`projects/${slug}/index.html`);
 }
 
 console.log(`Generated ${projects.length} project info pages.`);
