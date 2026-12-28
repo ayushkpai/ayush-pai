@@ -2204,6 +2204,46 @@
             },
           },
           {
+            name: "Listrei",
+            blurb: "Map your family, branch by branch.",
+            url: "https://ayushkpai.github.io/listrei",
+            github: "https://github.com/ayushkpai/listrei",
+            action: "Visit Listrei",
+            category: "tool",
+            icon: '<circle cx="12" cy="5" r="2.5" /><circle cx="6" cy="18" r="2.5" /><circle cx="18" cy="18" r="2.5" /><path d="M12 7.5V11m0 0L7.5 15.5M12 11l4.5 4.5" />',
+            info: {
+              about:
+                "A family tree builder for mapping the people and connections that make up your family. Add members, link generations, and watch the whole tree take shape.",
+              highlights: [
+                "Build and grow a family tree visually",
+                "Add people and connect generations",
+                "Search family members as the tree grows",
+                "Share your tree with others",
+              ],
+              tech: ["Next.js", "TypeScript", "HTML", "CSS", "JavaScript"],
+            },
+          },
+          {
+            name: "Encyclopedia",
+            blurb: "Coding jokes, filed from A to Z.",
+            url: "https://ayushkpai.github.io/encyclopedia",
+            github: "https://github.com/ayushkpai/encyclopedia",
+            action: "Read Encyclopedia",
+            category: "fun",
+            icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" /><path d="M8 7h8M8 10h6" />',
+            info: {
+              about:
+                "An A-to-Z encyclopedia of coding humor — bugs, bytes, merge conflicts, and the developers who survive them. A curated collection of classics, one-liners, and programmer wisdom.",
+              highlights: [
+                "Alphabetized entries from Arrays to Wi-Fi",
+                "Search, random entry, and category filters",
+                "Covers puns, classics, debugging, and dev wisdom",
+                "Dark mode for late-night reading",
+              ],
+              tech: ["HTML", "CSS", "JavaScript"],
+            },
+          },
+          {
             name: "Speed Racer X",
             blurb: "Floor it and chase the finish line.",
             url: "https://ayushkpai.github.io/speed-racer-x",
@@ -2561,11 +2601,13 @@
           const status = document.getElementById("projectFilterStatus");
           if (!container) return;
 
-          const categoryLabels = { all: "All", game: "Games", book: "Joker", tool: "Tools" };
-          const categories = ["all", "game", "book", "tool"].filter(
-            (category) =>
-              category === "all" || projects.some((project) => project.category === category)
-          );
+          const categoryLabels = { all: "All", game: "Games", tool: "Tools", fun: "Fun", book: "Book" };
+          const preferredOrder = ["all", "game", "tool", "fun", "book"];
+          const present = new Set(projects.map((project) => project.category).filter(Boolean));
+          const categories = [
+            ...preferredOrder.filter((category) => category === "all" || present.has(category)),
+            ...[...present].filter((category) => !preferredOrder.includes(category)),
+          ];
 
           container.innerHTML = categories
             .map((category, index) => {

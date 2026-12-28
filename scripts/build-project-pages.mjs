@@ -40,7 +40,7 @@ function safeUrl(url) {
   return /^(https?:\/\/|\/|#)/i.test(value) ? value : "#";
 }
 
-const categoryLabels = { game: "Game", tool: "Tool", book: "Book" };
+const categoryLabels = { game: "Game", tool: "Tool", book: "Book", fun: "Fun" };
 
 function renderProjectPage(project) {
   const info = project.info || {};
