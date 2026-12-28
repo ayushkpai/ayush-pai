@@ -614,6 +614,29 @@ function renderProjectPage(project) {
           transform: translateY(0) scale(1);
         }
       }
+      .loader-ring {
+        background: conic-gradient(
+          from 0deg,
+          transparent 0deg,
+          #5966cc 70deg,
+          #8c97ea 150deg,
+          #eb58e3 260deg,
+          transparent 360deg
+        );
+        -webkit-mask: radial-gradient(
+          farthest-side,
+          transparent calc(100% - 4px),
+          #000 calc(100% - 4px)
+        );
+        mask: radial-gradient(
+          farthest-side,
+          transparent calc(100% - 4px),
+          #000 calc(100% - 4px)
+        );
+      }
+      .dark #pageLoader { background:#0e0d1a !important; }
+      .dark #pageLoader p { color:#a1a1aa !important; }
+      @keyframes spin { to { transform: rotate(360deg); } }
       @keyframes drop-in-sm {
         from {
           opacity: 0;
@@ -671,6 +694,20 @@ function renderProjectPage(project) {
     </style>
   </head>
   <body>
+    <div
+      id="pageLoader"
+      class="page-loader"
+      aria-hidden="true"
+      style="position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#f5f4fb;transition:opacity .5s"
+    >
+      <div style="display:flex;flex-direction:column;align-items:center;gap:20px">
+        <div style="position:relative;display:flex;height:64px;width:64px;align-items:center;justify-content:center">
+          <div style="position:absolute;inset:8px;border-radius:9999px;background:rgba(89,102,204,.2);filter:blur(24px)"></div>
+          <div class="loader-ring" style="height:48px;width:48px;border-radius:9999px;animation:spin 1s linear infinite"></div>
+        </div>
+        <p style="margin:0;font-size:14px;font-weight:500;letter-spacing:.025em;color:#71717a">Loading…</p>
+      </div>
+    </div>
     <a
       href="/#projects"
       class="page-backdrop"
@@ -718,6 +755,22 @@ function renderProjectPage(project) {
         </div>
       </div>
     </main>
+    <script>
+      (function () {
+        var pageLoader = document.getElementById("pageLoader");
+        function hidePageLoader() {
+          if (!pageLoader) return;
+          pageLoader.style.opacity = "0";
+          pageLoader.style.pointerEvents = "none";
+          setTimeout(function () { if (pageLoader) pageLoader.remove(); }, 550);
+        }
+        if (document.readyState === "complete") {
+          hidePageLoader();
+        } else {
+          window.addEventListener("load", hidePageLoader);
+        }
+      })();
+    </script>
   </body>
 </html>
 `;
