@@ -1099,6 +1099,7 @@
           <ul id="pageNavProjects" class="mb-1 ml-2 flex flex-col border-l border-black/10 pl-2 dark:border-white/10"></ul>
         </li>
         <li><a href="#events" class="page-nav-link">Events</a></li>
+        <li><a href="#pay-it-forward" class="page-nav-link">Pay It Forward</a></li>
         <li><a href="#ignite" class="page-nav-link">Ignite</a></li>
         <li><a href="#dotfiles" class="page-nav-link">dotfiles</a></li>
         <li><a href="#ap" class="page-nav-link">ap</a></li>
@@ -1504,6 +1505,14 @@
                       <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
                     </div>
                     <div id="eventsGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2"></div>
+                  </section>
+
+                  <section id="pay-it-forward" class="mt-12" style="animation-delay: 0.18s">
+                    <div class="mb-5 flex items-center gap-4" data-reveal="heading">
+                      <h2 class="section-label font-mono text-xs font-semibold tracking-[0.05em] text-zinc-500 dark:text-zinc-400">$ ls pay-it-forward/</h2>
+                      <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
+                    </div>
+                    <div id="payItForwardGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2"></div>
                   </section>
 
                   <section id="ignite" class="mt-12" style="animation-delay: 0.18s">
@@ -2603,6 +2612,9 @@
         // Events attended. Add entries here as: { name, date?, location?, description? }
         const events = [];
 
+        // Things done for others. Add entries here as: { name, description }
+        const payItForward = [];
+
         // The project data above is authored by hand, but escaping it keeps a
         // future edit from turning the grid, sidebar or palette into an
         // injection point. Icons stay raw markup on purpose.
@@ -2763,8 +2775,48 @@
             .join("");
         }
 
+        function payItForwardCardMarkup(item, revealVariant) {
+          const description = item.description
+            ? `<p class="mt-2 text-sm text-zinc-700 dark:text-zinc-200">${escapeHtml(item.description)}</p>`
+            : "";
+
+          return `
+            <div class="tilt-card" data-reveal="${revealVariant || "up"}">
+              <div class="tilt-card-inner rounded-2xl card-copy border border-black p-6">
+                <h2 class="flex items-start gap-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-6 w-6 flex-none">
+                    <path d="M12 21s-7-4.5-9-9.5C1.5 8 3.5 5 6.8 5c2 0 3.6 1 5.2 2.8C13.6 6 15.2 5 17.2 5 20.5 5 22.5 8 21 11.5 19 16.5 12 21 12 21Z" />
+                  </svg>
+                  <span class="min-w-0 flex-1">${escapeHtml(item.name)}</span>
+                </h2>
+                ${description}
+              </div>
+            </div>`;
+        }
+
+        function renderPayItForward() {
+          const grid = document.getElementById("payItForwardGrid");
+          if (!grid) return;
+          if (!payItForward.length) {
+            grid.innerHTML = `
+              <p class="rounded-2xl card-copy border border-black p-6 text-sm text-zinc-700 dark:text-zinc-200 sm:col-span-2" data-reveal="up">
+                No entries listed yet.
+              </p>`;
+            return;
+          }
+          grid.innerHTML = payItForward
+            .map((item, index) =>
+              payItForwardCardMarkup(
+                item,
+                projectRevealVariants[index % projectRevealVariants.length]
+              )
+            )
+            .join("");
+        }
+
         renderProjects();
         renderEvents();
+        renderPayItForward();
 
         function initCardTilt() {
           document.querySelectorAll(".card-copy").forEach((card) => {
