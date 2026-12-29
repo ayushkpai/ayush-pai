@@ -555,6 +555,37 @@
       .hero-wallpaper {
         animation: wallpaper-fade-in 5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
       }
+      .bubbles-chiller {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 20;
+        width: clamp(5rem, 9vw, 7rem);
+        pointer-events: none;
+        user-select: none;
+        will-change: transform, opacity;
+        opacity: 0;
+        transition: opacity 0.18s ease;
+        filter: drop-shadow(0 8px 12px rgba(9, 9, 11, 0.18));
+      }
+      .bubbles-chiller.is-visible {
+        opacity: 1;
+      }
+      .bubbles-chiller.is-sliding {
+        transition:
+          opacity 0.18s ease,
+          transform var(--slide-duration, 0.8s) cubic-bezier(0.33, 0, 0.2, 1);
+      }
+      .bubbles-chiller img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bubbles-chiller {
+          transition: none;
+        }
+      }
       .hero-name p {
         text-shadow:
           0 1px 1px rgba(14, 13, 26, 0.45),
@@ -1278,15 +1309,6 @@
                           decoding="async"
                           class="card-icon h-12 w-12 flex-none rounded-full border border-[#5966cc]/40 object-cover dark:border-[#8c97ea]/40"
                         />
-                        <img
-                          src="images/bubbles.png"
-                          alt="Bubbles"
-                          width="1536"
-                          height="1024"
-                          loading="lazy"
-                          decoding="async"
-                          class="card-icon h-12 w-12 flex-none rounded-full object-cover"
-                        />
                         <p class="text-base text-zinc-900 dark:text-zinc-100">
                           Hi! My name is Ayush Pai
                         </p>
@@ -1980,6 +2002,10 @@
           </div>
         </div>
       </footer>
+
+      <div id="bubblesChiller" class="bubbles-chiller" aria-hidden="true">
+        <img src="images/bubbles.png" alt="" width="1536" height="1024" loading="lazy" decoding="async" />
+      </div>
 
       <div
         id="command"
@@ -3037,6 +3063,156 @@
           heroSection.addEventListener("pointerleave", () => {
             heroGlow.style.opacity = "0";
           });
+        }
+
+        const bubblesChiller = document.getElementById("bubblesChiller");
+        if (bubblesChiller) {
+          const chillerReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+          const chillerRoot = bubblesChiller.parentElement;
+          const chillerInset = 12;
+          let chillerPos = { x: 0, y: 0 };
+          let chillerPlaced = false;
+          let chillerTimer = 0;
+          let chillerSlideTimer = 0;
+          let chillerMoving = false;
+
+          const getChillerSize = () => ({
+            width: bubblesChiller.offsetWidth || 96,
+            height: bubblesChiller.offsetHeight || 64,
+          });
+
+          const getChillerCards = () =>
+            Array.from(document.querySelectorAll("main .card-copy, footer .card-copy")).filter(
+              (card) => card.offsetWidth > 0 && card.offsetHeight > 0
+            );
+
+          const getChillerCard = () => {
+            const cards = getChillerCards();
+            if (!cards.length) return null;
+            const viewportHeight = window.innerHeight;
+            const visibleCards = cards.filter((card) => {
+              const rect = card.getBoundingClientRect();
+              return rect.bottom > 0 && rect.top < viewportHeight;
+            });
+            if (visibleCards.length) {
+              return visibleCards[Math.floor(Math.random() * visibleCards.length)];
+            }
+            let closest = cards[0];
+            let closestDistance = Infinity;
+            cards.forEach((card) => {
+              const rect = card.getBoundingClientRect();
+              const distance =
+                rect.top > viewportHeight
+                  ? rect.top - viewportHeight
+                  : rect.bottom < 0
+                    ? -rect.bottom
+                    : 0;
+              if (distance < closestDistance) {
+                closestDistance = distance;
+                closest = card;
+              }
+            });
+            return closest;
+          };
+
+          const getPointOnCard = (card) => {
+            const cardRect = card.getBoundingClientRect();
+            const rootRect = chillerRoot.getBoundingClientRect();
+            const size = getChillerSize();
+            const cardLeft = cardRect.left - rootRect.left;
+            const cardTop = cardRect.top - rootRect.top;
+            const x = Math.max(
+              cardLeft + chillerInset,
+              cardLeft + cardRect.width - size.width * 0.745 - chillerInset
+            );
+            return {
+              x: Math.min(x, Math.max(cardLeft + chillerInset, cardLeft + cardRect.width - size.width)),
+              y: cardTop - Math.round(size.height * 0.915),
+            };
+          };
+
+          const pickChillerPoint = () => {
+            const card = getChillerCard();
+            if (!card) return null;
+            return getPointOnCard(card);
+          };
+
+          const placeChiller = () => {
+            bubblesChiller.style.transform = `translate3d(${chillerPos.x}px, ${chillerPos.y}px, 0)`;
+            bubblesChiller.classList.toggle("is-visible", chillerPlaced);
+          };
+
+          function finishChillerSlide() {
+            if (!chillerMoving) return;
+            chillerMoving = false;
+            clearTimeout(chillerSlideTimer);
+            bubblesChiller.classList.remove("is-sliding");
+            scheduleChillerSlide();
+          }
+
+          function scheduleChillerSlide() {
+            clearTimeout(chillerTimer);
+            if (chillerReducedMotion.matches) return;
+            chillerTimer = setTimeout(() => {
+              let point = pickChillerPoint();
+              if (!point) {
+                scheduleChillerSlide();
+                return;
+              }
+              let distance = Math.hypot(point.x - chillerPos.x, point.y - chillerPos.y);
+              let attempts = 0;
+              while (distance < 120 && attempts < 4) {
+                const next = pickChillerPoint();
+                if (!next) break;
+                point = next;
+                distance = Math.hypot(point.x - chillerPos.x, point.y - chillerPos.y);
+                attempts += 1;
+              }
+              const duration = Math.max(0.7, Math.min(2.4, distance / 320));
+              chillerMoving = true;
+              bubblesChiller.style.setProperty("--slide-duration", `${duration.toFixed(2)}s`);
+              bubblesChiller.classList.add("is-sliding");
+              void bubblesChiller.offsetWidth;
+              chillerPos = point;
+              placeChiller();
+              chillerSlideTimer = setTimeout(finishChillerSlide, duration * 1000 + 150);
+            }, 3500 + Math.random() * 4500);
+          }
+
+          bubblesChiller.addEventListener("transitionend", (event) => {
+            if (event.propertyName === "transform") finishChillerSlide();
+          });
+
+          const startChiller = () => {
+            clearTimeout(chillerTimer);
+            clearTimeout(chillerSlideTimer);
+            chillerMoving = false;
+            bubblesChiller.classList.remove("is-sliding");
+            if (!chillerPlaced) {
+              const point = pickChillerPoint();
+              if (point) {
+                chillerPos = point;
+                chillerPlaced = true;
+              }
+            }
+            placeChiller();
+            scheduleChillerSlide();
+          };
+
+          const handleChillerResize = () => {
+            if (!chillerPlaced || chillerMoving) return;
+            const point = pickChillerPoint();
+            if (point) {
+              chillerPos = point;
+              placeChiller();
+            }
+          };
+
+          window.addEventListener("resize", handleChillerResize);
+          if (chillerReducedMotion.addEventListener) {
+            chillerReducedMotion.addEventListener("change", startChiller);
+          }
+          requestAnimationFrame(startChiller);
         }
 
         const pageNavProjects = document.getElementById("pageNavProjects");
