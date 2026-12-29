@@ -2705,12 +2705,14 @@
           },
         ];
 
-        // Things done for others. Add entries here as: { name, description, url? }
+        // Things done for others. Add entries here as: { name, description, helped, url? }
+        // `helped` is mandatory — the person or group you helped.
         const payItForward = [
           {
             name: "Voting System",
             description:
               "Built a voting system to take students' votes.",
+            helped: "Anandi School",
           },
         ];
 
@@ -2927,6 +2929,9 @@
           const description = item.description
             ? `<p class="mt-2 text-sm text-zinc-700 dark:text-zinc-200">${escapeHtml(item.description)}</p>`
             : "";
+          const helped = item.helped
+            ? `<p class="mt-2 text-xs font-medium uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400">Helped: ${escapeHtml(item.helped)}</p>`
+            : "";
           const link = item.url
             ? `
                 <div class="mt-6 flex items-center gap-2">
@@ -2969,6 +2974,7 @@
                   <span class="min-w-0 flex-1">${escapeHtml(item.name)}</span>
                 </h2>
                 ${description}
+                ${helped}
                 ${link}
               </div>
             </div>`;
