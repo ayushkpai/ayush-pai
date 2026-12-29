@@ -1099,6 +1099,7 @@
           <ul id="pageNavProjects" class="mb-1 ml-2 flex flex-col border-l border-black/10 pl-2 dark:border-white/10"></ul>
         </li>
         <li><a href="#events" class="page-nav-link">Events</a></li>
+        <li><a href="#competitions" class="page-nav-link">Competitions</a></li>
         <li><a href="#pay-it-forward" class="page-nav-link">Pay It Forward</a></li>
         <li><a href="#testimonials" class="page-nav-link">Testimonials</a></li>
         <li><a href="#ignite" class="page-nav-link">Ignite</a></li>
@@ -1506,6 +1507,14 @@
                       <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
                     </div>
                     <div id="eventsGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2"></div>
+                  </section>
+
+                  <section id="competitions" class="mt-12" style="animation-delay: 0.18s">
+                    <div class="mb-5 flex items-center gap-4" data-reveal="heading">
+                      <h2 class="section-label font-mono text-xs font-semibold tracking-[0.05em] text-zinc-500 dark:text-zinc-400">$ ls competitions/</h2>
+                      <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
+                    </div>
+                    <div id="competitionsGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2"></div>
                   </section>
 
                   <section id="pay-it-forward" class="mt-12" style="animation-delay: 0.18s">
@@ -2664,6 +2673,9 @@
           },
         ];
 
+        // Competitions attended. Add entries here as: { name, date?, location?, description? }
+        const competitions = [];
+
         // Things done for others. Add entries here as: { name, description, url? }
         const payItForward = [];
 
@@ -2830,6 +2842,52 @@
             .join("");
         }
 
+        function competitionCardMarkup(item, revealVariant) {
+          const metaParts = [];
+          if (item.date) metaParts.push(escapeHtml(item.date));
+          if (item.location) metaParts.push(escapeHtml(item.location));
+          const meta = metaParts.length
+            ? `<p class="mt-2 text-xs font-medium uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400">${metaParts.join(" · ")}</p>`
+            : "";
+          const description = item.description
+            ? `<p class="mt-2 text-sm text-zinc-700 dark:text-zinc-200">${escapeHtml(item.description)}</p>`
+            : "";
+
+          return `
+            <div class="tilt-card" data-reveal="${revealVariant || "up"}">
+              <div class="tilt-card-inner rounded-2xl card-copy border border-black p-6">
+                <h2 class="flex items-start gap-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-6 w-6 flex-none">
+                    <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4a2 2 0 0 0 0 4h1M17 6h3a2 2 0 0 1 0 4h-1" />
+                  </svg>
+                  <span class="min-w-0 flex-1">${escapeHtml(item.name)}</span>
+                </h2>
+                ${meta}
+                ${description}
+              </div>
+            </div>`;
+        }
+
+        function renderCompetitions() {
+          const grid = document.getElementById("competitionsGrid");
+          if (!grid) return;
+          if (!competitions.length) {
+            grid.innerHTML = `
+              <p class="rounded-2xl card-copy border border-black p-6 text-sm text-zinc-700 dark:text-zinc-200 sm:col-span-2" data-reveal="up">
+                No competitions listed yet.
+              </p>`;
+            return;
+          }
+          grid.innerHTML = competitions
+            .map((item, index) =>
+              competitionCardMarkup(
+                item,
+                projectRevealVariants[index % projectRevealVariants.length]
+              )
+            )
+            .join("");
+        }
+
         function payItForwardCardMarkup(item, revealVariant) {
           const description = item.description
             ? `<p class="mt-2 text-sm text-zinc-700 dark:text-zinc-200">${escapeHtml(item.description)}</p>`
@@ -2944,6 +3002,7 @@
 
         renderProjects();
         renderEvents();
+        renderCompetitions();
         renderPayItForward();
         renderTestimonials();
 
