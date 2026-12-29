@@ -46,7 +46,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=705aedfe" />
+    <link rel="stylesheet" href="styles.css?v=ac37c4d8" />
     <style>
       html {
         scroll-behavior: smooth;
@@ -1098,6 +1098,7 @@
           <a href="#projects" class="page-nav-link">Projects</a>
           <ul id="pageNavProjects" class="mb-1 ml-2 flex flex-col border-l border-black/10 pl-2 dark:border-white/10"></ul>
         </li>
+        <li><a href="#events" class="page-nav-link">Events</a></li>
         <li><a href="#ignite" class="page-nav-link">Ignite</a></li>
         <li><a href="#dotfiles" class="page-nav-link">dotfiles</a></li>
         <li><a href="#ap" class="page-nav-link">ap</a></li>
@@ -1495,6 +1496,14 @@
                         </svg>
                       </a>
                     </div>
+                  </section>
+
+                  <section id="events" class="mt-12" style="animation-delay: 0.17s">
+                    <div class="mb-5 flex items-center gap-4" data-reveal="heading">
+                      <h2 class="section-label font-mono text-xs font-semibold tracking-[0.05em] text-zinc-500 dark:text-zinc-400">$ ls events/</h2>
+                      <div class="h-px flex-1 bg-black/10 dark:bg-white/10"></div>
+                    </div>
+                    <div id="eventsGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2"></div>
                   </section>
 
                   <section id="ignite" class="mt-12" style="animation-delay: 0.18s">
@@ -2591,6 +2600,9 @@
           },
         ];
 
+        // Events attended. Add entries here as: { name, date?, location?, description? }
+        const events = [];
+
         // The project data above is authored by hand, but escaping it keeps a
         // future edit from turning the grid, sidebar or palette into an
         // injection point. Icons stay raw markup on purpose.
@@ -2704,7 +2716,55 @@
           }
         }
 
+        function eventCardMarkup(event, revealVariant) {
+          const metaParts = [];
+          if (event.date) metaParts.push(escapeHtml(event.date));
+          if (event.location) metaParts.push(escapeHtml(event.location));
+          const meta = metaParts.length
+            ? `<p class="mt-2 text-xs font-medium uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400">${metaParts.join(" · ")}</p>`
+            : "";
+          const description = event.description
+            ? `<p class="mt-2 text-sm text-zinc-700 dark:text-zinc-200">${escapeHtml(event.description)}</p>`
+            : "";
+
+          return `
+            <div class="tilt-card" data-reveal="${revealVariant || "up"}">
+              <div class="tilt-card-inner rounded-2xl card-copy border border-black p-6">
+                <h2 class="flex items-start gap-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-6 w-6 flex-none">
+                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                    <path d="M16 3v4M8 3v4M3 11h18" />
+                  </svg>
+                  <span class="min-w-0 flex-1">${escapeHtml(event.name)}</span>
+                </h2>
+                ${meta}
+                ${description}
+              </div>
+            </div>`;
+        }
+
+        function renderEvents() {
+          const grid = document.getElementById("eventsGrid");
+          if (!grid) return;
+          if (!events.length) {
+            grid.innerHTML = `
+              <p class="rounded-2xl card-copy border border-black p-6 text-sm text-zinc-700 dark:text-zinc-200 sm:col-span-2" data-reveal="up">
+                No events listed yet.
+              </p>`;
+            return;
+          }
+          grid.innerHTML = events
+            .map((event, index) =>
+              eventCardMarkup(
+                event,
+                projectRevealVariants[index % projectRevealVariants.length]
+              )
+            )
+            .join("");
+        }
+
         renderProjects();
+        renderEvents();
 
         function initCardTilt() {
           document.querySelectorAll(".card-copy").forEach((card) => {
