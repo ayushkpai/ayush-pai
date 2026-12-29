@@ -46,7 +46,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=4a5da62d" />
+    <link rel="stylesheet" href="styles.css?v=564af049" />
     <style>
       html {
         scroll-behavior: smooth;
@@ -68,21 +68,21 @@
         color: #141225;
       }
       /* Page copy: jet black, bold, no halo, no background. */
-      main .card-copy h2,
-      main .card-copy h3,
-      main .card-copy p,
-      main .card-copy li,
-      footer .card-copy p,
-      .section-label {
+      :where(main .card-copy) h2,
+      :where(main .card-copy) h3,
+      :where(main .card-copy) p,
+      :where(main .card-copy) li,
+      :where(footer .card-copy) p,
+      :where(.section-label) {
         color: #000;
         font-weight: 700;
       }
-      .dark main .card-copy h2,
-      .dark main .card-copy h3,
-      .dark main .card-copy p,
-      .dark main .card-copy li,
-      .dark footer .card-copy p,
-      .dark .section-label {
+      :where(.dark main .card-copy) h2,
+      :where(.dark main .card-copy) h3,
+      :where(.dark main .card-copy) p,
+      :where(.dark main .card-copy) li,
+      :where(.dark footer .card-copy) p,
+      :where(.dark .section-label) {
         color: #fff;
         font-weight: 700;
       }
@@ -2837,7 +2837,7 @@
           if (event.date) metaParts.push(escapeHtml(event.date));
           if (event.location) metaParts.push(escapeHtml(event.location));
           const meta = metaParts.length
-            ? `<p class="mt-2 text-xs font-medium uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400">${metaParts.join(" · ")}</p>`
+            ? `<p class="mt-2 text-xs font-medium uppercase tracking-[0.12em] text-emerald-600 dark:text-emerald-400">${metaParts.join(" · ")}</p>`
             : "";
           const description = event.description
             ? `<p class="mt-2 text-sm text-zinc-700 dark:text-zinc-200">${escapeHtml(event.description)}</p>`
@@ -2884,7 +2884,7 @@
           if (item.date) metaParts.push(escapeHtml(item.date));
           if (item.location) metaParts.push(escapeHtml(item.location));
           const meta = metaParts.length
-            ? `<p class="mt-2 text-xs font-medium uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400">${metaParts.join(" · ")}</p>`
+            ? `<p class="mt-2 text-xs font-medium uppercase tracking-[0.12em] text-emerald-600 dark:text-emerald-400">${metaParts.join(" · ")}</p>`
             : "";
           const description = item.description
             ? `<p class="mt-2 text-sm text-zinc-700 dark:text-zinc-200">${escapeHtml(item.description)}</p>`
@@ -2930,7 +2930,7 @@
             ? `<p class="mt-2 text-sm text-zinc-700 dark:text-zinc-200">${escapeHtml(item.description)}</p>`
             : "";
           const helped = item.helped
-            ? `<p class="mt-2 text-xs font-medium uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400">Helped: ${escapeHtml(item.helped)}</p>`
+            ? `<p class="mt-2 text-xs font-medium uppercase tracking-[0.12em] text-emerald-600 dark:text-emerald-400">Helped: ${escapeHtml(item.helped)}</p>`
             : "";
           const link = item.url
             ? `
