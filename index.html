@@ -46,7 +46,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=564af049" />
+    <link rel="stylesheet" href="styles.css?v=ed9d86ae" />
     <style>
       html {
         scroll-behavior: smooth;
@@ -2714,55 +2714,63 @@
           },
         ];
 
-        // Certificates. Add entries here as: { name, date?, issuer?, url? }
+        // Certificates. Add entries here as: { name, date?, issuer?, url?, image? }
         const certificates = [
           {
             name: "Learn Object Oriented Programming in Python",
             date: "Dec 30, 2026",
             issuer: "Boot.dev",
             url: "https://www.boot.dev/certificates/b1150a42-5317-4022-b3e1-a80886d7afba",
+            image: "https://api.boot.dev/v1/static/certificate/b1150a42-5317-4022-b3e1-a80886d7afba",
           },
           {
             name: "Learn Python for Beginners",
             date: "Dec 27, 2026",
             issuer: "Boot.dev",
             url: "https://www.boot.dev/certificates/45f2bcfa-1853-461f-a90b-a95491d94837",
+            image: "https://api.boot.dev/v1/static/certificate/45f2bcfa-1853-461f-a90b-a95491d94837",
           },
           {
             name: "Learn Git 2",
             date: "Dec 25, 2026",
             issuer: "Boot.dev",
             url: "https://www.boot.dev/certificates/b3c69a84-e60f-46d0-be55-601353b68abc",
+            image: "https://api.boot.dev/v1/static/certificate/b3c69a84-e60f-46d0-be55-601353b68abc",
           },
           {
             name: "First Personal Project",
             date: "Dec 22, 2026",
             issuer: "Boot.dev",
             url: "https://www.boot.dev/certificates/dec570e6-71f5-40e1-83c9-a62e84c9346f",
+            image: "https://api.boot.dev/v1/static/certificate/dec570e6-71f5-40e1-83c9-a62e84c9346f",
           },
           {
             name: "Build Asteroids using Python and Pygame",
             date: "Dec 22, 2026",
             issuer: "Boot.dev",
             url: "https://www.boot.dev/certificates/f6c29afe-3766-4477-b915-e6a987dae8f9",
+            image: "https://api.boot.dev/v1/static/certificate/f6c29afe-3766-4477-b915-e6a987dae8f9",
           },
           {
             name: "Build a BookBot in Python",
             date: "Dec 21, 2026",
             issuer: "Boot.dev",
             url: "https://www.boot.dev/certificates/4745832e-992c-4537-94a4-9751e8df51f0",
+            image: "https://api.boot.dev/v1/static/certificate/4745832e-992c-4537-94a4-9751e8df51f0",
           },
           {
             name: "Learn Git",
             date: "Nov 24, 2026",
             issuer: "Boot.dev",
             url: "https://www.boot.dev/certificates/e3b2a49f-c2e2-4812-9824-7706d47c6f97",
+            image: "https://api.boot.dev/v1/static/certificate/e3b2a49f-c2e2-4812-9824-7706d47c6f97",
           },
           {
             name: "Learn Linux",
             date: "Nov 22, 2026",
             issuer: "Boot.dev",
             url: "https://www.boot.dev/certificates/2b0ce925-8d4f-4fc4-9aee-fe75668141d2",
+            image: "https://api.boot.dev/v1/static/certificate/2b0ce925-8d4f-4fc4-9aee-fe75668141d2",
           },
         ];
 
@@ -3000,6 +3008,33 @@
           const meta = metaParts.length
             ? `<p class="mt-2 text-xs font-medium uppercase tracking-[0.12em] text-emerald-600 dark:text-emerald-400">${metaParts.join(" · ")}</p>`
             : "";
+          const preview = item.image
+            ? `
+                <button
+                  type="button"
+                  class="group relative mb-4 block w-full cursor-pointer overflow-hidden rounded-xl border border-black/10 bg-white/50 dark:border-white/10 dark:bg-white/5"
+                  aria-label="Preview ${escapeHtml(item.name)} certificate"
+                  data-lightbox-src="${escapeHtml(safeUrl(item.image))}"
+                  data-lightbox-alt="${escapeHtml(item.name)} certificate"
+                  data-lightbox-caption="${escapeHtml(item.name)}${item.issuer ? " — " + escapeHtml(item.issuer) : ""}"
+                >
+                  <div class="absolute inset-0 flex items-center justify-center text-zinc-400 dark:text-zinc-500">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-8 w-8">
+                      <circle cx="12" cy="9" r="5" />
+                      <path d="m9 13-1 8 4-2 4 2-1-8" />
+                    </svg>
+                  </div>
+                  <img
+                    src="${escapeHtml(safeUrl(item.image))}"
+                    alt="${escapeHtml(item.name)} certificate"
+                    loading="lazy"
+                    decoding="async"
+                    class="relative h-36 w-full object-cover object-top opacity-0 transition duration-300 group-hover:scale-[1.02]"
+                    onload="this.classList.remove('opacity-0')"
+                    onerror="this.style.display='none'"
+                  />
+                </button>`
+            : "";
           const link = item.url
             ? `
                 <div class="mt-6 flex items-center gap-2">
@@ -3035,6 +3070,7 @@
           return `
             <div class="tilt-card" data-reveal="${revealVariant || "up"}">
               <div class="tilt-card-inner rounded-2xl card-copy border border-black p-6">
+                ${preview}
                 <h2 class="flex items-start gap-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-6 w-6 flex-none">
                     <circle cx="12" cy="9" r="5" />
@@ -3851,7 +3887,6 @@
         const lightboxCaption = document.getElementById("lightboxCaption");
         const lightboxCloseBtn = document.getElementById("lightboxClose");
         const lightboxBackdrop = document.getElementById("lightboxBackdrop");
-        const cakeCoverBtn = document.getElementById("cakeCoverBtn");
         let lastLightboxTrigger = null;
 
         function openLightbox(src, alt, caption, trigger) {
@@ -3891,16 +3926,16 @@
           }, 200);
         }
 
-        if (cakeCoverBtn) {
-          cakeCoverBtn.addEventListener("click", () => {
-            openLightbox(
-              cakeCoverBtn.dataset.lightboxSrc || "",
-              cakeCoverBtn.dataset.lightboxAlt || "",
-              cakeCoverBtn.dataset.lightboxCaption || "",
-              cakeCoverBtn
-            );
-          });
-        }
+        document.addEventListener("click", (event) => {
+          const trigger = event.target.closest("[data-lightbox-src]");
+          if (!trigger) return;
+          openLightbox(
+            trigger.dataset.lightboxSrc || "",
+            trigger.dataset.lightboxAlt || "",
+            trigger.dataset.lightboxCaption || "",
+            trigger
+          );
+        });
         if (lightboxCloseBtn) lightboxCloseBtn.addEventListener("click", closeLightbox);
         if (lightboxBackdrop) lightboxBackdrop.addEventListener("click", closeLightbox);
         if (lightbox) {
