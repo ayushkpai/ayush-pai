@@ -2335,7 +2335,7 @@
           id="lightboxDialog"
           role="dialog"
           aria-modal="true"
-          aria-label="The Cake Lover cover"
+          aria-label="Image preview"
           class="relative z-10 w-full max-w-md translate-y-2 scale-[0.98] opacity-0 transition duration-200"
         >
           <button
@@ -3909,6 +3909,7 @@
           lastLightboxTrigger = trigger || document.activeElement;
           lightboxImage.classList.add("opacity-0");
           lightboxImage.alt = alt || "";
+          lightboxDialog.setAttribute("aria-label", caption || alt || "Image preview");
           if (lightboxCaption) lightboxCaption.textContent = caption || "";
           lightboxImage.onload = () => {
             lightboxImage.classList.remove("opacity-0");
