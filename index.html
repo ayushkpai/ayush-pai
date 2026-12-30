@@ -38,7 +38,21 @@
         #pageLoader {
           display: none !important;
         }
-      </style>
+  
+      .cert-preview-loading {
+        background: linear-gradient(90deg, rgba(89,102,204,0.06) 25%, rgba(89,102,204,0.16) 37%, rgba(89,102,204,0.06) 63%);
+        background-size: 400% 100%;
+        animation: cert-shimmer 1.2s ease-in-out infinite;
+      }
+      .dark .cert-preview-loading {
+        background: linear-gradient(90deg, rgba(140,151,234,0.08) 25%, rgba(140,151,234,0.18) 37%, rgba(140,151,234,0.08) 63%);
+        background-size: 400% 100%;
+      }
+      @keyframes cert-shimmer {
+        0% { background-position: 100% 0; }
+        100% { background-position: 0 0; }
+      }
+    </style>
     </noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3012,17 +3026,18 @@
             ? `
                 <button
                   type="button"
-                  class="group relative mb-4 block w-full cursor-pointer overflow-hidden rounded-xl border border-black/10 bg-white/50 dark:border-white/10 dark:bg-white/5"
+                  class="cert-preview-loading group relative mb-4 block w-full cursor-pointer overflow-hidden rounded-xl border border-black/10 bg-white/50 dark:border-white/10 dark:bg-white/5"
                   aria-label="Preview ${escapeHtml(item.name)} certificate"
                   data-lightbox-src="${escapeHtml(safeUrl(item.image))}"
                   data-lightbox-alt="${escapeHtml(item.name)} certificate"
                   data-lightbox-caption="${escapeHtml(item.name)}${item.issuer ? " — " + escapeHtml(item.issuer) : ""}"
                 >
-                  <div class="absolute inset-0 flex items-center justify-center text-zinc-400 dark:text-zinc-500">
+                  <div class="cert-preview-placeholder absolute inset-0 flex flex-col items-center justify-center gap-2 text-zinc-400 dark:text-zinc-500">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" class="h-8 w-8">
                       <circle cx="12" cy="9" r="5" />
                       <path d="m9 13-1 8 4-2 4 2-1-8" />
                     </svg>
+                    <span class="cert-preview-fallback hidden text-[0.65rem] font-medium uppercase tracking-[0.12em]">Preview unavailable</span>
                   </div>
                   <img
                     src="${escapeHtml(safeUrl(item.image))}"
@@ -3030,8 +3045,8 @@
                     loading="lazy"
                     decoding="async"
                     class="relative h-36 w-full object-cover object-top opacity-0 transition duration-300 group-hover:scale-[1.02]"
-                    onload="this.classList.remove('opacity-0')"
-                    onerror="this.style.display='none'"
+                    onload="this.classList.remove('opacity-0'); this.parentElement.classList.remove('cert-preview-loading')"
+                    onerror="this.style.display='none'; this.parentElement.classList.remove('cert-preview-loading'); this.parentElement.classList.add('cert-preview-error'); var fb=this.parentElement.querySelector('.cert-preview-fallback'); if(fb) fb.classList.remove('hidden');"
                   />
                 </button>`
             : "";
@@ -3929,6 +3944,7 @@
         document.addEventListener("click", (event) => {
           const trigger = event.target.closest("[data-lightbox-src]");
           if (!trigger) return;
+          if (trigger.classList.contains("cert-preview-error")) return;
           openLightbox(
             trigger.dataset.lightboxSrc || "",
             trigger.dataset.lightboxAlt || "",
