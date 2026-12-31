@@ -44,3 +44,4 @@ Commit the regenerated `styles.css` with any HTML class change, otherwise the de
 ## Git
 
 - Do not commit unless explicitly asked. "commit" means commit the current changes; "checkout" means discard them.
+- `git checkout .` — discard all local modifications and untracked files, returning the working tree to the last committed state on the current branch.
