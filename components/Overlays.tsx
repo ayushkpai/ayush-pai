@@ -184,6 +184,7 @@ export function CommandPalette({
             type="text"
             placeholder="Open a link..."
             autoComplete="off"
+            autoFocus={open}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
