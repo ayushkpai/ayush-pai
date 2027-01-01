@@ -5,23 +5,24 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CheckIcon, CopyIcon, GitHubIcon } from "./Icons";
 import { NavList } from "./Nav";
 import { categoryLabels, projects } from "@/data/site";
-import { copyPillButtonClass } from "@/lib/site";
+import { copyPillButtonClass, projectSlug } from "@/lib/site";
 
 export type CommandEntry = {
   text: string;
   href: string;
   section: string;
+  action?: "github";
 };
 
 export const commandEntries: CommandEntry[] = [
   { text: "About", href: "/about", section: "Section" },
   { text: "Links", href: "/links", section: "Section" },
-  { text: "GitHub", href: "https://github.com/ayushkpai", section: "Link" },
+  { text: "GitHub", href: "https://github.com/ayushkpai", section: "Link", action: "github" },
   { text: "Pai & Co", href: "https://github.com/paiandco", section: "Link" },
   { text: "Projects", href: "/projects", section: "Section" },
   ...projects.map((project) => ({
     text: project.name,
-    href: project.url,
+    href: `/projects/${projectSlug(project.name)}/`,
     section: "Project",
   })),
   { text: "Events", href: "/events", section: "Section" },
@@ -81,9 +82,11 @@ export function jumpToEntry(target: Element) {
 export function CommandPalette({
   open,
   onClose,
+  onGithub,
 }: {
   open: boolean;
   onClose: () => void;
+  onGithub: () => void;
 }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -129,6 +132,10 @@ export function CommandPalette({
 
   const choose = (entry: CommandEntry) => {
     onClose();
+    if (entry.action === "github") {
+      onGithub();
+      return;
+    }
     if (entry.href.startsWith("#")) {
       const target = document.querySelector(entry.href);
       if (target) setTimeout(() => jumpToEntry(target), 220);

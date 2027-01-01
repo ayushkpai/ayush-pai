@@ -3,16 +3,19 @@
 import Link from "next/link";
 import TiltCard from "./TiltCard";
 import { GitHubSmallIcon } from "./Icons";
+import { useSite } from "./SiteContext";
 import { projects } from "@/data/site";
-import { navSections, safeUrl } from "@/lib/site";
+import { navSections, projectSlug } from "@/lib/site";
 
 type NavProps = {
   activeKey: string;
   projectListId?: string;
   compact?: boolean;
+  onNavigate?: () => void;
 };
 
-export function NavList({ activeKey, projectListId, compact }: NavProps) {
+export function NavList({ activeKey, projectListId, compact, onNavigate }: NavProps) {
+  const { openGithubSheet } = useSite();
   const linkClass = (key: string) =>
     `page-nav-link${activeKey === key ? " is-active" : ""}`;
   const ariaCurrent = (key: string) => (activeKey === key ? "page" : undefined);
@@ -31,20 +34,20 @@ export function NavList({ activeKey, projectListId, compact }: NavProps) {
             href={section.href}
             className={linkClass(section.key)}
             aria-current={ariaCurrent(section.key)}
+            onClick={onNavigate}
           >
             {section.label}
           </Link>
           {section.key === "links" ? (
             <ul className="mb-1 ml-2 flex flex-col border-l border-black/10 pl-2 dark:border-white/10">
               <li>
-                <a
-                  href="https://github.com/ayushkpai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="page-nav-sublink"
+                <button
+                  type="button"
+                  onClick={openGithubSheet}
+                  className="page-nav-sublink w-full text-left"
                 >
                   GitHub
-                </a>
+                </button>
               </li>
               <li>
                 <a
@@ -65,14 +68,13 @@ export function NavList({ activeKey, projectListId, compact }: NavProps) {
             >
               {projects.map((project, index) => (
                 <li key={`${project.name}-${index}`}>
-                  <a
-                    href={safeUrl(project.url)}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href={`/projects/${projectSlug(project.name)}/`}
                     className="page-nav-sublink"
+                    onClick={onNavigate}
                   >
                     {project.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

@@ -534,7 +534,10 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
 
   const contextValue = useMemo(
     () => ({
-      openGithubSheet: () => setGithubOpen(true),
+      openGithubSheet: () => {
+        setMobileNavOpen(false);
+        setGithubOpen(true);
+      },
       filterOpen,
       openFilterDrawer: () => setFilterOpen(true),
       selectedFilters,
@@ -590,6 +593,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
             key={commandOpen ? "open" : "closed"}
             open={commandOpen}
             onClose={() => setCommandOpen(false)}
+            onGithub={() => setGithubOpen(true)}
           />
           <GithubSheet open={githubOpen} onClose={() => setGithubOpen(false)} />
           <MobileNavDrawer
