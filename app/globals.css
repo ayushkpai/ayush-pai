@@ -28,23 +28,25 @@
         color: #141225;
       }
       /* Page copy: jet black, bold, no halo, no background. */
-      :where(main .card-copy) h2,
-      :where(main .card-copy) h3,
-      :where(main .card-copy) p,
-      :where(main .card-copy) li,
-      :where(footer .card-copy) p,
-      :where(.section-label) {
-        color: #000;
-        font-weight: 700;
-      }
-      :where(.dark main .card-copy) h2,
-      :where(.dark main .card-copy) h3,
-      :where(.dark main .card-copy) p,
-      :where(.dark main .card-copy) li,
-      :where(.dark footer .card-copy) p,
-      :where(.dark .section-label) {
-        color: #fff;
-        font-weight: 700;
+      @layer base {
+        :where(main .card-copy) h2,
+        :where(main .card-copy) h3,
+        :where(main .card-copy) p,
+        :where(main .card-copy) li,
+        :where(footer .card-copy) p,
+        :where(.section-label) {
+          color: #000;
+          font-weight: 700;
+        }
+        :where(.dark main .card-copy) h2,
+        :where(.dark main .card-copy) h3,
+        :where(.dark main .card-copy) p,
+        :where(.dark main .card-copy) li,
+        :where(.dark footer .card-copy) p,
+        :where(.dark .section-label) {
+          color: #fff;
+          font-weight: 700;
+        }
       }
       .page-nav-link {
         position: relative;
