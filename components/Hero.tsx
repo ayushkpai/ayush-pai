@@ -1,9 +1,23 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+
+const WALLPAPERS = [
+  "/images/wallpapers/wallpaper-1.png",
+  "/images/wallpapers/wallpaper-2.png",
+  "/images/wallpapers/wallpaper-3.png",
+  "/images/wallpapers/wallpaper-4.png",
+  "/images/wallpapers/wallpaper-5.png",
+];
 
 export default function Hero() {
   const heroGlowRef = useRef<HTMLDivElement>(null);
+  const wallpaperRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const pick = WALLPAPERS[Math.floor(Math.random() * WALLPAPERS.length)];
+    if (wallpaperRef.current) wallpaperRef.current.src = pick;
+  }, []);
 
   const onHeroPointerMove = (event: React.PointerEvent<HTMLElement>) => {
     const glow = heroGlowRef.current;
@@ -31,7 +45,8 @@ export default function Hero() {
     >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/wallpaper.png"
+          ref={wallpaperRef}
+          src={WALLPAPERS[0]}
           alt=""
           width="1671"
           height="941"
