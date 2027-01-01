@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   CommandPalette,
@@ -12,9 +13,11 @@ import {
   type LightboxState,
   type ToastItem,
 } from "./Overlays";
-import { Header, Sections, Sidebar } from "./Sections";
+import { Footer, Header, Sidebar } from "./Nav";
 import PageLoader from "./PageLoader";
+import { SiteContext } from "./SiteContext";
 import { projects } from "@/data/site";
+import { activeSectionForPath } from "@/lib/site";
 
 function isPhoneOrTablet() {
   const ua = navigator.userAgent || "";
@@ -23,8 +26,10 @@ function isPhoneOrTablet() {
   return false;
 }
 
-export default function Home() {
-  const [activeSection, setActiveSection] = useState("");
+export default function SiteShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const activeKey = activeSectionForPath(pathname);
+
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
   const [githubOpen, setGithubOpen] = useState(false);
@@ -40,7 +45,6 @@ export default function Home() {
   const [selectedFilters, setSelectedFilters] = useState<string[]>(["all"]);
   const [initialLock, setInitialLock] = useState(true);
 
-  const heroGlowRef = useRef<HTMLDivElement>(null);
   const chillerRef = useRef<HTMLDivElement>(null);
   const toastIdRef = useRef(0);
   const copyTimersRef = useRef(new WeakMap<HTMLElement, number>());
@@ -235,30 +239,7 @@ export default function Home() {
     shortcutBtn.dataset.tooltip = isMac ? "⌘K" : "Ctrl K";
   }, []);
 
-  // Active section highlight in the nav.
-  useEffect(() => {
-    const links = Array.from(
-      document.querySelectorAll<HTMLAnchorElement>(
-        "#pageNav a[href^='#'], #mobileNavList a[href^='#']",
-      ),
-    );
-    if (!links.length || !("IntersectionObserver" in window)) return;
-    const sections = links
-      .map((link) => document.querySelector(link.getAttribute("href") || ""))
-      .filter((section): section is Element => Boolean(section));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveSection(entry.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
-  // Scroll reveal.
+  // Scroll reveal for the current route.
   useEffect(() => {
     if (!document.documentElement.classList.contains("reveal-ready")) return;
     const reveals = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
@@ -284,7 +265,7 @@ export default function Home() {
     );
     reveals.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [selectedFilters]);
+  }, [pathname, selectedFilters]);
 
   // Scroll hint fade + scroll progress counter.
   useEffect(() => {
@@ -343,9 +324,13 @@ export default function Home() {
           window.scrollY > window.innerHeight * 0.6,
         );
       }
-      if (scrollProgress && el) {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollable = max > 1;
+      if (scrollProgress) {
+        scrollProgress.hidden = !scrollable;
+      }
+      if (scrollProgress && el && scrollable) {
+        const progress = Math.min(window.scrollY / max, 1);
         const percent = Math.round(progress * 100);
         const label = String(Math.min(100, Math.max(1, percent)));
         setValue(label, ready && !reduce.matches);
@@ -361,7 +346,7 @@ export default function Home() {
       window.removeEventListener("resize", update);
       if (rollTimer) window.clearTimeout(rollTimer);
     };
-  }, []);
+  }, [pathname]);
 
   // Bubbles chiller.
   useEffect(() => {
@@ -527,7 +512,7 @@ export default function Home() {
         chillerReducedMotion.removeEventListener("change", startChiller);
       }
     };
-  }, []);
+  }, [pathname]);
 
   const handleToggleTheme = () => {
     const isDark = document.documentElement.classList.toggle("dark");
@@ -547,164 +532,92 @@ export default function Home() {
     if (href) window.open(href, "_blank", "noopener,noreferrer");
   };
 
-  const onHeroPointerMove = (event: React.PointerEvent<HTMLElement>) => {
-    const glow = heroGlowRef.current;
-    if (!glow) return;
-    if (
-      !window.matchMedia("(pointer: fine)").matches ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
-    const rect = event.currentTarget.getBoundingClientRect();
-    glow.style.setProperty("--glow-x", `${event.clientX - rect.left}px`);
-    glow.style.setProperty("--glow-y", `${event.clientY - rect.top}px`);
-    glow.style.opacity = "1";
-  };
+  const contextValue = useMemo(
+    () => ({
+      openGithubSheet: () => setGithubOpen(true),
+      filterOpen,
+      openFilterDrawer: () => setFilterOpen(true),
+      selectedFilters,
+      allActive,
+      toggleFilter,
+      clearFilters,
+    }),
+    [filterOpen, selectedFilters, allActive, toggleFilter, clearFilters],
+  );
 
   return (
-    <div className="flex w-full flex-col bg-[#f5f4fb] font-sans text-zinc-900 dark:bg-[#0e0d1a] dark:text-zinc-200">
-      <div
-        id="scrollProgress"
-        aria-hidden="true"
-        className="pointer-events-none fixed right-4 bottom-4 z-[60] rounded-full border border-black/10 bg-white/80 px-3 py-1 font-mono text-[0.65rem] font-semibold tracking-[0.08em] text-[#5966cc] shadow-[0_8px_20px_rgba(9,9,11,0.08)] backdrop-blur-md dark:border-white/10 dark:bg-[#141225]/80 dark:text-[#8c97ea]"
-      >
-        <span id="scrollProgressNumber" data-value="1">
-          1
-        </span>
-        <span>%</span>
-      </div>
-      <PageLoader />
-
-      <Sidebar activeSection={activeSection} />
-
-      <div className="relative flex w-full flex-col xl:pl-40">
-        <Header
-          mobileNavOpen={mobileNavOpen}
-          onOpenMobileNav={() => setMobileNavOpen(true)}
-          onToggleTheme={handleToggleTheme}
-          onOpenCommand={() => setCommandOpen(true)}
-        />
-
-        <section
-          className="hero-section relative m-4 overflow-hidden rounded-3xl"
-          aria-label="Hero"
-          onPointerMove={onHeroPointerMove}
-          onPointerLeave={() => {
-            if (heroGlowRef.current) heroGlowRef.current.style.opacity = "0";
-          }}
+    <SiteContext.Provider value={contextValue}>
+      <div className="flex min-h-screen w-full flex-col bg-[#f5f4fb] font-sans text-zinc-900 dark:bg-[#0e0d1a] dark:text-zinc-200">
+        <div
+          id="scrollProgress"
+          aria-hidden="true"
+          className="pointer-events-none fixed right-4 bottom-4 z-[60] rounded-full border border-black/10 bg-white/80 px-3 py-1 font-mono text-[0.65rem] font-semibold tracking-[0.08em] text-[#5966cc] shadow-[0_8px_20px_rgba(9,9,11,0.08)] backdrop-blur-md dark:border-white/10 dark:bg-[#141225]/80 dark:text-[#8c97ea]"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/wallpaper.png"
-            alt=""
-            width="1671"
-            height="941"
-            fetchPriority="high"
-            decoding="async"
-            className="hero-wallpaper absolute inset-0 h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 bg-white/10 dark:bg-[#0e0d1a]/15"></div>
-          <div
-            id="heroGlow"
-            ref={heroGlowRef}
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500"
-          ></div>
-          <div className="relative z-10 flex h-full items-center justify-center px-4">
-            <div className="liquid-glass relative flex items-center justify-center gap-4 rounded-3xl px-6 py-5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/logo.png"
-                alt="Ayush Pai logo"
-                width="1254"
-                height="1254"
-                decoding="async"
-                className="h-12 w-12 flex-none rounded-full border border-[#5966cc]/40 object-cover dark:border-[#8c97ea]/40"
-              />
-              <div className="hero-name border-l-2 border-[#5966cc] pl-4 text-left dark:border-[#8c97ea]">
-                <p className="text-2xl font-bold tracking-tight text-[#5966cc] sm:text-3xl dark:text-[#8c97ea]">
-                  Ayush
-                </p>
-                <p className="text-3xl font-bold tracking-tight text-[#eb58e3] sm:text-4xl dark:text-[#eb58e3]">
-                  Pai
-                </p>
-              </div>
-            </div>
-          </div>
-          <div
-            id="scrollHint"
-            className="liquid-glass pointer-events-none absolute top-[66%] left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 rounded-full px-4 py-2 text-zinc-900 transition-opacity duration-300 dark:text-[#2a1f7a]"
-          >
-            <span className="text-[0.65rem] font-bold uppercase tracking-[0.25em]">
-              scroll
-            </span>
-            <svg
-              className="h-5 w-5 animate-bounce"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-          </div>
-        </section>
-
-        <Sections
-          selectedFilters={selectedFilters}
-          allActive={allActive}
-          filterOpen={filterOpen}
-          openFilterDrawer={() => setFilterOpen(true)}
-          openGithubSheet={() => setGithubOpen(true)}
-        />
-
-        <div id="bubblesChiller" ref={chillerRef} className="bubbles-chiller" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/bubbles.png"
-            alt=""
-            width="1536"
-            height="1024"
-            loading="lazy"
-            decoding="async"
-          />
+          <span id="scrollProgressNumber" data-value="1">
+            1
+          </span>
+          <span>%</span>
         </div>
+        <PageLoader />
 
-        <CommandPalette
-          key={commandOpen ? "open" : "closed"}
-          open={commandOpen}
-          onClose={() => setCommandOpen(false)}
-        />
-        <GithubSheet open={githubOpen} onClose={() => setGithubOpen(false)} />
-        <MobileNavDrawer
-          open={mobileNavOpen}
-          activeSection={activeSection}
-          onClose={() => setMobileNavOpen(false)}
-        />
-        <ProjectFilterDrawer
-          open={filterOpen}
-          categories={categories}
-          selectedFilters={selectedFilters}
-          allActive={allActive}
-          toggleFilter={toggleFilter}
-          clearFilters={clearFilters}
-          onClose={() => setFilterOpen(false)}
-        />
-        <Lightbox
-          state={lightbox}
-          onClose={() => setLightbox((previous) => ({ ...previous, open: false }))}
-        />
-        <LaptopModal
-          open={laptopModal.open}
-          onClose={() => setLaptopModal({ open: false, href: "" })}
-          onContinue={handleLaptopContinue}
-        />
-        <Toasts toasts={toasts} onDismiss={dismissToast} />
+        <Sidebar activeKey={activeKey} />
+
+        <div className="relative flex w-full flex-col xl:pl-40">
+          <Header
+            mobileNavOpen={mobileNavOpen}
+            onOpenMobileNav={() => setMobileNavOpen(true)}
+            onToggleTheme={handleToggleTheme}
+            onOpenCommand={() => setCommandOpen(true)}
+          />
+
+          {children}
+
+          <Footer />
+
+          <div id="bubblesChiller" ref={chillerRef} className="bubbles-chiller" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/bubbles.png"
+              alt=""
+              width="1536"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <CommandPalette
+            key={commandOpen ? "open" : "closed"}
+            open={commandOpen}
+            onClose={() => setCommandOpen(false)}
+          />
+          <GithubSheet open={githubOpen} onClose={() => setGithubOpen(false)} />
+          <MobileNavDrawer
+            open={mobileNavOpen}
+            activeKey={activeKey}
+            onClose={() => setMobileNavOpen(false)}
+          />
+          <ProjectFilterDrawer
+            open={filterOpen}
+            categories={categories}
+            selectedFilters={selectedFilters}
+            allActive={allActive}
+            toggleFilter={toggleFilter}
+            clearFilters={clearFilters}
+            onClose={() => setFilterOpen(false)}
+          />
+          <Lightbox
+            state={lightbox}
+            onClose={() => setLightbox((previous) => ({ ...previous, open: false }))}
+          />
+          <LaptopModal
+            open={laptopModal.open}
+            onClose={() => setLaptopModal({ open: false, href: "" })}
+            onContinue={handleLaptopContinue}
+          />
+          <Toasts toasts={toasts} onDismiss={dismissToast} />
+        </div>
       </div>
-    </div>
+    </SiteContext.Provider>
   );
 }

@@ -32,7 +32,11 @@ const themeInitScript = `(function () {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+    <html
+      lang="en"
+      className="h-full bg-[#f5f4fb] antialiased dark:bg-[#0e0d1a]"
+      suppressHydrationWarning
+    >
       <head>
         <meta name="theme-color" content="#f5f4fb" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
@@ -47,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full bg-[#f5f4fb] dark:bg-[#0e0d1a]">{children}</body>
     </html>
   );
 }

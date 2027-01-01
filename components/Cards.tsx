@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import TiltCard from "./TiltCard";
 import { CheckIcon, CopyIcon, ExternalIcon, GitHubSmallIcon } from "./Icons";
@@ -42,7 +43,7 @@ export function ProjectCard({
         />
         <span className="min-w-0 flex-1">{project.name}</span>
         <span className="flex flex-none items-center gap-1">
-          <a
+          <Link
             href={`/projects/${slug}/`}
             className="tooltip-btn inline-flex h-8 w-8 flex-none items-center justify-center rounded-full text-[#5966cc]/55 transition hover:bg-[#eb58e3]/10 hover:text-[#eb58e3] focus-visible:bg-[#eb58e3]/10 focus-visible:text-[#eb58e3] active:bg-[#eb58e3]/15 dark:text-[#8c97ea]/60 dark:hover:bg-[#eb58e3]/10 dark:hover:text-[#eb58e3] dark:focus-visible:bg-[#eb58e3]/10 dark:focus-visible:text-[#eb58e3]"
             data-tooltip="Project info"
@@ -51,7 +52,7 @@ export function ProjectCard({
             <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" className="h-4 w-4">
               <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" />
             </svg>
-          </a>
+          </Link>
           {project.github ? (
             <a
               href={safeUrl(project.github)}

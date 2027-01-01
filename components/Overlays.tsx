@@ -1,8 +1,9 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CheckIcon, CopyIcon, GitHubIcon } from "./Icons";
-import { NavList } from "./Sections";
+import { NavList } from "./Nav";
 import { categoryLabels, projects } from "@/data/site";
 import { copyPillButtonClass } from "@/lib/site";
 
@@ -13,25 +14,25 @@ export type CommandEntry = {
 };
 
 export const commandEntries: CommandEntry[] = [
-  { text: "About", href: "#about", section: "Section" },
-  { text: "Links", href: "#links", section: "Section" },
+  { text: "About", href: "/about", section: "Section" },
+  { text: "Links", href: "/links", section: "Section" },
   { text: "GitHub", href: "https://github.com/ayushkpai", section: "Link" },
   { text: "Pai & Co", href: "https://github.com/paiandco", section: "Link" },
-  { text: "Projects", href: "#projects", section: "Section" },
+  { text: "Projects", href: "/projects", section: "Section" },
   ...projects.map((project) => ({
     text: project.name,
     href: project.url,
     section: "Project",
   })),
-  { text: "Events", href: "#events", section: "Section" },
-  { text: "Competitions", href: "#competitions", section: "Section" },
-  { text: "Certificates", href: "#certificates", section: "Section" },
-  { text: "Pay It Forward", href: "#pay-it-forward", section: "Section" },
-  { text: "Testimonials", href: "#testimonials", section: "Section" },
-  { text: "Ignite", href: "#ignite", section: "Section" },
-  { text: "dotfiles", href: "#dotfiles", section: "Section" },
-  { text: "ap", href: "#ap", section: "Section" },
-  { text: "Cake Lover", href: "#cake-lover", section: "Section" },
+  { text: "Events", href: "/events", section: "Section" },
+  { text: "Competitions", href: "/competitions", section: "Section" },
+  { text: "Certificates", href: "/certificates", section: "Section" },
+  { text: "Pay It Forward", href: "/pay-it-forward", section: "Section" },
+  { text: "Testimonials", href: "/testimonials", section: "Section" },
+  { text: "Ignite", href: "/ignite", section: "Section" },
+  { text: "dotfiles", href: "/dotfiles", section: "Section" },
+  { text: "ap", href: "/ap", section: "Section" },
+  { text: "Cake Lover", href: "/cake-lover", section: "Section" },
 ];
 
 function trapFocus(container: HTMLElement | null, e: React.KeyboardEvent) {
@@ -84,6 +85,7 @@ export function CommandPalette({
   open: boolean;
   onClose: () => void;
 }) {
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -130,6 +132,8 @@ export function CommandPalette({
     if (entry.href.startsWith("#")) {
       const target = document.querySelector(entry.href);
       if (target) setTimeout(() => jumpToEntry(target), 220);
+    } else if (entry.href.startsWith("/")) {
+      router.push(entry.href);
     } else {
       window.open(entry.href, "_blank", "noopener,noreferrer");
     }
@@ -401,11 +405,11 @@ export function GithubSheet({ open, onClose }: { open: boolean; onClose: () => v
 
 export function MobileNavDrawer({
   open,
-  activeSection,
+  activeKey,
   onClose,
 }: {
   open: boolean;
-  activeSection: string;
+  activeKey: string;
   onClose: (restoreFocus?: boolean) => void;
 }) {
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -493,7 +497,7 @@ export function MobileNavDrawer({
           aria-label="Page sections"
           className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4"
         >
-          <NavList activeSection={activeSection} compact />
+          <NavList activeKey={activeKey} compact />
         </nav>
         <div className="sticky bottom-0 z-10 mt-auto flex flex-none shrink-0 items-center gap-2 border-t border-black/10 bg-white/95 px-5 py-4 dark:border-white/10 dark:bg-[#0e0d1a]/95">
           {/* eslint-disable-next-line @next/next/no-img-element */}

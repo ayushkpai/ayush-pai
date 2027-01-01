@@ -24,3 +24,32 @@ export const githubCardIconPath =
 
 export const githubSmallIconPath =
   "M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z";
+
+export const navSections = [
+  { key: "about", label: "About", href: "/about" },
+  { key: "links", label: "Links", href: "/links" },
+  { key: "projects", label: "Projects", href: "/projects" },
+  { key: "events", label: "Events", href: "/events" },
+  { key: "competitions", label: "Competitions", href: "/competitions" },
+  { key: "certificates", label: "Certificates", href: "/certificates" },
+  { key: "pay-it-forward", label: "Pay It Forward", href: "/pay-it-forward" },
+  { key: "testimonials", label: "Testimonials", href: "/testimonials" },
+  { key: "ignite", label: "Ignite", href: "/ignite" },
+  { key: "dotfiles", label: "dotfiles", href: "/dotfiles" },
+  { key: "ap", label: "ap", href: "/ap" },
+  { key: "cake-lover", label: "Cake Lover", href: "/cake-lover" },
+] as const;
+
+export function normalizePathname(pathname: string | null | undefined): string {
+  const value = String(pathname || "/");
+  const trimmed = value.replace(/\/+$/, "");
+  return trimmed || "/";
+}
+
+export function activeSectionForPath(pathname: string | null | undefined): string {
+  const normalized = normalizePathname(pathname);
+  if (normalized === "/") return "";
+  if (normalized === "/projects" || normalized.startsWith("/projects/")) return "projects";
+  const match = navSections.find((section) => section.href === normalized);
+  return match?.key ?? "";
+}
