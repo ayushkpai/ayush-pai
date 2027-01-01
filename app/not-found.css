@@ -1,37 +1,5 @@
-<!doctype html>
-<html lang="en" class="h-full antialiased">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>404 — Ayush Pai</title>
-    <meta name="description" content="Page not found — Ayush Pai" />
-    <meta name="theme-color" content="#f5f4fb" />
-    <meta name="robots" content="noindex" />
-    <link rel="icon" type="image/png" href="/images/logo.png" />
-    <link rel="apple-touch-icon" href="/images/logo.png" />
-    <script>
-      (function () {
-        var stored = null;
-        try {
-          stored = localStorage.getItem("theme");
-        } catch (e) {}
-        var dark =
-          stored === "dark" ||
-          (stored !== "light" &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches);
-        if (dark !== false) document.documentElement.classList.add("dark");
-        var themeMeta = document.querySelector('meta[name="theme-color"]');
-        if (themeMeta) themeMeta.content = dark !== false ? "#0e0d1a" : "#f5f4fb";
-      })();
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
+
+      .not-found-page {
         --bg: #f5f4fb;
         --panel: #ffffff;
         --ink: #18181b;
@@ -44,7 +12,7 @@
         --glow-a: rgba(89, 102, 204, 0.16);
         --glow-b: rgba(235, 88, 227, 0.12);
       }
-      .dark {
+      .dark .not-found-page {
         --bg: #0e0d1a;
         --panel: #141225;
         --ink: #e4e4e7;
@@ -57,17 +25,13 @@
         --glow-a: rgba(140, 151, 234, 0.18);
         --glow-b: rgba(235, 88, 227, 0.14);
       }
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         box-sizing: border-box;
       }
-      html,
-      body {
-        height: 100%;
+      .not-found-page {
         margin: 0;
       }
-      body {
+      .not-found-page {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -81,7 +45,7 @@
           var(--bg);
         -webkit-font-smoothing: antialiased;
       }
-      .card {
+      .not-found-page .card {
         width: 100%;
         max-width: 30rem;
         padding: 32px 28px 34px;
@@ -91,7 +55,7 @@
         background: var(--panel);
         box-shadow: var(--shadow);
       }
-      .logo {
+      .not-found-page .logo {
         display: block;
         width: 56px;
         height: 56px;
@@ -100,7 +64,7 @@
         object-fit: cover;
         box-shadow: 0 0 0 1px var(--soft-line);
       }
-      .eyebrow {
+      .not-found-page .eyebrow {
         margin: 20px 0 0;
         font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
         font-size: 11px;
@@ -109,7 +73,7 @@
         text-transform: uppercase;
         color: var(--indigo);
       }
-      .code {
+      .not-found-page .code {
         margin: 10px 0 0;
         font-size: clamp(5rem, 22vw, 8.5rem);
         font-weight: 700;
@@ -121,20 +85,20 @@
         background-clip: text;
         color: transparent;
       }
-      h1 {
+      .not-found-page h1 {
         margin: 16px 0 0;
         font-size: clamp(1.35rem, 4vw, 1.75rem);
         font-weight: 700;
         letter-spacing: -0.02em;
       }
-      .lede {
+      .not-found-page .lede {
         margin: 10px auto 0;
         max-width: 22rem;
         font-size: 0.95rem;
         line-height: 1.65;
         color: var(--muted);
       }
-      .home {
+      .not-found-page .home {
         display: inline-flex;
         align-items: center;
         gap: 8px;
@@ -156,18 +120,16 @@
           color 0.2s ease,
           box-shadow 0.2s ease;
       }
-      .home svg {
+      .not-found-page .home svg {
         width: 14px;
         height: 14px;
         flex: none;
         transition: transform 0.2s ease;
       }
-      .home:hover svg,
-      .home:focus-visible svg {
+      .not-found-page .home:hover svg, .not-found-page .home:focus-visible svg {
         transform: translateX(3px);
       }
-      .home:hover,
-      .home:focus-visible {
+      .not-found-page .home:hover, .not-found-page .home:focus-visible {
         outline: none;
         border-color: var(--pink);
         background: color-mix(in srgb, var(--pink) 10%, transparent);
@@ -177,56 +139,17 @@
           0 10px 25px color-mix(in srgb, var(--pink) 18%, transparent);
       }
       @media (min-width: 640px) {
-        .card {
+        .not-found-page .card {
           padding: 40px 36px;
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        .home,
-        .home svg {
+        .not-found-page .home, .not-found-page .home svg {
           transition: none;
         }
-        .home:hover svg,
-        .home:focus-visible svg {
+        .not-found-page .home:hover svg, .not-found-page .home:focus-visible svg {
           transform: none;
         }
       }
-    </style>
-  </head>
-  <body>
-    <main class="card">
-      <img
-        id="logo"
-        src="/images/logo.png"
-        alt="Ayush Pai"
-        width="1254"
-        height="1254"
-        class="logo"
-      />
-      <p class="eyebrow">404 · Not found</p>
-      <p class="code" aria-hidden="true">404</p>
-      <h1>This page got scrambled.</h1>
-      <p class="lede">
-        The link is broken or the page has moved. Let's get you back to
-        familiar ground.
-      </p>
-      <a href="/" class="home">
-        Back Home
-        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </a>
-    </main>
-    <script>
-      // Root-absolute asset paths break when previewed locally via file://.
-      (function () {
-        var logo = document.getElementById("logo");
-        logo.addEventListener("error", function () {
-          if (logo.getAttribute("src") === "/images/logo.png") {
-            logo.src = "images/logo.png";
-          }
-        });
-      })();
-    </script>
-  </body>
-</html>
+      .not-found-page { min-height: 100vh; min-height: 100dvh; }
+    
