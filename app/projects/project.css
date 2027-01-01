@@ -1,36 +1,5 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Neon Ninja — Ayush Pai</title>
-    <meta name="description" content="Sprint through a neon city, one leap ahead." />
-    <meta name="theme-color" content="#f5f4fb" />
-    <link rel="icon" type="image/png" href="../../images/logo.png" />
-    <link rel="apple-touch-icon" href="../../images/logo.png" />
-    <script>
-      (function () {
-        var stored = null;
-        try {
-          stored = localStorage.getItem("theme");
-        } catch (e) {}
-        var dark =
-          stored === "dark" ||
-          (stored !== "light" &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches);
-        if (dark !== false) document.documentElement.classList.add("dark");
-        var themeMeta = document.querySelector('meta[name="theme-color"]');
-        if (themeMeta) themeMeta.content = dark !== false ? "#0e0d1a" : "#f5f4fb";
-      })();
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
+
+      .project-page {
         --bg: #f5f4fb;
         --ink: #18181b;
         --ink-strong: #000000;
@@ -66,7 +35,7 @@
         --aura: rgba(89, 102, 204, 0.24);
         --btn-sheen: rgba(255, 255, 255, 0.28);
       }
-      .dark {
+      .dark .project-page {
         --bg: #0e0d1a;
         --ink: #e4e4e7;
         --ink-strong: #ffffff;
@@ -102,20 +71,13 @@
         --aura: rgba(140, 151, 234, 0.22);
         --btn-sheen: rgba(255, 255, 255, 0.09);
       }
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         box-sizing: border-box;
-      }
-      html {
-        height: 100%;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
       }
       *::-webkit-scrollbar {
         display: none;
       }
-      body {
+      .project-page {
         min-height: 100%;
         margin: 0;
         color: var(--ink);
@@ -128,23 +90,23 @@
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
       }
-      ::selection {
+      .project-page ::selection {
         background-color: #5966cc;
         color: #ffffff;
       }
-      .dark ::selection {
+      .dark .project-page ::selection {
         background-color: #eb58e3;
         color: #141225;
       }
-      a {
+      .project-page a {
         color: inherit;
       }
-      .page-backdrop {
+      .project-page .page-backdrop {
         position: fixed;
         inset: 0;
         z-index: 0;
       }
-      .stage {
+      .project-page .stage {
         position: relative;
         z-index: 10;
         display: flex;
@@ -155,7 +117,7 @@
         padding: 20px;
         pointer-events: none;
       }
-      .modal {
+      .project-page .modal {
         position: relative;
         display: flex;
         flex-direction: column;
@@ -168,7 +130,7 @@
         pointer-events: auto;
         animation: modalIn 0.2s ease-out;
       }
-      .modal::before {
+      .project-page .modal::before {
         content: "";
         position: absolute;
         top: 0;
@@ -184,7 +146,7 @@
         );
         pointer-events: none;
       }
-      .modal::after {
+      .project-page .modal::after {
         content: "";
         position: absolute;
         top: -90px;
@@ -196,7 +158,7 @@
         background: radial-gradient(circle, var(--aura), transparent 68%);
         pointer-events: none;
       }
-      .glass {
+      .project-page .glass {
         border: 1px solid var(--glass-border);
         background: linear-gradient(135deg, var(--glass-bg-a), var(--glass-bg-b));
         -webkit-backdrop-filter: blur(24px) saturate(160%);
@@ -204,14 +166,14 @@
         box-shadow: var(--glass-shadow);
       }
       @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-        .glass {
+        .project-page .glass {
           background: rgba(255, 255, 255, 0.96);
         }
-        .dark .glass {
+        .dark .project-page .glass {
           background: #141225;
         }
       }
-      .modal-body {
+      .project-page .modal-body {
         position: relative;
         z-index: 1;
         min-height: 0;
@@ -221,18 +183,18 @@
         -ms-overflow-style: none;
         padding: 28px;
       }
-      .modal-body::-webkit-scrollbar {
+      .project-page .modal-body::-webkit-scrollbar {
         display: none;
         width: 0;
         height: 0;
       }
-      .project-header {
+      .project-page .project-header {
         display: flex;
         align-items: center;
         gap: 12px;
         padding-right: 2.75rem;
       }
-      .project-icon {
+      .project-page .project-icon {
         display: inline-flex;
         flex: none;
         align-items: center;
@@ -247,11 +209,11 @@
           inset 0 1px 0 var(--panel-highlight),
           0 6px 18px var(--icon-shadow);
       }
-      .project-icon svg {
+      .project-page .project-icon svg {
         width: 24px;
         height: 24px;
       }
-      .eyebrow {
+      .project-page .eyebrow {
         display: inline-flex;
         align-items: center;
         margin: 0;
@@ -266,7 +228,7 @@
         letter-spacing: 0.2em;
         text-transform: uppercase;
       }
-      .title {
+      .project-page .title {
         margin: 18px 0 0;
         color: var(--ink-strong);
         font-size: clamp(2rem, 5.5vw, 2.5rem);
@@ -275,27 +237,26 @@
         letter-spacing: -0.025em;
         text-wrap: balance;
       }
-      .blurb {
+      .project-page .blurb {
         margin: 20px 0 0;
         color: var(--ink-strong);
         font-size: 1rem;
         font-weight: 600;
         line-height: 1.65;
       }
-      .about {
+      .project-page .about {
         margin: 10px 0 0;
         color: var(--muted);
         font-size: 0.935rem;
         line-height: 1.75;
       }
-      .info-grid {
+      .project-page .info-grid {
         display: grid;
         grid-template-columns: 1fr;
         gap: 16px;
         margin-top: 26px;
       }
-      .info-grid > .section,
-      .section-stack {
+      .project-page .info-grid > .section, .project-page .section-stack {
         min-width: 0;
         padding: 18px;
         border: 1px solid var(--panel-border);
@@ -303,15 +264,15 @@
         background: linear-gradient(160deg, var(--panel-bg-a), var(--panel-bg-b));
         box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
       }
-      .section {
+      .project-page .section {
         min-width: 0;
       }
-      .section-stack {
+      .project-page .section-stack {
         display: grid;
         gap: 20px;
         align-content: start;
       }
-      .section-label {
+      .project-page .section-label {
         margin: 0 0 12px;
         color: var(--muted);
         font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -320,21 +281,21 @@
         letter-spacing: 0.2em;
         text-transform: uppercase;
       }
-      .highlights {
+      .project-page .highlights {
         display: grid;
         gap: 10px;
         margin: 0;
         padding: 0;
         list-style: none;
       }
-      .highlights li {
+      .project-page .highlights li {
         display: flex;
         gap: 10px;
         color: var(--ink);
         font-size: 0.87rem;
         line-height: 1.55;
       }
-      .highlights li::before {
+      .project-page .highlights li::before {
         content: "";
         flex: none;
         width: 6px;
@@ -344,12 +305,12 @@
         background: var(--dot);
         box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot) 18%, transparent);
       }
-      .chips {
+      .project-page .chips {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
       }
-      .chip {
+      .project-page .chip {
         display: inline-flex;
         align-items: center;
         padding: 5px 11px;
@@ -368,26 +329,26 @@
         font-weight: 600;
         line-height: 1.4;
       }
-      .controls {
+      .project-page .controls {
         display: grid;
         gap: 10px;
         margin: 0;
         padding: 0;
         list-style: none;
       }
-      .controls li {
+      .project-page .controls li {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         gap: 8px;
       }
-      .keys {
+      .project-page .keys {
         display: inline-flex;
         flex-wrap: wrap;
         align-items: center;
         gap: 4px;
       }
-      kbd {
+      .project-page kbd {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -402,20 +363,20 @@
         font-weight: 600;
         line-height: 1.35;
       }
-      .control-action {
+      .project-page .control-action {
         color: var(--muted);
         font-size: 0.78rem;
         font-weight: 500;
         line-height: 1.4;
       }
-      .actions {
+      .project-page .actions {
         display: flex;
         align-items: center;
         gap: 12px;
         margin-top: 28px;
         flex-wrap: wrap;
       }
-      .btn-primary {
+      .project-page .btn-primary {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -431,8 +392,7 @@
           color 0.2s ease,
           box-shadow 0.2s ease;
       }
-      .btn-primary:hover,
-      .btn-primary:focus-visible {
+      .project-page .btn-primary:hover, .project-page .btn-primary:focus-visible {
         outline: none;
         border-color: var(--pink);
         background-color: color-mix(in srgb, var(--pink) 10%, transparent);
@@ -441,7 +401,7 @@
           0 0 0 4px color-mix(in srgb, var(--pink) 10%, transparent),
           0 10px 25px color-mix(in srgb, var(--pink) 18%, transparent);
       }
-      .btn-primary {
+      .project-page .btn-primary {
         flex: 1;
         min-width: 0;
         gap: 8px;
@@ -451,13 +411,13 @@
         font-weight: 600;
         text-decoration: none;
       }
-      .btn-primary svg {
+      .project-page .btn-primary svg {
         flex: none;
         width: 15px;
         height: 15px;
         transition: transform 0.2s ease;
       }
-      .btn-close {
+      .project-page .btn-close {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -475,8 +435,7 @@
           background-color 0.2s ease,
           color 0.2s ease;
       }
-      .btn-close:hover,
-      .btn-close:focus-visible {
+      .project-page .btn-close:hover, .project-page .btn-close:focus-visible {
         outline: none;
         border-color: var(--pink);
         background-color: color-mix(in srgb, var(--pink) 10%, transparent);
@@ -492,7 +451,7 @@
           transform: translateY(0) scale(1);
         }
       }
-      .loader-ring {
+      .project-page .loader-ring {
         background: conic-gradient(
           from 0deg,
           transparent 0deg,
@@ -512,8 +471,8 @@
           #000 calc(100% - 4px)
         );
       }
-      .dark #pageLoader { background:#0e0d1a !important; }
-      .dark #pageLoader p { color:#a1a1aa !important; }
+      .dark .project-page #pageLoader { background:#0e0d1a !important; }
+      .dark .project-page #pageLoader p { color:#a1a1aa !important; }
       @keyframes spin { to { transform: rotate(360deg); } }
       @keyframes drop-in-sm {
         from {
@@ -533,151 +492,37 @@
           opacity: 1;
         }
       }
-      .drop-in-sm {
+      .project-page .drop-in-sm {
         animation: drop-in-sm 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
-      .fade-in {
+      .project-page .fade-in {
         animation: fade-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
       @media (hover: hover) and (pointer: fine) {
-        .btn-primary:hover svg,
-        .btn-primary:focus-visible svg {
+        .project-page .btn-primary:hover svg, .project-page .btn-primary:focus-visible svg {
           transform: translate(2px, -2px);
         }
       }
       @media (min-width: 560px) {
-        .info-grid {
+        .project-page .info-grid {
           grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
         }
       }
       @media (min-width: 768px) {
-        .modal-body {
+        .project-page .modal-body {
           padding: 40px;
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        .modal,
-        .drop-in-sm,
-        .fade-in {
+        .project-page .modal, .project-page .drop-in-sm, .project-page .fade-in {
           animation: none;
         }
-        a {
+        .project-page a {
           transition: none !important;
         }
-        .btn-primary:hover svg,
-        .btn-primary:focus-visible svg {
+        .project-page .btn-primary:hover svg, .project-page .btn-primary:focus-visible svg {
           transform: none;
         }
       }
-    </style>
-  </head>
-  <body>
-    <div
-      id="pageLoader"
-      class="page-loader"
-      aria-hidden="true"
-      style="position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#f5f4fb;transition:opacity .5s"
-    >
-      <div style="display:flex;flex-direction:column;align-items:center;gap:20px">
-        <div style="position:relative;display:flex;height:64px;width:64px;align-items:center;justify-content:center">
-          <div style="position:absolute;inset:8px;border-radius:9999px;background:rgba(89,102,204,.2);filter:blur(24px)"></div>
-          <div class="loader-ring" style="height:48px;width:48px;border-radius:9999px;animation:spin 1s linear infinite"></div>
-        </div>
-        <p style="margin:0;font-size:14px;font-weight:500;letter-spacing:.025em;color:#71717a">Loading…</p>
-      </div>
-    </div>
-    <a
-      href="/#projects"
-      class="page-backdrop"
-      aria-label="Close and return to Projects"
-    ></a>
-    <main class="stage">
-      <div
-        class="modal glass"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="projectTitle"
-        aria-describedby="projectBlurb"
-      >
-        <div class="modal-body">
-          <div class="project-header fade-in" style="animation-delay: 0.05s">
-            <span class="project-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6Z" />
-              </svg>
-            </span>
-            <p class="eyebrow">Game</p>
-          </div>
-          <h1 id="projectTitle" class="title drop-in-sm" style="animation-delay: 0.1s">Neon Ninja</h1>
-          <p id="projectBlurb" class="blurb fade-in" style="animation-delay: 0.2s">Sprint through a neon city, one leap ahead.</p>
-        <p class="about fade-in" style="animation-delay: 0.24s">A neon-drenched survival run through the city grid. Jump, slide, and air-slash drones to stay alive for sixty seconds and leave with a higher score.</p>
-        <div class="info-grid fade-in" style="animation-delay: 0.28s">
-          <section class="section">
-            <h2 class="section-label">Highlights</h2>
-            <ul class="highlights">
-              <li>Survive 60 seconds with three lives</li>
-              <li>Jump, slide, and air-slash drones</li>
-              <li>Chain moves for a higher score</li>
-              <li>Tracks score, coins, drones, and distance</li>
-            </ul>
-          </section>
-        <div class="section-stack">
-          <div class="section">
-            <h2 class="section-label">Built with</h2>
-            <div class="chips">
-              <span class="chip">HTML</span>
-              <span class="chip">CSS</span>
-              <span class="chip">JavaScript</span>
-            </div>
-          </div>
-          <div class="section controls-section">
-            <h2 class="section-label">Controls</h2>
-            <ul class="controls">
-              <li><span class="keys"><kbd>Space</kbd><kbd>↑</kbd></span><span class="control-action">Jump</span></li>
-              <li><span class="keys"><kbd>↓</kbd></span><span class="control-action">Slide</span></li>
-              <li><span class="keys"><kbd>Tap</kbd></span><span class="control-action">On-screen controls on touch</span></li>
-            </ul>
-          </div>
-        </div>
-        </div>
-          <div class="actions fade-in" style="animation-delay: 0.34s">
-            <a
-              class="btn-primary"
-              href="https://ayushkpai.github.io/neon-ninja"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>Play Neon Ninja</span>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path
-                  d="M6 5h5v5M11 5 5 11"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </a>
-            <a class="btn-close" href="/#projects">Close</a>
-          </div>
-        </div>
-      </div>
-    </main>
-    <script>
-      (function () {
-        var pageLoader = document.getElementById("pageLoader");
-        function hidePageLoader() {
-          if (!pageLoader) return;
-          pageLoader.style.opacity = "0";
-          pageLoader.style.pointerEvents = "none";
-          setTimeout(function () { if (pageLoader) pageLoader.remove(); }, 550);
-        }
-        if (document.readyState === "complete") {
-          hidePageLoader();
-        } else {
-          window.addEventListener("load", hidePageLoader);
-        }
-      })();
-    </script>
-  </body>
-</html>
+      .project-page { min-height: 100vh; min-height: 100dvh; }
+    
